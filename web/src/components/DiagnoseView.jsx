@@ -19,7 +19,7 @@ import ReportView from './ReportView.jsx';
 import { ErrorState } from './States.jsx';
 
 // Stages where the backend is waiting on the user; anything else means "still working".
-const SETTLED = new Set(['manual_decision', 'asking', 'done', 'error']);
+const SETTLED = new Set(['manual_decision', 'asking', 'done', 'error', 'cancelled']);
 const POLL_MS = 800;
 
 function SessionBar({ session, onNew }) {
@@ -97,6 +97,15 @@ export default function DiagnoseView({ status, active, onSessionDone }) {
     }
   };
 
+  // Cancel the slow manual search (e.g. a mistyped model) and return to the form,
+  // which is pre-filled with what was entered (lastForm).
+  const cancel = () => {
+    const id = session?.id;
+    setSession(null);
+    setBusy(null);
+    if (id) api.cancelSession(id).catch(() => {});
+  };
+
   const reset = () => {
     setSession(null);
     setBusy(null);
@@ -134,7 +143,7 @@ export default function DiagnoseView({ status, active, onSessionDone }) {
     return (
       <div className="page">
         {bar}
-        <AgentWorking session={session} status={status} dim={stage === 'manual_decision'} />
+        <AgentWorking session={session} status={status} dim={stage === 'manual_decision'} onCancel={cancel} />
         {stage === 'manual_decision' && (
           <ManualModal
             session={session}

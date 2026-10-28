@@ -32,6 +32,13 @@ class SessionError(Exception):
         self.message = message
 
 
+class _Abandoned(BaseException):
+    """Raised inside the manual agent's log callback to stop a cancelled search.
+
+    A BaseException (not Exception) so the agent's own error handling cannot swallow it.
+    """
+
+
 class DiagnosticSession:
     def __init__(self, device: Device, description: str, user_id: int):
         self.id = datetime.now().strftime("%Y%m%d_%H%M%S_") + secrets.token_hex(2)
@@ -53,6 +60,10 @@ class DiagnosticSession:
         self.manual = {"status": "searching", "in_use": False, "requested_model": device.model,
                        "message": "", "candidate": None}
         self._manual_id: Optional[str] = None
+        # Set when the user cancels during the (slow) web manual search; the background
+        # lookup then stops at its next step and its result is ignored.
+        self._abandoned = False
+        self._started = False
 
         self.symptoms: List[dict] = []
         self.error_codes: List[dict] = []
@@ -116,9 +127,10 @@ class DiagnosticSession:
                 return
 
             self.log("OBSERVE", "Manual agent started.", "info")
-            lookup = manuals.find_manual(self.device.brand, self.device.model,
-                                         log=lambda m, lvl="info": self.log("OBSERVE", m, lvl))
+            lookup = manuals.find_manual(self.device.brand, self.device.model, log=self._lookup_log)
             with self.lock:
+                if self._abandoned:
+                    return
                 self.manual["message"] = lookup.message
                 if lookup.status == "exact" and lookup.record:
                     self._attach(lookup.record, "exact", lookup.matched_model)
@@ -135,8 +147,24 @@ class DiagnosticSession:
                                        message=lookup.message or "No manual found for this model.")
                     self.stage = "manual_decision"
                     self.log("OBSERVE", "No manual found - upload one or continue without.", "warn")
+        except _Abandoned:
+            return
         except Exception as exc:
             self._fail(exc)
+
+    def _lookup_log(self, message: str, level: str = "info") -> None:
+        if self._abandoned:
+            raise _Abandoned()
+        self.log("OBSERVE", message, level)
+
+    def cancel(self) -> None:
+        """Stop the session while the manual search runs (e.g. a mistyped model number)."""
+        with self.lock:
+            if self.stage not in ("finding_manual", "manual_decision"):
+                raise SessionError(409, "This session can no longer be cancelled.")
+            self._abandoned = True
+            self.stage = "cancelled"
+            self.log("OBSERVE", "Cancelled by you.", "warn")
 
     def decide_manual(self, use: bool) -> None:
         with self.lock:
@@ -147,7 +175,9 @@ class DiagnosticSession:
                 self.log("OBSERVE", f"You accepted the similar-model manual "
                                     f"({self.manual['candidate']['matched_model']}).", "ok")
             else:
-                self.manual.update(status="declined", in_use=False)
+                if self.manual["status"] == "similar":
+                    self.manual["status"] = "declined"
+                self.manual["in_use"] = False
                 self._manual_id = None
                 self.log("OBSERVE", "Continuing without a manual - generic knowledge base only.", "info")
             self._run_guarded(self.start_diagnosis)
@@ -181,6 +211,9 @@ class DiagnosticSession:
 
     def start_diagnosis(self) -> None:
         with self.lock:
+            if self._started or self.stage == "cancelled":
+                return
+            self._started = True
             # ---- OBSERVE: symptoms (rules + LLM) and error codes ----
             extracted = symptoms.extract_hybrid(self.description, self.symptom_names)
             self.symptoms = extracted["symptoms"]

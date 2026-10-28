@@ -217,6 +217,13 @@ def manual_decision(session_id: str, body: DecisionBody, user: dict = Depends(cu
     return session.to_dict()
 
 
+@app.post("/api/sessions/{session_id}/cancel")
+def cancel_session(session_id: str, user: dict = Depends(current_user)):
+    session = _session(session_id, user)
+    session.cancel()
+    return session.to_dict()
+
+
 @app.post("/api/sessions/{session_id}/manual-upload")
 async def manual_upload(session_id: str, file: UploadFile = File(...),
                         user: dict = Depends(current_user)):

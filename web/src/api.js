@@ -115,6 +115,7 @@ export const api = {
   createSession: (body) => postJSON('/api/sessions', body),
   getSession: (id) => request(`/api/sessions/${sid(id)}`),
   manualDecision: (id, use) => postJSON(`/api/sessions/${sid(id)}/manual-decision`, { use }),
+  cancelSession: (id) => postJSON(`/api/sessions/${sid(id)}/cancel`, {}),
   manualUpload: (id, file) => postFile(`/api/sessions/${sid(id)}/manual-upload`, file),
   answer: (id, answer) => postJSON(`/api/sessions/${sid(id)}/answer`, { answer }),
   chat: (id, question) => postJSON(`/api/sessions/${sid(id)}/chat`, { question }),

@@ -2066,7 +2066,7 @@ input:disabled {
 
 .working-head {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--sp-3);
   margin-bottom: var(--sp-4);
 }

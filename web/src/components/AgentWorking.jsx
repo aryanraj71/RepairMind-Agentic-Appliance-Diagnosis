@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import Card from './Card.jsx';
+import Icon from './Icons.jsx';
 import { EventList } from './AgentTrace.jsx';
 import { ScanVisual } from './Visuals.jsx';
 
@@ -17,7 +18,7 @@ function useElapsed(running) {
   return seconds;
 }
 
-export default function AgentWorking({ session, pending, status, dim = false }) {
+export default function AgentWorking({ session, pending, status, dim = false, onCancel }) {
   const device = session?.device;
   const manual = session?.manual;
   const searching = manual?.status === 'searching';
@@ -49,6 +50,12 @@ export default function AgentWorking({ session, pending, status, dim = false }) 
           <p className="working-sub">{sub}</p>
         </div>
         {searching && !dim && <span className="working-elapsed tnum">{clock(elapsed)}</span>}
+        {onCancel && session?.stage === 'finding_manual' && (
+          <button type="button" className="btn btn-sm" onClick={onCancel}>
+            <Icon name="x" size={16} />
+            Cancel
+          </button>
+        )}
       </div>
       <EventList events={session?.events || []} live={!dim} />
     </Card>
