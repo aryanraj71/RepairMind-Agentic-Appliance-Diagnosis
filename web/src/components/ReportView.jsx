@@ -45,7 +45,55 @@ function UncertaintyCard({ u }) {
   );
 }
 
-export default function ReportView({ session, onNew }) {
+// Sources as a compact summary (manual pages + knowledge-base documents); the full
+// retrieved passages are one click away, so they don't stretch the left column.
+function CompactSources({ sources }) {
+  const manual = sources?.manual || [];
+  const kb = sources?.kb || [];
+  if (!manual.length && !kb.length) return null;
+  const pages = [...new Set(manual.map((m) => m.page).filter((pg) => pg != null))].sort((x, y) => x - y);
+  const kbTitles = [...new Set(kb.map((k) => k.title))];
+  return (
+    <Card title="Sources">
+      <dl className="src-summary">
+        {manual.length > 0 && (
+          <>
+            <dt>{manual[0].title}</dt>
+            <dd>
+              {pages.map((pg) => (
+                <span key={pg} className="cite">
+                  p. {pg}
+                </span>
+              ))}
+            </dd>
+          </>
+        )}
+        {kbTitles.length > 0 && (
+          <>
+            <dt>Knowledge base</dt>
+            <dd>
+              {kbTitles.map((t) => (
+                <span key={t} className="tag">
+                  {t}
+                </span>
+              ))}
+            </dd>
+          </>
+        )}
+      </dl>
+      <details className="src-more">
+        <summary>
+          <Icon name="chevronDown" size={14} />
+          Show the retrieved passages
+        </summary>
+        <SourceList title="Manual" items={manual} />
+        <SourceList title="Knowledge base" items={kb} />
+      </details>
+    </Card>
+  );
+}
+
+export default function ReportView({ session, onNew, side }) {
   const notify = useToast();
   const [pdfBusy, setPdfBusy] = useState(false);
   const r = session.report;
@@ -60,6 +108,9 @@ export default function ReportView({ session, onNew }) {
   const answers = session.qa_history || [];
   const steps = r.manual_steps || [];
   const removed = r.removed_unsafe || [];
+  // With no manual-steps card the left column is short, so the uncertainty card moves
+  // there to keep both columns about the same height.
+  const uncertaintyLeft = steps.length === 0 && removed.length === 0;
 
   return (
     <div className="report">
@@ -91,157 +142,156 @@ export default function ReportView({ session, onNew }) {
         </div>
       </section>
 
-      <div className="grid-2">
-        <Card title="Assessment">
-          <dl className="kv">
-            <dt>Severity</dt>
-            <dd>
-              <span className={`badge badge-${sev.cls}`}>
-                <Icon name={sev.icon} size={14} />
-                {sev.label}
-              </span>
-            </dd>
-            <dt>Repairability</dt>
-            <dd>{top.repairability || '—'}</dd>
-            <dt>Next step</dt>
-            <dd>{top.next_step || '—'}</dd>
-            {!r.confident && (
-              <>
-                <dt>Caution</dt>
-                <dd>Do not act on the leading hypothesis alone.</dd>
-              </>
+      <div className="report-grid">
+        <div className="col">
+          <Card title="What to do">
+            <dl className="kv">
+              <dt>Severity</dt>
+              <dd>
+                <span className={`badge badge-${sev.cls}`}>
+                  <Icon name={sev.icon} size={14} />
+                  {sev.label}
+                </span>
+              </dd>
+              <dt>Repairability</dt>
+              <dd>{top.repairability || '—'}</dd>
+              <dt>Next step</dt>
+              <dd>{top.next_step || '—'}</dd>
+              {!r.confident && (
+                <>
+                  <dt>Caution</dt>
+                  <dd>Do not act on the leading hypothesis alone.</dd>
+                </>
+              )}
+            </dl>
+          </Card>
+
+          {r.explanation && (
+            <Card
+              title="Explanation"
+              extra={<span className="tag">{r.explanation_source === 'llm' ? 'AI-written from evidence' : 'Template'}</span>}
+            >
+              <CitedText text={r.explanation} className="prose" />
+            </Card>
+          )}
+
+          {(steps.length > 0 || removed.length > 0) && (
+            <Card title="Steps from your manual" tone={similar ? 'caution' : undefined}>
+              {r.manual_steps_note && (
+                <div className={`inline-alert ${similar ? 'inline-alert-caution' : 'inline-alert-info'}`}>
+                  <Icon name={similar ? 'similar' : 'info'} size={16} />
+                  <span>{r.manual_steps_note}</span>
+                </div>
+              )}
+              {steps.length > 0 && (
+                <ol className="steps">
+                  {steps.map((s, i) => (
+                    <li key={i}>
+                      <span>{s.text}</span>
+                      {s.page != null && <span className="cite">p. {s.page}</span>}
+                    </li>
+                  ))}
+                </ol>
+              )}
+              {removed.length > 0 && (
+                <details className="removed">
+                  <summary>
+                    <Icon name="ban" size={14} />
+                    {removed.length} unsafe step{removed.length > 1 ? 's' : ''} removed (technician only)
+                  </summary>
+                  <ul>
+                    {removed.map((s, i) => (
+                      <li key={i}>{typeof s === 'string' ? s : s.text}</li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+            </Card>
+          )}
+
+          <Card title="Supporting evidence">
+            {symptoms.length === 0 && answers.length === 0 ? (
+              <p className="muted text-13">No symptoms or answers.</p>
+            ) : (
+              <div className="table-wrap">
+                <table className="table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Type</th>
+                      <th scope="col">Evidence</th>
+                      <th scope="col" className="num">
+                        Value
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {symptoms.map((s, i) => (
+                      <tr key={`s-${i}`}>
+                        <td className="muted">Symptom</td>
+                        <td>
+                          {s.name || s.tag}
+                          {s.phrase && <span className="muted"> — “{s.phrase}”</span>}
+                        </td>
+                        <td className="num">
+                          <span className="answer-badge ans-yes">PRESENT</span>
+                        </td>
+                      </tr>
+                    ))}
+                    {answers.map((a) => (
+                      <tr key={`q-${a.round}-${a.id}`}>
+                        <td className="muted">Question</td>
+                        <td>{a.text}</td>
+                        <td className="num">
+                          <AnswerBadge answer={a.answer} />
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             )}
-          </dl>
-        </Card>
-        <UncertaintyCard u={r.uncertainty} />
-      </div>
+          </Card>
 
-      {r.explanation && (
-        <Card
-          title="Explanation"
-          extra={<span className="tag">{r.explanation_source === 'llm' ? 'AI-written from evidence' : 'Template'}</span>}
-        >
-          <CitedText text={r.explanation} className="prose" />
-        </Card>
-      )}
+          {uncertaintyLeft && <UncertaintyCard u={r.uncertainty} />}
 
-      {(steps.length > 0 || r.manual_steps_note || removed.length > 0) && (
-        <Card title="Steps from your manual" tone={similar ? 'caution' : undefined}>
-          {r.manual_steps_note && (
-            <div className={`inline-alert ${similar ? 'inline-alert-caution' : 'inline-alert-info'}`}>
-              <Icon name={similar ? 'similar' : 'info'} size={16} />
-              <span>{r.manual_steps_note}</span>
+          <CompactSources sources={r.sources} />
+
+          {r.disclaimer && <p className="disclaimer">{r.disclaimer}</p>}
+        </div>
+
+        <div className="col">
+          <Card title="Report">
+            <div className="report-actions">
+              <button
+                type="button"
+                className="btn btn-primary"
+                disabled={pdfBusy}
+                onClick={async () => {
+                  setPdfBusy(true);
+                  try {
+                    await downloadReportPdf(session.id);
+                  } catch (err) {
+                    if (err.status !== 401) notify(err.message);
+                  } finally {
+                    setPdfBusy(false);
+                  }
+                }}
+              >
+                <Icon name="download" size={16} />
+                {pdfBusy ? 'Preparing PDF…' : 'Download PDF report'}
+              </button>
+              <button type="button" className="btn" onClick={onNew}>
+                <Icon name="plus" size={16} />
+                New diagnosis
+              </button>
             </div>
-          )}
-          {steps.length > 0 ? (
-            <ol className="steps">
-              {steps.map((s, i) => (
-                <li key={i}>
-                  <span>{s.text}</span>
-                  {s.page != null && <span className="cite">p. {s.page}</span>}
-                </li>
-              ))}
-            </ol>
-          ) : (
-            <p className="muted text-13">No manual step for this fault.</p>
-          )}
-          {removed.length > 0 && (
-            <details className="removed">
-              <summary>
-                <Icon name="ban" size={14} />
-                {removed.length} unsafe step{removed.length > 1 ? 's' : ''} removed (technician only)
-              </summary>
-              <ul>
-                {removed.map((s, i) => (
-                  <li key={i}>{typeof s === 'string' ? s : s.text}</li>
-                ))}
-              </ul>
-            </details>
-          )}
-        </Card>
-      )}
-
-      <div className="grid-2">
-        <Card title="Hypotheses considered">
-          <BeliefBars beliefs={ranked} names={names} showThreshold={false} />
-        </Card>
-        <Card title="Supporting evidence">
-          {symptoms.length === 0 && answers.length === 0 ? (
-            <p className="muted text-13">No symptoms or answers.</p>
-          ) : (
-            <div className="table-wrap">
-              <table className="table">
-                <thead>
-                  <tr>
-                    <th scope="col">Type</th>
-                    <th scope="col">Evidence</th>
-                    <th scope="col" className="num">
-                      Value
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {symptoms.map((s, i) => (
-                    <tr key={`s-${i}`}>
-                      <td className="muted">Symptom</td>
-                      <td>
-                        {s.name || s.tag}
-                        {s.phrase && <span className="muted"> — “{s.phrase}”</span>}
-                      </td>
-                      <td className="num">
-                        <span className="answer-badge ans-yes">PRESENT</span>
-                      </td>
-                    </tr>
-                  ))}
-                  {answers.map((a) => (
-                    <tr key={`q-${a.round}-${a.id}`}>
-                      <td className="muted">Question</td>
-                      <td>{a.text}</td>
-                      <td className="num">
-                        <AnswerBadge answer={a.answer} />
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </Card>
-      </div>
-
-      {(r.sources?.manual?.length > 0 || r.sources?.kb?.length > 0) && (
-        <Card title="Sources">
-          <SourceList title="Manual" items={r.sources?.manual} />
-          <SourceList title="Knowledge base" items={r.sources?.kb} />
-        </Card>
-      )}
-
-      {r.disclaimer && <p className="disclaimer">{r.disclaimer}</p>}
-
-      <div className="report-actions">
-        <button
-          type="button"
-          className="btn"
-          disabled={pdfBusy}
-          onClick={async () => {
-            setPdfBusy(true);
-            try {
-              await downloadReportPdf(session.id);
-            } catch (err) {
-              if (err.status !== 401) notify(err.message);
-            } finally {
-              setPdfBusy(false);
-            }
-          }}
-        >
-          <Icon name="download" size={16} />
-          {pdfBusy ? 'Preparing PDF…' : 'Download PDF report'}
-        </button>
-        <button type="button" className="btn btn-primary" onClick={onNew}>
-          <Icon name="plus" size={16} />
-          New diagnosis
-        </button>
-        {r.saved_to && <span className="muted text-13 mono">Saved to {r.saved_to}</span>}
+          </Card>
+          <Card title="Hypotheses considered">
+            <BeliefBars beliefs={ranked} names={names} showThreshold={false} />
+          </Card>
+          {!uncertaintyLeft && <UncertaintyCard u={r.uncertainty} />}
+          {side}
+        </div>
       </div>
     </div>
   );

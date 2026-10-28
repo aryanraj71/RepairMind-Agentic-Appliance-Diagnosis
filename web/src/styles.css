@@ -2181,6 +2181,16 @@ input:disabled {
   align-items: center;
   gap: var(--sp-2);
   font-weight: 600;
+  flex: none;
+  white-space: nowrap;
+}
+
+/* In the narrow report sidebar the stage summary must not wrap into three lines. */
+.trace summary > .muted {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .trace-chevron {
@@ -3256,16 +3266,73 @@ input:disabled {
   padding-left: var(--sp-5);
 }
 
+.src-summary {
+  display: grid;
+  grid-template-columns: minmax(140px, max-content) minmax(0, 1fr);
+  gap: var(--sp-3) var(--sp-4);
+  align-items: baseline;
+  margin: 0;
+}
+
+.src-summary dt {
+  font-size: var(--fs-13);
+  color: var(--ink-2);
+}
+
+.src-summary dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+}
+
+.src-more {
+  margin-top: var(--sp-4);
+  font-size: var(--fs-13);
+}
+
+.src-more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent-ink);
+  cursor: pointer;
+  list-style: none;
+}
+
+.src-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.src-more summary .icon {
+  transition: transform 0.15s;
+}
+
+.src-more[open] summary .icon {
+  transform: rotate(180deg);
+}
+
+.src-more[open] summary {
+  margin-bottom: var(--sp-3);
+}
+
 .disclaimer {
   font-size: var(--fs-12);
   color: var(--muted);
 }
 
 .report-actions {
-  display: flex;
-  align-items: center;
+  display: grid;
   gap: var(--sp-2);
-  flex-wrap: wrap;
+}
+
+.report-actions .btn {
+  justify-content: center;
+}
+
+/* Report cards use the full column width; the 72ch reading cap left a blank strip. */
+.report .prose {
+  max-width: none;
 }
 
 /* ---------- dashboard & charts ---------- */

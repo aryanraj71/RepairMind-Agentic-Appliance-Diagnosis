@@ -40,7 +40,9 @@ class Device:
         return self.brand.strip().lower() not in ("", "unknown", "n/a", "none")
 
     def label(self) -> str:
-        brand = self.brand if self.brand_known else "unknown brand"
+        if not self.brand_known and not self.model_known:
+            return f"{self.device_type.capitalize()} (brand and model unknown)"
+        brand = self.brand if self.brand_known else "Unknown brand"
         model = self.model if self.model_known else "model unknown"
         return f"{brand} {self.device_type} ({model})"
 

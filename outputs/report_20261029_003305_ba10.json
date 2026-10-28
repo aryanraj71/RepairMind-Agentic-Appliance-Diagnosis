@@ -1,0 +1,458 @@
+{
+  "session_id": "20261029_003305_ba10",
+  "timestamp": "2026-10-29T00:33:05",
+  "tool": "RepairMind AI v1.0.0 (web)",
+  "user_id": 1,
+  "device": {
+    "device_type": "washing machine",
+    "brand": "LG",
+    "model": "ABC123FC",
+    "model_known": true,
+    "label": "LG washing machine (ABC123FC)"
+  },
+  "description": "Water is not getting drained",
+  "language": "english",
+  "symptom_matches": [
+    [
+      "water_not_draining",
+      "Water is not getting drained"
+    ]
+  ],
+  "symptoms": [
+    {
+      "tag": "water_not_draining",
+      "name": "Water left standing in the drum",
+      "phrase": "Water is not getting drained",
+      "source": "llm",
+      "confidence": 1.0,
+      "note": ""
+    }
+  ],
+  "error_codes": [],
+  "symptom_names": {
+    "grinding_noise": "Grinding or rough metallic noise",
+    "noise_during_spin": "Noise mainly during the spin cycle",
+    "noise_during_drain": "Noise mainly while draining water",
+    "high_vibration": "Heavy vibration or shaking",
+    "machine_walks": "Machine moves across the floor",
+    "water_not_draining": "Water left standing in the drum",
+    "burning_smell": "Burning or hot electrical smell",
+    "rattling_noise": "Rattling or clattering noise",
+    "humming_noise": "Humming or buzzing noise",
+    "noise_when_empty": "Noise still present with an empty drum"
+  },
+  "fault_names": {
+    "drum_bearing": "Worn drum bearing",
+    "foreign_object": "Foreign object in drum or door seal",
+    "drain_pump_blockage": "Drain pump blockage or worn pump",
+    "motor_or_carbon_brushes": "Motor fault or worn carbon brushes",
+    "unbalanced_load": "Unbalanced or overloaded drum",
+    "suspension_shock_absorbers": "Worn suspension or shock absorbers"
+  },
+  "fault_catalogue": {
+    "drum_bearing": {
+      "name": "Worn drum bearing",
+      "prior": 0.2,
+      "severity": "high",
+      "repairability": "likely repairable - professional recommended",
+      "next_step": "Stop using the spin cycle and book a technician. A failing bearing can damage the outer drum and shaft if the machine keeps running."
+    },
+    "foreign_object": {
+      "name": "Foreign object in drum or door seal",
+      "prior": 0.18,
+      "severity": "low",
+      "repairability": "user-resolvable",
+      "next_step": "Switch off and unplug the machine, then check the door seal folds and the drum for coins, wire clips or buttons and remove anything you find."
+    },
+    "drain_pump_blockage": {
+      "name": "Drain pump blockage or worn pump",
+      "prior": 0.17,
+      "severity": "medium",
+      "repairability": "user-resolvable with care",
+      "next_step": "Switch off and unplug, place a towel and a shallow tray under the filter flap, then open and clean the drain pump filter following the owner's manual."
+    },
+    "motor_or_carbon_brushes": {
+      "name": "Motor fault or worn carbon brushes",
+      "prior": 0.1,
+      "severity": "high",
+      "repairability": "likely repairable - professional recommended",
+      "next_step": "Stop running the machine and arrange a technician inspection. Do not open the motor housing yourself."
+    },
+    "unbalanced_load": {
+      "name": "Unbalanced or overloaded drum",
+      "prior": 0.22,
+      "severity": "low",
+      "repairability": "user-resolvable",
+      "next_step": "Pause the cycle, redistribute the laundry evenly around the drum, remove a few items if it is packed, and check the machine sits level on its feet."
+    },
+    "suspension_shock_absorbers": {
+      "name": "Worn suspension or shock absorbers",
+      "prior": 0.13,
+      "severity": "medium",
+      "repairability": "likely repairable - professional recommended",
+      "next_step": "Reduce load sizes and avoid the highest spin speeds, and have the damper and spring assembly inspected by a technician."
+    }
+  },
+  "belief_history": [
+    {
+      "step": "prior",
+      "detail": "fault-model priors",
+      "beliefs": {
+        "drum_bearing": 0.2,
+        "foreign_object": 0.18,
+        "drain_pump_blockage": 0.17,
+        "motor_or_carbon_brushes": 0.1,
+        "unbalanced_load": 0.22,
+        "suspension_shock_absorbers": 0.13
+      },
+      "entropy": 2.5396904585777946
+    },
+    {
+      "step": "symptoms",
+      "detail": "applied symptoms: water_not_draining",
+      "beliefs": {
+        "drum_bearing": 0.03314917127071823,
+        "foreign_object": 0.14917127071823202,
+        "drain_pump_blockage": 0.7513812154696132,
+        "motor_or_carbon_brushes": 0.027624309392265196,
+        "unbalanced_load": 0.02430939226519337,
+        "suspension_shock_absorbers": 0.014364640883977901
+      },
+      "entropy": 1.2435725712147911
+    }
+  ],
+  "initial_beliefs": {
+    "drum_bearing": 0.2,
+    "foreign_object": 0.18,
+    "drain_pump_blockage": 0.17,
+    "motor_or_carbon_brushes": 0.1,
+    "unbalanced_load": 0.22,
+    "suspension_shock_absorbers": 0.13
+  },
+  "final_beliefs": {
+    "drum_bearing": 0.03314917127071823,
+    "foreign_object": 0.14917127071823202,
+    "drain_pump_blockage": 0.7513812154696132,
+    "motor_or_carbon_brushes": 0.027624309392265196,
+    "unbalanced_load": 0.02430939226519337,
+    "suspension_shock_absorbers": 0.014364640883977901
+  },
+  "entropy_initial": 2.5396904585777946,
+  "entropy_final": 1.2435725712147911,
+  "qa_history": [],
+  "initial_retrieval": {
+    "query": "Water left standing in the drum Drain pump blockage or worn pump Drain pump blockage or worn pump Foreign object in drum or door seal",
+    "kb": [
+      {
+        "ref": "drain_pump#2",
+        "title": "Drain Pump Blockage",
+        "source": "RepairMind prototype knowledge base (curated for evaluation)",
+        "page": null,
+        "origin": "kb",
+        "snippet": "Water standing in the drum at the end of a cycle is a strong supporting sign. If the machine cannot drain it will usually also refuse to spin, since most control boards block the spin phase until the drum is empty. Many…",
+        "text": "Water standing in the drum at the end of a cycle is a strong supporting sign. If the machine cannot drain it will usually also refuse to spin, since most control boards block the spin phase until the drum is empty. Many machines display a dedicated drain error code in this situation.",
+        "score": 0.0328,
+        "bm25": 24.031,
+        "dense": 0.656
+      },
+      {
+        "ref": "drain_pump#0",
+        "title": "Drain Pump Blockage",
+        "source": "RepairMind prototype knowledge base (curated for evaluation)",
+        "page": null,
+        "origin": "kb",
+        "snippet": "The drain pump empties the machine between the wash and the spin. It draws water through a filter that catches lint, coins and small items before they can reach the impeller. When that filter clogs, or when an object ja…",
+        "text": "The drain pump empties the machine between the wash and the spin. It draws water through a filter that catches lint, coins and small items before they can reach the impeller. When that filter clogs, or when an object jams the impeller itself, the pump strains and becomes noisy.",
+        "score": 0.0323,
+        "bm25": 23.095,
+        "dense": 0.504
+      },
+      {
+        "ref": "drain_pump#1",
+        "title": "Drain Pump Blockage",
+        "source": "RepairMind prototype knowledge base (curated for evaluation)",
+        "page": null,
+        "origin": "kb",
+        "snippet": "The defining feature of a pump fault is timing. The noise appears specifically during the draining phase and stops when draining finishes. A loud hum or buzz with little or no water leaving the machine suggests the moto…",
+        "text": "The defining feature of a pump fault is timing. The noise appears specifically during the draining phase and stops when draining finishes. A loud hum or buzz with little or no water leaving the machine suggests the motor is running but the impeller is obstructed. A grinding or ticking sound during drain often means a hard object is being struck by the impeller blades.",
+        "score": 0.0312,
+        "bm25": 20.363,
+        "dense": 0.463
+      }
+    ],
+    "manual": []
+  },
+  "final_retrieval": {
+    "query": "Water left standing in the drum Drain pump blockage or worn pump Drain pump blockage or worn pump Foreign object in drum or door seal",
+    "kb": [
+      {
+        "ref": "drain_pump#2",
+        "title": "Drain Pump Blockage",
+        "source": "RepairMind prototype knowledge base (curated for evaluation)",
+        "page": null,
+        "origin": "kb",
+        "snippet": "Water standing in the drum at the end of a cycle is a strong supporting sign. If the machine cannot drain it will usually also refuse to spin, since most control boards block the spin phase until the drum is empty. Many…",
+        "text": "Water standing in the drum at the end of a cycle is a strong supporting sign. If the machine cannot drain it will usually also refuse to spin, since most control boards block the spin phase until the drum is empty. Many machines display a dedicated drain error code in this situation.",
+        "score": 0.0328,
+        "bm25": 24.031,
+        "dense": 0.656
+      },
+      {
+        "ref": "drain_pump#0",
+        "title": "Drain Pump Blockage",
+        "source": "RepairMind prototype knowledge base (curated for evaluation)",
+        "page": null,
+        "origin": "kb",
+        "snippet": "The drain pump empties the machine between the wash and the spin. It draws water through a filter that catches lint, coins and small items before they can reach the impeller. When that filter clogs, or when an object ja…",
+        "text": "The drain pump empties the machine between the wash and the spin. It draws water through a filter that catches lint, coins and small items before they can reach the impeller. When that filter clogs, or when an object jams the impeller itself, the pump strains and becomes noisy.",
+        "score": 0.0323,
+        "bm25": 23.095,
+        "dense": 0.504
+      },
+      {
+        "ref": "drain_pump#1",
+        "title": "Drain Pump Blockage",
+        "source": "RepairMind prototype knowledge base (curated for evaluation)",
+        "page": null,
+        "origin": "kb",
+        "snippet": "The defining feature of a pump fault is timing. The noise appears specifically during the draining phase and stops when draining finishes. A loud hum or buzz with little or no water leaving the machine suggests the moto…",
+        "text": "The defining feature of a pump fault is timing. The noise appears specifically during the draining phase and stops when draining finishes. A loud hum or buzz with little or no water leaving the machine suggests the motor is running but the impeller is obstructed. A grinding or ticking sound during drain often means a hard object is being struck by the impeller blades.",
+        "score": 0.0312,
+        "bm25": 20.363,
+        "dense": 0.463
+      }
+    ],
+    "manual": []
+  },
+  "verification": {
+    "should_stop": true,
+    "reason": "sufficient_evidence",
+    "message": "Sufficient evidence: top probability 0.751 >= 0.75 and margin 0.602 >= 0.30.",
+    "confident": true,
+    "top_fault": "drain_pump_blockage",
+    "top_probability": 0.7514,
+    "runner_up_fault": "foreign_object",
+    "runner_up_probability": 0.1492,
+    "margin": 0.6022,
+    "best_remaining_gain": 0.3471,
+    "questions_asked": 0,
+    "thresholds": {
+      "confidence": 0.75,
+      "margin": 0.3,
+      "min_useful_gain": 0.05,
+      "question_budget": 4
+    }
+  },
+  "manual": {
+    "status": "declined",
+    "in_use": false,
+    "requested_model": "ABC123FC",
+    "message": "No manual found for LG ABC123FC.",
+    "candidate": null
+  },
+  "report": {
+    "confident": true,
+    "headline": "Most likely issue: Drain pump blockage or worn pump",
+    "top_fault": {
+      "id": "drain_pump_blockage",
+      "name": "Drain pump blockage or worn pump",
+      "probability": 0.7514,
+      "severity": "medium",
+      "repairability": "user-resolvable with care",
+      "next_step": "Switch off and unplug, place a towel and a shallow tray under the filter flap, then open and clean the drain pump filter following the owner's manual."
+    },
+    "runner_up": {
+      "id": "foreign_object",
+      "name": "Foreign object in drum or door seal",
+      "probability": 0.1492
+    },
+    "ranked": [
+      {
+        "id": "drain_pump_blockage",
+        "name": "Drain pump blockage or worn pump",
+        "probability": 0.7514
+      },
+      {
+        "id": "foreign_object",
+        "name": "Foreign object in drum or door seal",
+        "probability": 0.1492
+      },
+      {
+        "id": "drum_bearing",
+        "name": "Worn drum bearing",
+        "probability": 0.0331
+      },
+      {
+        "id": "motor_or_carbon_brushes",
+        "name": "Motor fault or worn carbon brushes",
+        "probability": 0.0276
+      },
+      {
+        "id": "unbalanced_load",
+        "name": "Unbalanced or overloaded drum",
+        "probability": 0.0243
+      },
+      {
+        "id": "suspension_shock_absorbers",
+        "name": "Worn suspension or shock absorbers",
+        "probability": 0.0144
+      }
+    ],
+    "explanation": "The standing water in your drum strongly suggests a blockage in the drain pump or a worn pump component [KB: Drain Pump Blockage]. This issue prevents the machine from emptying, which is why it likely refuses to spin to protect the motor [KB: Drain Pump Blockage]. Since the evidence clearly points to a drainage fault, you can attempt a simple fix by cleaning the filter. If the problem persists after cleaning, a technician will need to inspect the pump itself.",
+    "explanation_source": "llm",
+    "manual_steps": [],
+    "manual_steps_note": "No model manual in use - steps come from the generic fault model.",
+    "removed_unsafe": [],
+    "sources": {
+      "kb": [
+        {
+          "ref": "drain_pump#2",
+          "title": "Drain Pump Blockage",
+          "source": "RepairMind prototype knowledge base (curated for evaluation)",
+          "page": null,
+          "origin": "kb",
+          "snippet": "Water standing in the drum at the end of a cycle is a strong supporting sign. If the machine cannot drain it will usually also refuse to spin, since most control boards block the spin phase until the drum is empty. Many…",
+          "text": "Water standing in the drum at the end of a cycle is a strong supporting sign. If the machine cannot drain it will usually also refuse to spin, since most control boards block the spin phase until the drum is empty. Many machines display a dedicated drain error code in this situation.",
+          "score": 0.0328,
+          "bm25": 24.031,
+          "dense": 0.656
+        },
+        {
+          "ref": "drain_pump#0",
+          "title": "Drain Pump Blockage",
+          "source": "RepairMind prototype knowledge base (curated for evaluation)",
+          "page": null,
+          "origin": "kb",
+          "snippet": "The drain pump empties the machine between the wash and the spin. It draws water through a filter that catches lint, coins and small items before they can reach the impeller. When that filter clogs, or when an object ja…",
+          "text": "The drain pump empties the machine between the wash and the spin. It draws water through a filter that catches lint, coins and small items before they can reach the impeller. When that filter clogs, or when an object jams the impeller itself, the pump strains and becomes noisy.",
+          "score": 0.0323,
+          "bm25": 23.095,
+          "dense": 0.504
+        },
+        {
+          "ref": "drain_pump#1",
+          "title": "Drain Pump Blockage",
+          "source": "RepairMind prototype knowledge base (curated for evaluation)",
+          "page": null,
+          "origin": "kb",
+          "snippet": "The defining feature of a pump fault is timing. The noise appears specifically during the draining phase and stops when draining finishes. A loud hum or buzz with little or no water leaving the machine suggests the moto…",
+          "text": "The defining feature of a pump fault is timing. The noise appears specifically during the draining phase and stops when draining finishes. A loud hum or buzz with little or no water leaving the machine suggests the motor is running but the impeller is obstructed. A grinding or ticking sound during drain often means a hard object is being struck by the impeller blades.",
+          "score": 0.0312,
+          "bm25": 20.363,
+          "dense": 0.463
+        }
+      ],
+      "manual": []
+    },
+    "uncertainty": {
+      "before": 2.5397,
+      "after": 1.2436,
+      "reduced": 1.2961,
+      "percent": 51.0
+    },
+    "stop_reason": "sufficient_evidence",
+    "questions_asked": 0,
+    "saved_to": "",
+    "disclaimer": "Probabilities come from a hand-specified likelihood model and are not yet calibrated on real data. RepairMind is a diagnostic aid, not a replacement for a certified technician."
+  },
+  "events": [
+    {
+      "time": "00:33:05",
+      "stage": "OBSERVE",
+      "level": "info",
+      "message": "Device: LG washing machine (ABC123FC)"
+    },
+    {
+      "time": "00:33:05",
+      "stage": "OBSERVE",
+      "level": "info",
+      "message": "Manual agent started."
+    },
+    {
+      "time": "00:33:05",
+      "stage": "OBSERVE",
+      "level": "info",
+      "message": "Checking the local manual library…"
+    },
+    {
+      "time": "00:33:05",
+      "stage": "OBSERVE",
+      "level": "info",
+      "message": "No matching manual in the library."
+    },
+    {
+      "time": "00:33:05",
+      "stage": "OBSERVE",
+      "level": "info",
+      "message": "Searching the web for the LG ABC123FC manual… (this can take up to a minute)"
+    },
+    {
+      "time": "00:36:06",
+      "stage": "OBSERVE",
+      "level": "warn",
+      "message": "Web search failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kpq…"
+    },
+    {
+      "time": "00:36:06",
+      "stage": "OBSERVE",
+      "level": "warn",
+      "message": "No usable manual found - continuing without one."
+    },
+    {
+      "time": "00:36:06",
+      "stage": "OBSERVE",
+      "level": "warn",
+      "message": "No manual found - upload one or continue without."
+    },
+    {
+      "time": "00:36:25",
+      "stage": "OBSERVE",
+      "level": "info",
+      "message": "Continuing without a manual - generic knowledge base only."
+    },
+    {
+      "time": "00:36:25",
+      "stage": "OBSERVE",
+      "level": "info",
+      "message": "LLM symptom extraction (qwen/qwen3.8-27b) - language: english."
+    },
+    {
+      "time": "00:36:25",
+      "stage": "OBSERVE",
+      "level": "ok",
+      "message": "Symptom [llm]: Water left standing in the drum - \"Water is not getting drained\""
+    },
+    {
+      "time": "00:36:25",
+      "stage": "HYPOTHESIZE",
+      "level": "info",
+      "message": "Naive-Bayes update: leading hypothesis Drain pump blockage or worn pump (0.751); entropy 1.244 bits."
+    },
+    {
+      "time": "00:36:25",
+      "stage": "RETRIEVE",
+      "level": "info",
+      "message": "BM25 + embeddings (RRF): 3 knowledge-base passages"
+    },
+    {
+      "time": "00:36:25",
+      "stage": "VERIFY",
+      "level": "ok",
+      "message": "Sufficient evidence: top probability 0.751 >= 0.75 and margin 0.602 >= 0.30."
+    },
+    {
+      "time": "00:36:25",
+      "stage": "RETRIEVE",
+      "level": "info",
+      "message": "BM25 + embeddings (RRF): 3 knowledge-base passages"
+    },
+    {
+      "time": "00:36:26",
+      "stage": "DIAGNOSE",
+      "level": "ok",
+      "message": "Most likely issue: Drain pump blockage or worn pump (p = 0.751)"
+    }
+  ],
+  "model_note": "PROTOTYPE LIKELIHOOD MODEL. All prior probabilities and conditional likelihoods below are hand-specified, expert-style estimates authored for this final-year prototype. They are NOT calibrated from real service data and must not be read as empirical failure rates. Calibration against curated real fault cases is planned future work.",
+  "disclaimer": "Probabilities come from a hand-specified likelihood model and are not yet calibrated on real data. RepairMind is a diagnostic aid, not a replacement for a certified technician."
+}

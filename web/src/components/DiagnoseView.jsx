@@ -156,13 +156,16 @@ export default function DiagnoseView({ status, active, onSessionDone }) {
       <div className="page">
         {bar}
         <ManualBanner manual={session.manual} />
-        <div className="report-grid">
-          <ReportView session={session} onNew={reset} />
-          <div className="col">
-            <ChatBox session={session} onSession={setSession} />
-            <AgentTrace events={session.events} />
-          </div>
-        </div>
+        <ReportView
+          session={session}
+          onNew={reset}
+          side={
+            <>
+              <ChatBox session={session} onSession={setSession} />
+              <AgentTrace events={session.events} />
+            </>
+          }
+        />
       </div>
     );
   }
