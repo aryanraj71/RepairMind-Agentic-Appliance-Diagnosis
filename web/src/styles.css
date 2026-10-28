@@ -1302,10 +1302,17 @@ input:disabled {
 
 /* ---------- auth screen ---------- */
 
+/* One continuous page: the dot grid covers everything, the hero and the sign-in
+   card sit on it side by side, and the columns stay close on wide screens. */
 .auth {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  padding-inline: max(0px, calc((100vw - 1320px) / 2));
+  background-color: var(--surface-2);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  animation: grid-drift 120s linear infinite;
 }
 
 .auth-hero {
@@ -1314,12 +1321,7 @@ input:disabled {
   display: flex;
   flex-direction: column;
   gap: var(--sp-8);
-  padding: var(--sp-8) var(--sp-12) var(--sp-12);
-  background-color: var(--surface-2);
-  background-image: radial-gradient(var(--dot) 1px, transparent 1.4px);
-  background-size: 22px 22px;
-  border-right: 1px solid var(--border);
-  animation: grid-drift 120s linear infinite;
+  padding: var(--sp-8) var(--sp-8) var(--sp-12) var(--sp-12);
 }
 
 @keyframes grid-drift {
@@ -1664,14 +1666,18 @@ input:disabled {
 .auth-main {
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: var(--sp-8) var(--sp-6);
-  background: var(--surface);
+  justify-content: flex-start;
+  padding: var(--sp-8) var(--sp-12) var(--sp-8) var(--sp-4);
 }
 
 .auth-card {
   width: 100%;
-  max-width: 380px;
+  max-width: 400px;
+  padding: var(--sp-8);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgb(16 24 40 / 0.04), 0 12px 32px -12px rgb(16 24 40 / 0.12);
 }
 
 .auth-card .segmented {
@@ -3932,9 +3938,12 @@ input:disabled {
   }
 
   .auth-hero {
-    border-right: 0;
-    border-bottom: 1px solid var(--border);
     padding: var(--sp-6);
+  }
+
+  .auth-main {
+    justify-content: center;
+    padding: 0 var(--sp-4) var(--sp-8);
   }
 
   .hero-title {
@@ -4061,7 +4070,7 @@ input:disabled {
   .toast,
   .live-chip,
   .live-dot,
-  .auth-hero,
+  .auth,
   .ring-arc,
   .ring-pulse,
   .ring-item,
