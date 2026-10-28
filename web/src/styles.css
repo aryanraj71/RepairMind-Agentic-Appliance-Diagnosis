@@ -1759,6 +1759,12 @@ input:disabled {
   color: var(--accent-ink);
 }
 
+/* The check badge is accent-filled, so its icon must stay white (the rule above
+   would otherwise paint it accent-on-accent and make it invisible). */
+.appliance.is-selected .appliance-check .icon {
+  color: #fff;
+}
+
 .appliance.is-soon {
   cursor: not-allowed;
   color: var(--muted);
@@ -1860,7 +1866,7 @@ input:disabled {
 .form-foot {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   gap: var(--sp-3);
   flex-wrap: wrap;
   padding-top: var(--sp-1);
@@ -1872,6 +1878,8 @@ input:disabled {
   align-items: center;
   flex-wrap: wrap;
   gap: var(--sp-2) var(--sp-3);
+  flex: 1;
+  min-width: 0;
 }
 
 .scan-thumb {

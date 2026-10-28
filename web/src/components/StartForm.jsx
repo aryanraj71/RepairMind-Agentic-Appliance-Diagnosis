@@ -183,10 +183,11 @@ export default function StartForm({ onStart, initial, status }) {
                   {descError}
                 </p>
               )}
-              <VoiceInput onText={(text) => setDescription((d) => (d.trim() ? `${d.trim()} ${text}` : text))} />
             </div>
 
+            {/* Speak sits on the same row as the submit button: no empty row in between. */}
             <div className="form-foot">
+              <VoiceInput onText={(text) => setDescription((d) => (d.trim() ? `${d.trim()} ${text}` : text))} />
               <button type="submit" className="btn btn-primary">
                 Start diagnosis
                 <Icon name="arrowRight" size={16} />
