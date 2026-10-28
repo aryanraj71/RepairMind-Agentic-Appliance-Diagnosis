@@ -1,0 +1,287 @@
+{
+  "session_id": "20260920_210307",
+  "timestamp": "2026-09-20T21:03:07",
+  "tool": "RepairMind AI prototype v0.1",
+  "device": {
+    "device_type": "washing machine",
+    "brand": "unknown",
+    "model": "unknown",
+    "model_known": false
+  },
+  "description": "it makes a strange noise sometimes",
+  "symptom_matches": [],
+  "symptom_names": {
+    "grinding_noise": "Grinding or rough metallic noise",
+    "noise_during_spin": "Noise mainly during the spin cycle",
+    "noise_during_drain": "Noise mainly while draining water",
+    "high_vibration": "Heavy vibration or shaking",
+    "machine_walks": "Machine moves across the floor",
+    "water_not_draining": "Water left standing in the drum",
+    "burning_smell": "Burning or hot electrical smell",
+    "rattling_noise": "Rattling or clattering noise",
+    "humming_noise": "Humming or buzzing noise",
+    "noise_when_empty": "Noise still present with an empty drum"
+  },
+  "fault_names": {
+    "drum_bearing": "Worn drum bearing",
+    "foreign_object": "Foreign object in drum or door seal",
+    "drain_pump_blockage": "Drain pump blockage or worn pump",
+    "motor_or_carbon_brushes": "Motor fault or worn carbon brushes",
+    "unbalanced_load": "Unbalanced or overloaded drum",
+    "suspension_shock_absorbers": "Worn suspension or shock absorbers"
+  },
+  "fault_catalogue": {
+    "drum_bearing": {
+      "name": "Worn drum bearing",
+      "prior": 0.2,
+      "severity": "high",
+      "repairability": "likely repairable - professional recommended",
+      "next_step": "Stop using the spin cycle and book a technician. A failing bearing can damage the outer drum and shaft if the machine keeps running."
+    },
+    "foreign_object": {
+      "name": "Foreign object in drum or door seal",
+      "prior": 0.18,
+      "severity": "low",
+      "repairability": "user-resolvable",
+      "next_step": "Switch off and unplug the machine, then check the door seal folds and the drum for coins, wire clips or buttons and remove anything you find."
+    },
+    "drain_pump_blockage": {
+      "name": "Drain pump blockage or worn pump",
+      "prior": 0.17,
+      "severity": "medium",
+      "repairability": "user-resolvable with care",
+      "next_step": "Switch off and unplug, place a towel and a shallow tray under the filter flap, then open and clean the drain pump filter following the owner's manual."
+    },
+    "motor_or_carbon_brushes": {
+      "name": "Motor fault or worn carbon brushes",
+      "prior": 0.1,
+      "severity": "high",
+      "repairability": "likely repairable - professional recommended",
+      "next_step": "Stop running the machine and arrange a technician inspection. Do not open the motor housing yourself."
+    },
+    "unbalanced_load": {
+      "name": "Unbalanced or overloaded drum",
+      "prior": 0.22,
+      "severity": "low",
+      "repairability": "user-resolvable",
+      "next_step": "Pause the cycle, redistribute the laundry evenly around the drum, remove a few items if it is packed, and check the machine sits level on its feet."
+    },
+    "suspension_shock_absorbers": {
+      "name": "Worn suspension or shock absorbers",
+      "prior": 0.13,
+      "severity": "medium",
+      "repairability": "likely repairable - professional recommended",
+      "next_step": "Reduce load sizes and avoid the highest spin speeds, and have the damper and spring assembly inspected by a technician."
+    }
+  },
+  "belief_history": [
+    {
+      "step": "prior",
+      "detail": "fault-model priors",
+      "beliefs": {
+        "drum_bearing": 0.2,
+        "foreign_object": 0.18,
+        "drain_pump_blockage": 0.17,
+        "motor_or_carbon_brushes": 0.1,
+        "unbalanced_load": 0.22,
+        "suspension_shock_absorbers": 0.13
+      },
+      "entropy": 2.5396904585777946
+    },
+    {
+      "step": "question_1",
+      "detail": "q_drum_rotate = no",
+      "beliefs": {
+        "drum_bearing": 0.0582835494681626,
+        "foreign_object": 0.10491038904269269,
+        "drain_pump_blockage": 0.23531983097770653,
+        "motor_or_carbon_brushes": 0.12385254261984556,
+        "unbalanced_load": 0.3109427364126475,
+        "suspension_shock_absorbers": 0.16669095147894505
+      },
+      "entropy": 2.39952658756067
+    },
+    {
+      "step": "question_2",
+      "detail": "q_drain_only = no",
+      "beliefs": {
+        "drum_bearing": 0.07248104525296836,
+        "foreign_object": 0.11673263077583328,
+        "drain_pump_blockage": 0.046206666348767356,
+        "motor_or_carbon_brushes": 0.15402222116255784,
+        "unbalanced_load": 0.3988975251537838,
+        "suspension_shock_absorbers": 0.21165991130608933
+      },
+      "entropy": 2.259846817342368
+    },
+    {
+      "step": "question_3",
+      "detail": "q_empty_quiet = yes",
+      "beliefs": {
+        "drum_bearing": 0.013220538942228154,
+        "foreign_object": 0.05323006468844494,
+        "drain_pump_blockage": 0.029498327514846576,
+        "motor_or_carbon_brushes": 0.056187290504469675,
+        "unbalanced_load": 0.6548299934366982,
+        "suspension_shock_absorbers": 0.19303378491331236
+      },
+      "entropy": 1.5491451052437646
+    },
+    {
+      "step": "question_4",
+      "detail": "q_walks = yes",
+      "beliefs": {
+        "drum_bearing": 0.006437113096505636,
+        "foreign_object": 0.008639283366362828,
+        "drain_pump_blockage": 0.0014362808596578205,
+        "motor_or_carbon_brushes": 0.004559621776691495,
+        "unbalanced_load": 0.7439561331070199,
+        "suspension_shock_absorbers": 0.23497156779376233
+      },
+      "entropy": 0.963515706611774
+    }
+  ],
+  "initial_beliefs": {
+    "drum_bearing": 0.2,
+    "foreign_object": 0.18,
+    "drain_pump_blockage": 0.17,
+    "motor_or_carbon_brushes": 0.1,
+    "unbalanced_load": 0.22,
+    "suspension_shock_absorbers": 0.13
+  },
+  "final_beliefs": {
+    "drum_bearing": 0.006437113096505636,
+    "foreign_object": 0.008639283366362828,
+    "drain_pump_blockage": 0.0014362808596578205,
+    "motor_or_carbon_brushes": 0.004559621776691495,
+    "unbalanced_load": 0.7439561331070199,
+    "suspension_shock_absorbers": 0.23497156779376233
+  },
+  "entropy_initial": 2.5396904585777946,
+  "entropy_final": 0.963515706611774,
+  "qa_history": [
+    {
+      "round": 1,
+      "id": "q_drum_rotate",
+      "text": "With the machine switched OFF and unplugged, does rotating the drum by hand produce a grinding or rough sound?",
+      "safety": "safe_user",
+      "answer": false,
+      "expected_gain_bits": 0.357,
+      "p_yes_expected": 0.3137,
+      "entropy_before": 2.5397,
+      "entropy_after": 2.3995
+    },
+    {
+      "round": 2,
+      "id": "q_drain_only",
+      "text": "Does the noise happen only during draining?",
+      "safety": "safe_user",
+      "answer": false,
+      "expected_gain_bits": 0.4524,
+      "p_yes_expected": 0.2361,
+      "entropy_before": 2.3995,
+      "entropy_after": 2.2598
+    },
+    {
+      "round": 3,
+      "id": "q_empty_quiet",
+      "text": "Does the noise go away when you run the machine completely empty?",
+      "safety": "safe_user",
+      "answer": true,
+      "expected_gain_bits": 0.3115,
+      "p_yes_expected": 0.5482,
+      "entropy_before": 2.2598,
+      "entropy_after": 1.5491
+    },
+    {
+      "round": 4,
+      "id": "q_walks",
+      "text": "Does the machine move or walk across the floor during the spin cycle?",
+      "safety": "safe_user",
+      "answer": true,
+      "expected_gain_bits": 0.1686,
+      "p_yes_expected": 0.6161,
+      "entropy_before": 1.5491,
+      "entropy_after": 0.9635
+    }
+  ],
+  "initial_retrieval": {
+    "query": "Unbalanced or overloaded drum Unbalanced or overloaded drum Worn drum bearing",
+    "results": [
+      {
+        "ref": "unbalanced_load#0",
+        "doc_id": "unbalanced_load",
+        "title": "Unbalanced and Overloaded Loads",
+        "source": "Source: RepairMind prototype knowledge base (curated for evaluation)",
+        "score": 11.481,
+        "snippet": "An unbalanced load is the single most common cause of noise and vibration complaints, and it is not a fault in the machine at all. When hea\u2026"
+      },
+      {
+        "ref": "unbalanced_load#2",
+        "doc_id": "unbalanced_load",
+        "title": "Unbalanced and Overloaded Loads",
+        "source": "Source: RepairMind prototype knowledge base (curated for evaluation)",
+        "score": 10.727,
+        "snippet": "The distinguishing test is simple. Run the machine empty. If the noise and vibration disappear with an empty drum, the load rather than the\u2026"
+      },
+      {
+        "ref": "suspension#2",
+        "doc_id": "suspension",
+        "title": "Suspension Springs and Shock Absorbers",
+        "source": "Source: RepairMind prototype knowledge base (curated for evaluation)",
+        "score": 10.165,
+        "snippet": "Worn suspension and an unbalanced load produce very similar symptoms, which makes them hard to separate from a description alone. The usefu\u2026"
+      }
+    ]
+  },
+  "final_retrieval": {
+    "query": "Unbalanced or overloaded drum Unbalanced or overloaded drum Worn suspension or shock absorbers",
+    "results": [
+      {
+        "ref": "suspension#2",
+        "doc_id": "suspension",
+        "title": "Suspension Springs and Shock Absorbers",
+        "source": "Source: RepairMind prototype knowledge base (curated for evaluation)",
+        "score": 14.12,
+        "snippet": "Worn suspension and an unbalanced load produce very similar symptoms, which makes them hard to separate from a description alone. The usefu\u2026"
+      },
+      {
+        "ref": "suspension#1",
+        "doc_id": "suspension",
+        "title": "Suspension Springs and Shock Absorbers",
+        "source": "Source: RepairMind prototype knowledge base (curated for evaluation)",
+        "score": 12.296,
+        "snippet": "When the dampers are worn the drum is no longer controlled. The machine vibrates heavily during spin, bangs as the drum contacts the cabine\u2026"
+      },
+      {
+        "ref": "unbalanced_load#0",
+        "doc_id": "unbalanced_load",
+        "title": "Unbalanced and Overloaded Loads",
+        "source": "Source: RepairMind prototype knowledge base (curated for evaluation)",
+        "score": 11.857,
+        "snippet": "An unbalanced load is the single most common cause of noise and vibration complaints, and it is not a fault in the machine at all. When hea\u2026"
+      }
+    ]
+  },
+  "verification": {
+    "should_stop": true,
+    "reason": "budget_reached",
+    "message": "Question budget reached: 4 of 4 questions asked.",
+    "confident": false,
+    "top_fault": "unbalanced_load",
+    "top_probability": 0.744,
+    "runner_up_fault": "suspension_shock_absorbers",
+    "runner_up_probability": 0.235,
+    "margin": 0.509,
+    "best_remaining_gain": 0.1434,
+    "questions_asked": 4,
+    "thresholds": {
+      "confidence": 0.75,
+      "margin": 0.3,
+      "min_useful_gain": 0.05,
+      "question_budget": 4
+    }
+  },
+  "model_note": "PROTOTYPE LIKELIHOOD MODEL. All prior probabilities and conditional likelihoods below are hand-specified, expert-style estimates authored for this final-year prototype. They are NOT calibrated from real service data and must not be read as empirical failure rates. Calibration against curated real fault cases is planned future work.",
+  "disclaimer": "Probabilities come from a hand-specified prototype likelihood model and are not yet calibrated on real data. RepairMind is a diagnostic aid, not a replacement for a certified technician."
+}

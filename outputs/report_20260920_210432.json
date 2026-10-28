@@ -1,0 +1,265 @@
+{
+  "session_id": "20260920_210432",
+  "timestamp": "2026-09-20T21:04:32",
+  "tool": "RepairMind AI prototype v0.1",
+  "device": {
+    "device_type": "washing machine",
+    "brand": "Samsung",
+    "model": "WW80T554DAN",
+    "model_known": true
+  },
+  "description": "My washing machine makes a loud grinding noise during the spin cycle and vibrates a lot",
+  "symptom_matches": [
+    [
+      "grinding_noise",
+      "grinding"
+    ],
+    [
+      "noise_during_spin",
+      "spin cycle"
+    ],
+    [
+      "high_vibration",
+      "vibrates"
+    ]
+  ],
+  "symptom_names": {
+    "grinding_noise": "Grinding or rough metallic noise",
+    "noise_during_spin": "Noise mainly during the spin cycle",
+    "noise_during_drain": "Noise mainly while draining water",
+    "high_vibration": "Heavy vibration or shaking",
+    "machine_walks": "Machine moves across the floor",
+    "water_not_draining": "Water left standing in the drum",
+    "burning_smell": "Burning or hot electrical smell",
+    "rattling_noise": "Rattling or clattering noise",
+    "humming_noise": "Humming or buzzing noise",
+    "noise_when_empty": "Noise still present with an empty drum"
+  },
+  "fault_names": {
+    "drum_bearing": "Worn drum bearing",
+    "foreign_object": "Foreign object in drum or door seal",
+    "drain_pump_blockage": "Drain pump blockage or worn pump",
+    "motor_or_carbon_brushes": "Motor fault or worn carbon brushes",
+    "unbalanced_load": "Unbalanced or overloaded drum",
+    "suspension_shock_absorbers": "Worn suspension or shock absorbers"
+  },
+  "fault_catalogue": {
+    "drum_bearing": {
+      "name": "Worn drum bearing",
+      "prior": 0.2,
+      "severity": "high",
+      "repairability": "likely repairable - professional recommended",
+      "next_step": "Stop using the spin cycle and book a technician. A failing bearing can damage the outer drum and shaft if the machine keeps running."
+    },
+    "foreign_object": {
+      "name": "Foreign object in drum or door seal",
+      "prior": 0.18,
+      "severity": "low",
+      "repairability": "user-resolvable",
+      "next_step": "Switch off and unplug the machine, then check the door seal folds and the drum for coins, wire clips or buttons and remove anything you find."
+    },
+    "drain_pump_blockage": {
+      "name": "Drain pump blockage or worn pump",
+      "prior": 0.17,
+      "severity": "medium",
+      "repairability": "user-resolvable with care",
+      "next_step": "Switch off and unplug, place a towel and a shallow tray under the filter flap, then open and clean the drain pump filter following the owner's manual."
+    },
+    "motor_or_carbon_brushes": {
+      "name": "Motor fault or worn carbon brushes",
+      "prior": 0.1,
+      "severity": "high",
+      "repairability": "likely repairable - professional recommended",
+      "next_step": "Stop running the machine and arrange a technician inspection. Do not open the motor housing yourself."
+    },
+    "unbalanced_load": {
+      "name": "Unbalanced or overloaded drum",
+      "prior": 0.22,
+      "severity": "low",
+      "repairability": "user-resolvable",
+      "next_step": "Pause the cycle, redistribute the laundry evenly around the drum, remove a few items if it is packed, and check the machine sits level on its feet."
+    },
+    "suspension_shock_absorbers": {
+      "name": "Worn suspension or shock absorbers",
+      "prior": 0.13,
+      "severity": "medium",
+      "repairability": "likely repairable - professional recommended",
+      "next_step": "Reduce load sizes and avoid the highest spin speeds, and have the damper and spring assembly inspected by a technician."
+    }
+  },
+  "belief_history": [
+    {
+      "step": "prior",
+      "detail": "fault-model priors",
+      "beliefs": {
+        "drum_bearing": 0.2,
+        "foreign_object": 0.18,
+        "drain_pump_blockage": 0.17,
+        "motor_or_carbon_brushes": 0.1,
+        "unbalanced_load": 0.22,
+        "suspension_shock_absorbers": 0.13
+      },
+      "entropy": 2.5396904585777946
+    },
+    {
+      "step": "symptoms",
+      "detail": "applied symptoms: grinding_noise, noise_during_spin, high_vibration",
+      "beliefs": {
+        "drum_bearing": 0.5690649945991516,
+        "foreign_object": 0.22762599783966064,
+        "drain_pump_blockage": 0.0035830018178465103,
+        "motor_or_carbon_brushes": 0.023711041441631314,
+        "unbalanced_load": 0.08867929499170112,
+        "suspension_shock_absorbers": 0.08733566931000868
+      },
+      "entropy": 1.723132908498728
+    },
+    {
+      "step": "question_1",
+      "detail": "q_object_visible = no",
+      "beliefs": {
+        "drum_bearing": 0.6942830258965539,
+        "foreign_object": 0.05846593902286768,
+        "drain_pump_blockage": 0.004141337347453129,
+        "motor_or_carbon_brushes": 0.029537479610511275,
+        "unbalanced_load": 0.10477583489056413,
+        "suspension_shock_absorbers": 0.10879638323204988
+      },
+      "entropy": 1.4770223184831146
+    },
+    {
+      "step": "question_2",
+      "detail": "q_drum_rotate = yes",
+      "beliefs": {
+        "drum_bearing": 0.9085355721562537,
+        "foreign_object": 0.05738119403092127,
+        "drain_pump_blockage": 0.0003387084369880771,
+        "motor_or_carbon_brushes": 0.007247364350259587,
+        "unbalanced_load": 0.005141594073479009,
+        "suspension_shock_absorbers": 0.021355566952098254
+      },
+      "entropy": 0.5753492813302697
+    }
+  ],
+  "initial_beliefs": {
+    "drum_bearing": 0.2,
+    "foreign_object": 0.18,
+    "drain_pump_blockage": 0.17,
+    "motor_or_carbon_brushes": 0.1,
+    "unbalanced_load": 0.22,
+    "suspension_shock_absorbers": 0.13
+  },
+  "final_beliefs": {
+    "drum_bearing": 0.9085355721562537,
+    "foreign_object": 0.05738119403092127,
+    "drain_pump_blockage": 0.0003387084369880771,
+    "motor_or_carbon_brushes": 0.007247364350259587,
+    "unbalanced_load": 0.005141594073479009,
+    "suspension_shock_absorbers": 0.021355566952098254
+  },
+  "entropy_initial": 2.5396904585777946,
+  "entropy_final": 0.5753492813302697,
+  "qa_history": [
+    {
+      "round": 1,
+      "id": "q_object_visible",
+      "text": "Can you see or feel any object between the drum and the door seal?",
+      "safety": "safe_user",
+      "answer": false,
+      "expected_gain_bits": 0.3764,
+      "p_yes_expected": 0.2213,
+      "entropy_before": 1.7231,
+      "entropy_after": 1.477
+    },
+    {
+      "round": 2,
+      "id": "q_drum_rotate",
+      "text": "With the machine switched OFF and unplugged, does rotating the drum by hand produce a grinding or rough sound?",
+      "safety": "safe_user",
+      "answer": true,
+      "expected_gain_bits": 0.3088,
+      "p_yes_expected": 0.6113,
+      "entropy_before": 1.477,
+      "entropy_after": 0.5753
+    }
+  ],
+  "initial_retrieval": {
+    "query": "grinding noise Grinding or rough metallic noise noise during spin Noise mainly during the spin cycle high vibration Heavy vibration or shaking Worn drum bearing Worn drum bearing Foreign object in drum or door seal",
+    "results": [
+      {
+        "ref": "bearing_symptoms#1",
+        "doc_id": "bearing_symptoms",
+        "title": "Drum Bearing Wear",
+        "source": "Source: RepairMind prototype knowledge base (curated for evaluation)",
+        "score": 17.593,
+        "snippet": "The classic sign is a harsh grinding or rumbling sound that rises and falls with drum speed. It is loudest during the spin cycle, when the\u2026"
+      },
+      {
+        "ref": "spin_noise_general#1",
+        "doc_id": "spin_noise_general",
+        "title": "Interpreting Spin-Cycle Noise",
+        "source": "Source: RepairMind prototype knowledge base (curated for evaluation)",
+        "score": 16.535,
+        "snippet": "Character is the first clue. A steady grinding or rumbling that tracks drum speed points towards bearings. An irregular rattle or clatter s\u2026"
+      },
+      {
+        "ref": "bearing_symptoms#2",
+        "doc_id": "bearing_symptoms",
+        "title": "Drum Bearing Wear",
+        "source": "Source: RepairMind prototype knowledge base (curated for evaluation)",
+        "score": 16.009,
+        "snippet": "A second sign is mechanical play. With the machine switched off and unplugged, a healthy drum can be rocked only very slightly. If the drum\u2026"
+      }
+    ]
+  },
+  "final_retrieval": {
+    "query": "grinding noise Grinding or rough metallic noise noise during spin Noise mainly during the spin cycle high vibration Heavy vibration or shaking Worn drum bearing Worn drum bearing Foreign object in drum or door seal",
+    "results": [
+      {
+        "ref": "bearing_symptoms#1",
+        "doc_id": "bearing_symptoms",
+        "title": "Drum Bearing Wear",
+        "source": "Source: RepairMind prototype knowledge base (curated for evaluation)",
+        "score": 17.593,
+        "snippet": "The classic sign is a harsh grinding or rumbling sound that rises and falls with drum speed. It is loudest during the spin cycle, when the\u2026"
+      },
+      {
+        "ref": "spin_noise_general#1",
+        "doc_id": "spin_noise_general",
+        "title": "Interpreting Spin-Cycle Noise",
+        "source": "Source: RepairMind prototype knowledge base (curated for evaluation)",
+        "score": 16.535,
+        "snippet": "Character is the first clue. A steady grinding or rumbling that tracks drum speed points towards bearings. An irregular rattle or clatter s\u2026"
+      },
+      {
+        "ref": "bearing_symptoms#2",
+        "doc_id": "bearing_symptoms",
+        "title": "Drum Bearing Wear",
+        "source": "Source: RepairMind prototype knowledge base (curated for evaluation)",
+        "score": 16.009,
+        "snippet": "A second sign is mechanical play. With the machine switched off and unplugged, a healthy drum can be rocked only very slightly. If the drum\u2026"
+      }
+    ]
+  },
+  "verification": {
+    "should_stop": true,
+    "reason": "sufficient_evidence",
+    "message": "Sufficient evidence: top probability 0.909 >= 0.75 and margin 0.851 >= 0.30.",
+    "confident": true,
+    "top_fault": "drum_bearing",
+    "top_probability": 0.9085,
+    "runner_up_fault": "foreign_object",
+    "runner_up_probability": 0.0574,
+    "margin": 0.8512,
+    "best_remaining_gain": 0.1143,
+    "questions_asked": 2,
+    "thresholds": {
+      "confidence": 0.75,
+      "margin": 0.3,
+      "min_useful_gain": 0.05,
+      "question_budget": 4
+    }
+  },
+  "model_note": "PROTOTYPE LIKELIHOOD MODEL. All prior probabilities and conditional likelihoods below are hand-specified, expert-style estimates authored for this final-year prototype. They are NOT calibrated from real service data and must not be read as empirical failure rates. Calibration against curated real fault cases is planned future work.",
+  "disclaimer": "Probabilities come from a hand-specified prototype likelihood model and are not yet calibrated on real data. RepairMind is a diagnostic aid, not a replacement for a certified technician."
+}

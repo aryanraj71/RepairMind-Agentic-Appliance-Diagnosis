@@ -1,0 +1,15 @@
+# secrets
+.env
+
+# python
+__pycache__/
+*.pyc
+
+# frontend
+web/node_modules/
+web/dist/
+
+# large / generated assets
+report_assets/
+report_assets.zip
+knowledge/manuals/files/

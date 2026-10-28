@@ -1,0 +1,74 @@
+{
+  "label": "SIMULATED EVALUATION",
+  "seed": 20240501,
+  "n_cases": 1000,
+  "answer_noise": 0.1,
+  "conditions": [
+    {
+      "condition": "One-shot (symptoms only)",
+      "strategy": "one_shot",
+      "n_questions": 0,
+      "accuracy": 0.651,
+      "mean_entropy": 1.4296632784763816
+    },
+    {
+      "condition": "Random safe questions, 1 question",
+      "strategy": "random",
+      "n_questions": 1,
+      "accuracy": 0.654,
+      "mean_entropy": 1.2921265463199383
+    },
+    {
+      "condition": "Random safe questions, 2 questions",
+      "strategy": "random",
+      "n_questions": 2,
+      "accuracy": 0.66,
+      "mean_entropy": 1.1827608718246083
+    },
+    {
+      "condition": "Random safe questions, 3 questions",
+      "strategy": "random",
+      "n_questions": 3,
+      "accuracy": 0.669,
+      "mean_entropy": 1.0822821393783024
+    },
+    {
+      "condition": "Info-gain (RepairMind), 1 question",
+      "strategy": "infogain",
+      "n_questions": 1,
+      "accuracy": 0.684,
+      "mean_entropy": 1.0963877738090477
+    },
+    {
+      "condition": "Info-gain (RepairMind), 2 questions",
+      "strategy": "infogain",
+      "n_questions": 2,
+      "accuracy": 0.712,
+      "mean_entropy": 0.9416682736700858
+    },
+    {
+      "condition": "Info-gain (RepairMind), 3 questions",
+      "strategy": "infogain",
+      "n_questions": 3,
+      "accuracy": 0.714,
+      "mean_entropy": 0.8470620761133686
+    },
+    {
+      "condition": "RepairMind loop (verifier decides)",
+      "strategy": "loop",
+      "n_questions": 1.831,
+      "accuracy": 0.719,
+      "mean_entropy": 0.8913922595623076
+    }
+  ],
+  "mean_questions_until_stop": 1.831,
+  "stop_reasons": {
+    "budget_reached": 172,
+    "sufficient_evidence": 806,
+    "no_useful_questions": 22
+  },
+  "confident_case_fraction": 0.806,
+  "accuracy_when_confident": 0.7766749379652605,
+  "prior_entropy": 2.5396904585777946,
+  "note": "Simulated users generated from the same likelihood model - results validate the questioning logic, not real-world accuracy. Real evaluation planned with curated fault cases."
+}
