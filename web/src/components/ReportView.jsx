@@ -18,17 +18,17 @@ function UncertaintyCard({ u }) {
   const after = u?.after;
   const scale = Math.max(before || 0, after || 0, 0.001);
   return (
-    <Card title="Uncertainty reduction" subtitle="Shannon entropy of the belief state, in bits.">
+    <Card title="Uncertainty" subtitle="Entropy, bits">
       <div className="ubars">
         <div className="ubar">
-          <span className="ubar-label">Before evidence</span>
+          <span className="ubar-label">Before</span>
           <span className="ubar-track">
             <span className="ubar-fill ubar-before" style={{ width: `${((before || 0) / scale) * 100}%` }} />
           </span>
           <span className="ubar-value tnum">{num(before)}</span>
         </div>
         <div className="ubar">
-          <span className="ubar-label">After diagnosis</span>
+          <span className="ubar-label">After</span>
           <span className="ubar-track">
             <span className="ubar-fill" style={{ width: `${((after || 0) / scale) * 100}%` }} />
           </span>
@@ -37,7 +37,7 @@ function UncertaintyCard({ u }) {
       </div>
       <p className="big-stat tnum">
         {num(u?.reduced)} bits removed
-        {typeof u?.percent === 'number' && <span className="muted"> · {u.percent.toFixed(1)}% of the initial uncertainty</span>}
+        {typeof u?.percent === 'number' && <span className="muted"> · {u.percent.toFixed(1)}%</span>}
       </p>
     </Card>
   );
@@ -76,9 +76,8 @@ export default function ReportView({ session, onNew }) {
           </h2>
           {!r.confident && (
             <p className="verdict-text">
-              Leading: {top.name} (<span className="tnum">{num(top.probability)}</span>) vs {runner.name} (
-              <span className="tnum">{num(runner.probability)}</span>). Arrange an inspection by a qualified technician
-              before any part is replaced.
+              {top.name} <span className="tnum">{num(top.probability)}</span> vs {runner.name}{' '}
+              <span className="tnum">{num(runner.probability)}</span> · have a technician inspect before replacing parts.
             </p>
           )}
           <p className="verdict-meta">
@@ -89,7 +88,7 @@ export default function ReportView({ session, onNew }) {
       </section>
 
       <div className="grid-2">
-        <Card title="Assessment of the leading hypothesis">
+        <Card title="Assessment">
           <dl className="kv">
             <dt>Severity</dt>
             <dd>
@@ -116,7 +115,7 @@ export default function ReportView({ session, onNew }) {
       {r.explanation && (
         <Card
           title="Explanation"
-          extra={<span className="tag">{r.explanation_source === 'llm' ? 'Written by the language model from the evidence' : 'Template'}</span>}
+          extra={<span className="tag">{r.explanation_source === 'llm' ? 'AI-written from evidence' : 'Template'}</span>}
         >
           <CitedText text={r.explanation} className="prose" />
         </Card>
@@ -140,13 +139,13 @@ export default function ReportView({ session, onNew }) {
               ))}
             </ol>
           ) : (
-            <p className="muted text-13">The manual does not describe a step for this fault.</p>
+            <p className="muted text-13">No manual step for this fault.</p>
           )}
           {removed.length > 0 && (
             <details className="removed">
               <summary>
                 <Icon name="ban" size={14} />
-                Safety filter removed {removed.length} unsafe step{removed.length > 1 ? 's' : ''} (technician-only work)
+                {removed.length} unsafe step{removed.length > 1 ? 's' : ''} removed (technician only)
               </summary>
               <ul>
                 {removed.map((s, i) => (
@@ -164,7 +163,7 @@ export default function ReportView({ session, onNew }) {
         </Card>
         <Card title="Supporting evidence">
           {symptoms.length === 0 && answers.length === 0 ? (
-            <p className="muted text-13">No symptoms were recognised and no questions were answered.</p>
+            <p className="muted text-13">No symptoms or answers.</p>
           ) : (
             <div className="table-wrap">
               <table className="table">

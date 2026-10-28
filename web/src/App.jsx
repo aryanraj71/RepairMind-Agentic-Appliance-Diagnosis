@@ -131,8 +131,8 @@ export default function App() {
           )}
         </main>
         <footer className="footer">
-          RepairMind AI {status?.version ? `v${status.version}` : 'v1.0'} · A diagnostic aid, not a replacement for a
-          certified technician. Probabilities come from a hand-specified likelihood model.
+          RepairMind {status?.version ? `v${status.version}` : 'v1.0'} · A diagnostic aid, not a substitute for a certified
+          technician.
         </footer>
       </div>
     );

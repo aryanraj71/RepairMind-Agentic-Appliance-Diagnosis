@@ -41,7 +41,7 @@ export default function VerifierCard({ verification, faultNames }) {
   }
 
   return (
-    <Card title="Verifier" subtitle="Decides when the evidence justifies a diagnosis.">
+    <Card title="Verifier">
       <div className={`verdict-line tone-${tone}`}>
         <Icon name={icon} size={16} />
         {head}

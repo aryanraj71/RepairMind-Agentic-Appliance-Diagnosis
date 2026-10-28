@@ -31,7 +31,7 @@ export default function EvidenceCard({ retrieval }) {
   const kb = retrieval.kb || [];
   const manual = retrieval.manual || [];
   return (
-    <Card title="Retrieved evidence" subtitle="Hybrid search (BM25 + sentence embeddings) over your manual and the knowledge base.">
+    <Card title="Retrieved evidence" subtitle="BM25 + embeddings">
       {retrieval.query && (
         <p className="query">
           <span className="query-label">query</span>
@@ -39,7 +39,7 @@ export default function EvidenceCard({ retrieval }) {
         </p>
       )}
       {kb.length === 0 && manual.length === 0 ? (
-        <EmptyState title="No passages matched">The report will rely on the fault model alone.</EmptyState>
+        <EmptyState title="No passages matched" />
       ) : (
         <>
           <SourceList title="From the manual" items={manual} />

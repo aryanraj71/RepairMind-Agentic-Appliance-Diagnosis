@@ -181,6 +181,53 @@ const PATHS = {
       <path d="M12 12v.05" />
     </>
   ),
+  washer: (
+    <>
+      <rect x="4.5" y="3" width="15" height="18" rx="2" />
+      <path d="M4.5 7h15" />
+      <path d="M7.5 5h.01" />
+      <path d="M10 5h.01" />
+      <circle cx="12" cy="14" r="4.2" />
+      <path d="M9.7 14.6c.8-.6 1.5-.6 2.3 0s1.5.6 2.3 0" />
+    </>
+  ),
+  fridge: (
+    <>
+      <rect x="6" y="2.5" width="12" height="19" rx="2" />
+      <path d="M6 9.5h12" />
+      <path d="M9 5.2v2" />
+      <path d="M9 12.5v3" />
+    </>
+  ),
+  ac: (
+    <>
+      <rect x="2.5" y="5" width="19" height="8" rx="2" />
+      <path d="M5.5 10.5h13" />
+      <path d="M8 16c0 1.4-.9 2.1-.9 3.5" />
+      <path d="M12 16v3.5" />
+      <path d="M16 16c0 1.4.9 2.1.9 3.5" />
+    </>
+  ),
+  microwave: (
+    <>
+      <rect x="2.5" y="5" width="19" height="14" rx="2" />
+      <rect x="5" y="7.5" width="10" height="9" rx="1" />
+      <path d="M17.6 9h1" />
+      <path d="M17.6 12h1" />
+      <path d="M17.6 15h1" />
+    </>
+  ),
+  dishwasher: (
+    <>
+      <rect x="4.5" y="3" width="15" height="18" rx="2" />
+      <path d="M4.5 7.5h15" />
+      <path d="M10 5.2h4" />
+      <path d="M7.5 17.5h9" />
+      <path d="M9 17.5v-4.5" />
+      <path d="M12 17.5v-4.5" />
+      <path d="M15 17.5v-4.5" />
+    </>
+  ),
   mic: (
     <>
       <rect x="9" y="3.5" width="6" height="11" rx="3" />
@@ -224,11 +271,12 @@ export default function Icon({ name, size = 16, title, className = '' }) {
 export function Logo({ size = 28 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false" className="logo">
+      {/* Appliance-neutral mark: a diagnostic lens with a signal trace through it. */}
       <rect x="0.5" y="0.5" width="31" height="31" rx="7" fill="var(--btn-primary)" />
-      <rect x="7" y="6" width="18" height="20" rx="3" fill="none" stroke="#fff" strokeWidth="1.6" />
-      <path d="M7 10.5h18" stroke="#fff" strokeWidth="1.6" />
-      <circle cx="16" cy="18" r="4.6" fill="none" stroke="#fff" strokeWidth="1.6" />
-      <circle cx="10" cy="8.3" r="0.9" fill="#fff" />
+      <circle cx="14.5" cy="14.5" r="8" fill="none" stroke="#fff" strokeWidth="1.7" />
+      <path d="M20.3 20.3 25 25" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
+      <path d="M8.6 15h2.6l1.5-3.6 2.4 7 1.7-4.6h2.4" fill="none" stroke="#fff" strokeWidth="1.5"
+            strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

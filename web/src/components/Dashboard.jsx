@@ -62,7 +62,7 @@ function SimulatedEval({ sim }) {
   return (
     <Card
       title="Questioning strategies compared"
-      subtitle={`Top-1 accuracy over ${sim.n_cases ?? '—'} simulated cases with ${pct0(sim.answer_noise)} answer noise.`}
+      subtitle={`Top-1 accuracy · ${sim.n_cases ?? '—'} cases · ${pct0(sim.answer_noise)} answer noise`}
       extra={
         <div className="card-extra-row">
           <span className="badge badge-caution">
@@ -75,10 +75,7 @@ function SimulatedEval({ sim }) {
     >
       <div className="inline-alert inline-alert-caution">
         <Icon name="info" size={16} />
-        <span>
-          <strong>Simulated evaluation.</strong> Users are generated from the same likelihood model RepairMind reasons with, so
-          this validates the questioning logic, not real-world accuracy.
-        </span>
+        <span>Simulated users come from RepairMind’s own model — this tests the questioning logic, not real-world accuracy.</span>
       </div>
 
       {table ? (
@@ -164,9 +161,9 @@ function ScenarioEval({ sc }) {
   const [table, setTable] = useState(false);
   if (!sc) {
     return (
-      <Card title="Scenario evaluation" subtitle="End-to-end runs on written complaints, including typos and Hinglish.">
+      <Card title="Scenario evaluation">
         <EmptyState icon="chart" title="Not run yet">
-          Run <span className="mono">python evaluate_scenarios.py</span> on the server to populate this section.
+          Run <span className="mono">python evaluate_scenarios.py</span>
         </EmptyState>
       </Card>
     );
@@ -181,7 +178,7 @@ function ScenarioEval({ sc }) {
   return (
     <Card
       title="Scenario evaluation"
-      subtitle={`${sc.n_cases ?? '—'} written complaints run end to end: keyword rules versus the language-model extractor.`}
+      subtitle={`${sc.n_cases ?? '—'} written complaints · rules vs language model`}
       extra={<ViewToggle table={table} onChange={setTable} />}
     >
       {table ? (
@@ -268,7 +265,7 @@ function SessionsTable({ sessions }) {
   if (!sessions.length) {
     return (
       <EmptyState icon="clock" title="No diagnoses yet">
-        Run one from the Diagnose tab and it will appear here.
+        Run one from the Diagnose tab.
       </EmptyState>
     );
   }
@@ -397,7 +394,7 @@ export default function Dashboard() {
       <div className="page-head page-head-row">
         <div>
           <h1 className="page-title">Dashboard</h1>
-          <p className="page-sub">Your diagnosis history and the evaluation of the questioning strategy.</p>
+          <p className="page-sub">History and evaluation</p>
         </div>
         <button type="button" className="btn btn-sm" onClick={load} disabled={state.loading}>
           <Icon name="refresh" size={16} />

@@ -95,10 +95,9 @@ function PasswordForm() {
 }
 
 export default function AccountPage({ user, stats, onRefresh }) {
+  // Refresh the stats once when the page opens.
   useEffect(() => {
     onRefresh?.();
-    // refresh once when the page opens
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const rate = stats && stats.sessions ? stats.confident / stats.sessions : null;
@@ -107,7 +106,6 @@ export default function AccountPage({ user, stats, onRefresh }) {
     <div className="page">
       <div className="page-head">
         <h1 className="page-title">Account</h1>
-        <p className="page-sub">Your profile, diagnosis activity and password.</p>
       </div>
 
       <div className="account-grid">
@@ -158,7 +156,7 @@ export default function AccountPage({ user, stats, onRefresh }) {
           )}
         </Card>
 
-        <Card title="Change password" subtitle="You stay signed in on this device after changing it.">
+        <Card title="Change password">
           <PasswordForm />
         </Card>
       </div>

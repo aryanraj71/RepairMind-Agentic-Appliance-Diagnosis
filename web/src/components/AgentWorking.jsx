@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import Card from './Card.jsx';
 import { EventList } from './AgentTrace.jsx';
-import { Spinner } from './States.jsx';
+import { ScanVisual } from './Visuals.jsx';
 
 const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
@@ -26,34 +26,29 @@ export default function AgentWorking({ session, pending, status, dim = false }) 
   const label =
     device?.label || (pending ? `${pending.brand} ${pending.device_type} (${pending.model})` : 'Washing machine');
 
-  let headline = 'Starting the diagnostic session…';
-  let sub = 'Validating the device details.';
+  let headline = 'Starting the session';
+  let sub = label;
   if (session) {
     if (session.stage === 'manual_decision') {
-      headline = 'Waiting for your decision about the manual';
-      sub = 'The manual agent has finished searching.';
+      headline = 'Your call on the manual';
     } else if (searching) {
-      headline = 'Searching the web for the manual — this can take up to a minute';
-      sub = `Checking the local library, searching the web${searchModel ? ` with ${searchModel}` : ''}, and verifying that the PDF matches ${
-        manual.requested_model || 'your model'
-      }.`;
+      headline = 'Searching the web for the manual';
+      sub = `Can take up to a minute${searchModel ? ` · ${searchModel}` : ''}`;
     } else {
-      headline = 'Reading the complaint and preparing the first question';
-      sub = 'Extracting symptoms, checking error codes and retrieving evidence.';
+      headline = 'Reading the complaint';
+      sub = 'Symptoms, error codes, evidence';
     }
   }
 
   return (
     <Card className={`working ${dim ? 'working-dim' : ''}`}>
       <div className="working-head">
-        {!dim && <Spinner />}
+        <ScanVisual active={!dim} />
         <div className="working-titles">
           <h2 className="working-title">{headline}</h2>
-          <p className="working-sub">
-            {label} · {sub}
-          </p>
+          <p className="working-sub">{sub}</p>
         </div>
-        {searching && !dim && <span className="working-elapsed tnum">{clock(elapsed)} elapsed</span>}
+        {searching && !dim && <span className="working-elapsed tnum">{clock(elapsed)}</span>}
       </div>
       <EventList events={session?.events || []} live={!dim} />
     </Card>

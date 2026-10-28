@@ -61,7 +61,7 @@ export default function QuestionCard({ question, budget, busy, active, onAnswer 
             {busy}
           </span>
         ) : (
-          '“Not sure” is a valid answer — the beliefs are left unchanged rather than guessed.'
+          'Not sure is fine — nothing gets guessed.'
         )}
       </p>
     </section>

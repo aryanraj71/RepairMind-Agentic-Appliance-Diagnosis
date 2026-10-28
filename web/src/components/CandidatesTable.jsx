@@ -10,10 +10,7 @@ export default function CandidatesTable({ candidates }) {
   const hasControl = candidates.some((c) => c.is_control);
 
   return (
-    <Card
-      title="Why this question?"
-      subtitle="Every safe question is scored by expected information gain over the current beliefs. The highest is asked."
-    >
+    <Card title="Why this question?" subtitle="Ranked by expected information gain">
       <div className="table-wrap">
         <table className="table cand-table">
           <thead>
@@ -69,10 +66,16 @@ export default function CandidatesTable({ candidates }) {
           </tbody>
         </table>
       </div>
-      <p className="card-foot">
-        {blocked > 0 && `The safety filter removed ${blocked} technician-only check${blocked > 1 ? 's' : ''} from selection. `}
-        {hasControl && 'The control question has the same P(yes) under every fault, so it carries about 0 bits and is never chosen.'}
-      </p>
+      {(blocked > 0 || hasControl) && (
+        <p className="card-foot">
+          {[
+            blocked > 0 && `${blocked} technician-only check${blocked > 1 ? 's' : ''} blocked`,
+            hasControl && 'control question ≈ 0 bits, never chosen',
+          ]
+            .filter(Boolean)
+            .join(' · ')}
+        </p>
+      )}
     </Card>
   );
 }

@@ -47,8 +47,8 @@ export default function Header({ status, statusError, tabs, tab, onTab, user, on
         <div className="brand">
           <Logo size={28} />
           <div>
-            <div className="brand-name">RepairMind AI</div>
-            <div className="brand-sub">Agentic diagnostic assistant for washing machines</div>
+            <div className="brand-name">RepairMind</div>
+            <div className="brand-sub">Home appliance diagnostics</div>
           </div>
         </div>
         <nav className="tabs" aria-label="Main">

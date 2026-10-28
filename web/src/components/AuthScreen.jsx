@@ -2,33 +2,22 @@ import { useRef, useState } from 'react';
 import { api } from '../api.js';
 import Icon, { Logo } from './Icons.jsx';
 import { Spinner } from './States.jsx';
+import { ApplianceRing, LiveDiagnosisCard } from './Visuals.jsx';
 
 const DEMO = { email: 'demo@repairmind.app', password: 'repairmind123' };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const VALUE_POINTS = [
-  {
-    icon: 'target',
-    title: 'Asks the right question, not twenty',
-    text: 'Each question is chosen by expected information gain, so most cases need two or three.',
-  },
-  {
-    icon: 'book',
-    title: "Grounded in your machine's own manual",
-    text: 'Finds the manual for your model and cites the page behind every step.',
-  },
-  {
-    icon: 'shield',
-    title: "Says 'not sure' instead of guessing",
-    text: 'A verifier only signs off on a diagnosis when the evidence is sufficient.',
-  },
+const CHIPS = [
+  ['target', 'Fewer questions'],
+  ['book', 'Cites your manual'],
+  ['shield', 'Never guesses'],
 ];
 
 function validate(mode, { name, email, password }) {
   const errors = {};
   if (mode === 'register' && !name.trim()) errors.name = 'Enter your name.';
-  if (!email.trim()) errors.email = 'Enter your email address.';
-  else if (!EMAIL_RE.test(email.trim())) errors.email = 'Enter a valid email address, like name@example.com.';
+  if (!email.trim()) errors.email = 'Enter your email.';
+  else if (!EMAIL_RE.test(email.trim())) errors.email = 'Enter a valid email, like name@example.com.';
   if (!password) errors.password = 'Enter your password.';
   else if (mode === 'register' && password.length < 8) errors.password = 'Use at least 8 characters.';
   return errors;
@@ -62,7 +51,7 @@ function Field({ id, label, error, hint, children }) {
   );
 }
 
-export default function AuthScreen({ status, notice, onAuthed }) {
+export default function AuthScreen({ notice, onAuthed }) {
   const [mode, setMode] = useState('signin');
   const [values, setValues] = useState({ name: '', email: '', password: '' });
   const [touched, setTouched] = useState({});
@@ -74,6 +63,7 @@ export default function AuthScreen({ status, notice, onAuthed }) {
 
   const errors = validate(mode, values);
   const visible = (field) => (touched[field] || submitted) && errors[field];
+  const describedBy = (field) => (visible(field) ? `${field}-error` : undefined);
 
   const set = (field) => (e) => {
     setValues((v) => ({ ...v, [field]: e.target.value }));
@@ -113,51 +103,43 @@ export default function AuthScreen({ status, notice, onAuthed }) {
     }
   };
 
-  const describedBy = (field) => (visible(field) ? `${field}-error` : undefined);
-  const llm = status?.llm;
-
   return (
     <div className="auth">
-      <aside className="auth-brand">
-        <div className="auth-brand-top">
-          <div className="brand">
-            <Logo size={32} />
-            <div className="brand-name">RepairMind AI</div>
-          </div>
-          <h1 className="auth-title">Diagnose washing-machine faults the way a technician does.</h1>
-          <p className="auth-lede">
-            Describe the problem in your own words. RepairMind finds your manual, asks the few questions that matter, and
-            tells you when the evidence is not enough.
+      <aside className="auth-hero">
+        <div className="brand enter" style={{ '--i': 0 }}>
+          <Logo size={32} />
+          <span className="brand-name brand-name-lg">RepairMind</span>
+        </div>
+
+        <div className="hero-body">
+          <h1 className="hero-title enter" style={{ '--i': 1 }}>
+            Find the fault. Skip the guesswork.
+          </h1>
+          <p className="hero-sub enter" style={{ '--i': 2 }}>
+            AI diagnostics for home appliances, grounded in your manual.
           </p>
-          <ul className="value-list">
-            {VALUE_POINTS.map((p) => (
-              <li key={p.title}>
-                <span className="value-icon">
-                  <Icon name={p.icon} size={20} />
-                </span>
-                <div>
-                  <p className="value-title">{p.title}</p>
-                  <p className="value-text">{p.text}</p>
-                </div>
+          <ul className="hero-chips enter" style={{ '--i': 3 }}>
+            {CHIPS.map(([icon, label]) => (
+              <li key={label}>
+                <Icon name={icon} size={16} />
+                {label}
               </li>
             ))}
           </ul>
+
+          <div className="hero-visual enter" style={{ '--i': 4 }}>
+            <ApplianceRing />
+            <LiveDiagnosisCard />
+          </div>
+          <p className="hero-note enter" style={{ '--i': 5 }}>
+            Washing machines today · more appliances soon
+          </p>
         </div>
-        <p className="auth-foot">
-          {status ? (
-            <>
-              v{status.version || '1.0'} · {llm?.available ? `Language model: ${llm.chat_model}` : 'Language model offline'} ·{' '}
-              {status.manual_library?.length ?? 0} manuals in library
-            </>
-          ) : (
-            'RepairMind AI v1.0'
-          )}
-        </p>
       </aside>
 
       <main className="auth-main">
-        <div className="auth-card">
-          <div className="segmented" role="group" aria-label="Choose sign in or create account">
+        <div className="auth-card enter" style={{ '--i': 2 }}>
+          <div className="segmented" role="group" aria-label="Sign in or create account">
             <button type="button" aria-pressed={mode === 'signin'} onClick={() => switchMode('signin')}>
               Sign in
             </button>
@@ -166,12 +148,7 @@ export default function AuthScreen({ status, notice, onAuthed }) {
             </button>
           </div>
 
-          <h2 className="auth-card-title">{mode === 'signin' ? 'Sign in to RepairMind' : 'Create your account'}</h2>
-          <p className="auth-card-sub">
-            {mode === 'signin'
-              ? 'Your diagnosis history is saved to your account.'
-              : 'Takes a few seconds. Your sessions stay private to you.'}
-          </p>
+          <h2 className="auth-card-title">{mode === 'signin' ? 'Welcome back' : 'Create your account'}</h2>
 
           {notice && !serverError && (
             <div className="inline-alert inline-alert-info">
@@ -256,14 +233,13 @@ export default function AuthScreen({ status, notice, onAuthed }) {
             </button>
           </form>
 
-          <div className="demo-hint">
-            <Icon name="info" size={16} />
-            <span>
-              Demo account: <span className="mono">{DEMO.email}</span> / <span className="mono">{DEMO.password}</span>{' '}
-              <button type="button" className="link-btn" onClick={useDemo}>
-                Use demo account
-              </button>
-            </span>
+          <div className="auth-alt">
+            <span className="auth-alt-rule" aria-hidden="true" />
+            <button type="button" className="btn btn-ghost btn-sm" onClick={useDemo} title={`${DEMO.email} / ${DEMO.password}`}>
+              <Icon name="user" size={16} />
+              Try the demo account
+            </button>
+            <span className="auth-alt-rule" aria-hidden="true" />
           </div>
         </div>
       </main>

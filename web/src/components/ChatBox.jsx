@@ -49,11 +49,7 @@ export default function ChatBox({ session, onSession }) {
   return (
     <Card
       title="Ask the manual"
-      subtitle={
-        inUse
-          ? `Answers come only from ${manual.candidate.title || 'the manual'}, with page numbers.`
-          : 'No manual in use — answers come from the generic knowledge base.'
-      }
+      subtitle={inUse ? 'Answers cite manual pages' : 'No manual · generic knowledge base'}
       className="chat"
     >
       {chat.length === 0 && !pending ? (

@@ -45,6 +45,20 @@ export function useFocusTrap(ref, { onEscape } = {}) {
   }, [ref]);
 }
 
+const REDUCED = '(prefers-reduced-motion: reduce)';
+
+export function usePrefersReducedMotion() {
+  const [reduced, setReduced] = useState(() => typeof window !== 'undefined' && !!window.matchMedia?.(REDUCED).matches);
+  useEffect(() => {
+    const mq = window.matchMedia?.(REDUCED);
+    if (!mq) return undefined;
+    const onChange = () => setReduced(mq.matches);
+    mq.addEventListener?.('change', onChange);
+    return () => mq.removeEventListener?.('change', onChange);
+  }, []);
+  return reduced;
+}
+
 // Hover tooltip positioned relative to a container.
 export function useTip() {
   const ref = useRef(null);

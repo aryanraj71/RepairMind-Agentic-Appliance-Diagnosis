@@ -48,7 +48,7 @@ export default function ManualBanner({ manual }) {
               {' '}
               — {c.title}
               {pages}
-              <Source candidate={c} />. Some details may differ from your {manual.requested_model}.
+              <Source candidate={c} />
             </span>
           </span>
         </div>

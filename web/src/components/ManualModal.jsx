@@ -44,8 +44,7 @@ export default function ManualModal({ session, busy, onDecision, onUpload }) {
                   Similar model manual found
                 </h2>
                 <p id="manual-dialog-desc" className="modal-sub">
-                  The exact manual for <span className="mono">{requested}</span> was not found. A manual for a closely related
-                  model is available.
+                  No exact manual for <span className="mono">{requested}</span>. Use this one?
                 </p>
               </div>
             </div>
@@ -90,11 +89,7 @@ export default function ManualModal({ session, busy, onDecision, onUpload }) {
               )}
             </dl>
 
-            {manual.message && <p className="modal-text">{manual.message}</p>}
-            <p className="modal-note">
-              Models in the same series usually share a manual, but some details may differ. Without a manual, RepairMind
-              uses its generic washing-machine knowledge base.
-            </p>
+            <p className="modal-note">Same-series models usually share a manual. Without one, RepairMind uses generic knowledge.</p>
 
             <div className="modal-actions">
               <button type="button" className="btn btn-primary" disabled={disabled} onClick={() => onDecision(true)} data-autofocus>
@@ -116,18 +111,11 @@ export default function ManualModal({ session, busy, onDecision, onUpload }) {
                   No manual found
                 </h2>
                 <p id="manual-dialog-desc" className="modal-sub">
-                  {manual.message || (
-                    <>
-                      RepairMind could not find a manual for <span className="mono">{requested}</span>.
-                    </>
-                  )}
+                  Nothing found for <span className="mono">{requested}</span>.
                 </p>
               </div>
             </div>
-            <p className="modal-note">
-              If you have the PDF (most brands publish it on their support site), upload it and RepairMind will cite its
-              pages. Without a manual, RepairMind uses its generic washing-machine knowledge base.
-            </p>
+            <p className="modal-note">Upload the PDF to get page citations, or continue with generic knowledge.</p>
             <div className="modal-actions">
               <button type="button" className="btn btn-primary" disabled={disabled} onClick={() => fileRef.current?.click()} data-autofocus>
                 <Icon name="upload" size={16} />

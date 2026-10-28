@@ -2,57 +2,74 @@ import Card from './Card.jsx';
 import Icon from './Icons.jsx';
 
 const LOOP = [
-  ['OBSERVE', 'Device details, typed or read from a rating-plate photo and always confirmed by you, plus the complaint in any language.'],
-  ['HYPOTHESIZE', 'Six fault hypotheses start from priors and are reshaped by naive Bayes for every recognised symptom.'],
-  ['RETRIEVE', "Hybrid search (BM25 + sentence embeddings, reciprocal rank fusion) over the knowledge base and the model's manual."],
-  ['ASK', 'Each safe question is scored by expected information gain. Technician-only checks are blocked.'],
-  ['VERIFY', 'Stopping rules check whether the evidence is sufficient, before and after every question.'],
-  ['UPDATE', 'Your answer updates every hypothesis by Bayes’ rule; entropy shows the uncertainty left.'],
-  ['DIAGNOSE', 'A report with the verdict, model-specific steps from the manual with page citations, and its sources.'],
+  ['OBSERVE', 'Device + complaint, any language'],
+  ['HYPOTHESIZE', 'Six faults, Bayesian priors'],
+  ['RETRIEVE', 'Manual + knowledge base'],
+  ['ASK', 'Most informative safe question'],
+  ['VERIFY', 'Enough evidence yet?'],
+  ['UPDATE', 'Bayes’ rule on your answer'],
+  ['DIAGNOSE', 'Verdict, steps, page citations'],
 ];
 
 const RULES = [
-  ['Confidence', 'Top probability ≥ 0.75 and margin over the runner-up ≥ 0.30', 'Sufficient evidence — a diagnosis'],
-  ['Exhaustion', 'No safe question offers more than 0.05 bits', 'Insufficient evidence'],
+  ['Confidence', 'top p ≥ 0.75 and margin ≥ 0.30', 'Diagnosis'],
+  ['Exhaustion', 'no question > 0.05 bits', 'Insufficient evidence'],
   ['Budget', '4 questions asked', 'Insufficient evidence'],
 ];
 
-const LLM_DOES = [
-  'Extracts symptoms and error codes from the complaint, in any language, onto the fixed symptom vocabulary',
-  'Searches the web for the model’s manual (Groq) and checks the PDF really matches the model',
-  'Looks up error codes in the manual’s troubleshooting pages',
-  'Writes the explanation from the retrieved evidence, citing pages',
-  'Answers “Ask the manual” questions from the manual only',
+const READS = [
+  ['message', 'Understands the complaint'],
+  ['search', 'Finds the manual'],
+  ['book', 'Looks up error codes'],
+  ['file', 'Explains with page citations'],
 ];
 
-const LLM_NEVER = [
-  'Sets or changes a probability',
-  'Invents a question the fault model has no likelihoods for',
-  'Overrides the verifier or picks the diagnosis',
-  'Suggests technician-only work — a safety filter removes it',
+const DECIDES = [
+  ['gauge', 'Sets every probability'],
+  ['target', 'Chooses each question'],
+  ['shield', 'Decides when to stop'],
+  ['ban', 'Blocks unsafe checks'],
 ];
 
 const FLOW = [
-  ['ok', 'book', 'Exact manual found', 'Used automatically. The banner shows the document and its source.'],
-  ['caution', 'similar', 'Similar model only', 'RepairMind asks first. Accept to use it (labelled “similar model” everywhere), or continue without.'],
-  ['neutral', 'search', 'Nothing found', 'Upload the PDF, or continue with the generic washing-machine knowledge base.'],
+  ['ok', 'book', 'Exact match', 'Used automatically'],
+  ['caution', 'similar', 'Similar model', 'You decide'],
+  ['neutral', 'upload', 'Nothing found', 'Upload, or go generic'],
 ];
+
+function Column({ title, icon, items, tone }) {
+  return (
+    <div className={`compare-col compare-${tone}`}>
+      <p className="compare-col-title">
+        <span className="compare-col-icon">
+          <Icon name={icon} size={20} />
+        </span>
+        {title}
+      </p>
+      <ul className="checklist">
+        {items.map(([itemIcon, text]) => (
+          <li key={text}>
+            <Icon name={itemIcon} size={16} />
+            {text}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export default function HowItWorks() {
   return (
     <div className="page">
       <div className="page-head">
-        <h1 className="page-title">How RepairMind works</h1>
-        <p className="page-sub">
-          An evidence-driven loop instead of a one-shot answer: competing hypotheses, the most informative safe question, and
-          an explicit rule for when to stop.
-        </p>
+        <h1 className="page-title">How it works</h1>
+        <p className="page-sub">Competing hypotheses, the best safe question, and a rule for when to stop.</p>
       </div>
 
       <Card title="The diagnostic loop">
-        <ol className="stepper">
+        <ol className="stepper stepper-live">
           {LOOP.map(([name, text], i) => (
-            <li key={name} className="step">
+            <li key={name} className="step" style={{ '--i': i }}>
               <span className="step-num tnum">{i + 1}</span>
               <p className="step-name">{name}</p>
               <p className="step-text">{text}</p>
@@ -62,14 +79,11 @@ export default function HowItWorks() {
       </Card>
 
       <div className="grid-2">
-        <Card title="Choosing the next question" subtitle="Expected information gain over the current belief state b.">
+        <Card title="Next question" subtitle="Expected information gain">
           <pre className="formula">EIG(q) = H(b) − [ P(yes)·H(b | yes) + P(no)·H(b | no) ]</pre>
-          <p className="prose-sm">
-            H is Shannon entropy in bits. A question whose answer is equally likely under every fault — like the built-in
-            control question “Is the machine white?” — scores 0 bits and is never asked, however sensible it sounds.
-          </p>
+          <p className="prose-sm">A question that can’t change the beliefs scores 0 bits — and is never asked.</p>
         </Card>
-        <Card title="Stopping rules" subtitle="Only the confidence rule licenses a diagnosis.">
+        <Card title="When to stop">
           <div className="table-wrap">
             <table className="table">
               <thead>
@@ -95,44 +109,24 @@ export default function HowItWorks() {
         </Card>
       </div>
 
-      <Card title="The language model reads and explains; the Bayesian engine decides">
-        <div className="grid-2 grid-2-flat">
-          <div>
-            <h4 className="mini-h">What the language model does</h4>
-            <ul className="checklist">
-              {LLM_DOES.map((t) => (
-                <li key={t}>
-                  <Icon name="check" size={16} className="icon-ok" />
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h4 className="mini-h">What it never does</h4>
-            <ul className="checklist">
-              {LLM_NEVER.map((t) => (
-                <li key={t}>
-                  <Icon name="ban" size={16} className="icon-danger" />
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
+      <Card title="Who does what">
+        <div className="compare-cols">
+          <Column title="Language model reads" icon="message" items={READS} tone="neutral" />
+          <Column title="Bayesian engine decides" icon="gauge" items={DECIDES} tone="accent" />
         </div>
       </Card>
 
-      <Card title="Finding the manual" subtitle="The manual agent never uses a document that does not match without asking you.">
+      <Card title="Finding the manual">
         <div className="flow">
-          {FLOW.map(([tone, icon, title, text], i) => (
+          {FLOW.map(([tone, icon, title, text]) => (
             <div key={title} className={`flow-box flow-${tone}`}>
               <span className="flow-icon">
                 <Icon name={icon} size={20} />
               </span>
-              <p className="flow-title">
-                <span className="tnum muted">{i + 1}.</span> {title}
-              </p>
-              <p className="flow-text">{text}</p>
+              <div>
+                <p className="flow-title">{title}</p>
+                <p className="flow-text">{text}</p>
+              </div>
             </div>
           ))}
         </div>

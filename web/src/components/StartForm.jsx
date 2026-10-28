@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { api } from '../api.js';
 import Card from './Card.jsx';
 import Icon from './Icons.jsx';
+import InfoTip from './InfoTip.jsx';
 import { Spinner } from './States.jsx';
 import { useToast } from './Toast.jsx';
 import VoiceInput from './VoiceInput.jsx';
+import { APPLIANCES, FlowLoop } from './Visuals.jsx';
 import { pct } from '../util.js';
 
 const EXAMPLES = [
@@ -16,14 +18,14 @@ const EXAMPLES = [
     description: 'My washing machine makes a loud grinding noise during the spin cycle and vibrates a lot',
   },
   {
-    title: 'Vague complaint',
+    title: 'Vague noise',
     meta: 'Unknown model',
     brand: 'unknown',
     model: 'unknown',
     description: 'it makes a strange noise sometimes',
   },
   {
-    title: 'Hinglish, not draining',
+    title: 'Not draining · Hinglish',
     meta: 'LG FHM1207ZDL',
     brand: 'LG',
     model: 'FHM1207ZDL',
@@ -31,16 +33,43 @@ const EXAMPLES = [
   },
 ];
 
-const NEXT_STEPS = [
-  ['book', 'Finds the manual', 'Checks the library, then searches the web for your exact model.'],
-  ['layers', 'Reads the complaint', 'Maps your words, in any language, onto known symptoms and error codes.'],
-  ['target', 'Asks a few questions', 'Each one is the most informative safe check left.'],
-  ['shield', 'Verifies before it answers', 'Diagnoses only when the evidence is sufficient.'],
-];
+// Only washing machines are diagnosable today; the rest are visible but disabled.
+const DEVICE_TYPE = 'washing machine';
+
+function AppliancePicker() {
+  return (
+    <div className="appliances" role="group" aria-label="Appliance">
+      {APPLIANCES.map((a) => (
+        <button
+          key={a.id}
+          type="button"
+          className={`appliance ${a.supported ? 'is-selected' : 'is-soon'}`}
+          aria-pressed={a.supported ? true : undefined}
+          aria-disabled={a.supported ? undefined : true}
+          title={a.supported ? undefined : 'Coming soon'}
+          onClick={(e) => {
+            if (!a.supported) e.preventDefault();
+          }}
+        >
+          <Icon name={a.icon} size={28} />
+          <span className="appliance-name">{a.name}</span>
+          {a.supported ? (
+            <span className="appliance-check" aria-hidden="true">
+              <Icon name="check" size={12} />
+            </span>
+          ) : (
+            <span className="soon">
+              Soon<span className="sr-only"> — coming soon</span>
+            </span>
+          )}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 export default function StartForm({ onStart, initial, status }) {
   const notify = useToast();
-  const [deviceType, setDeviceType] = useState(initial?.device_type || 'washing machine');
   const [brand, setBrand] = useState(initial?.brand || '');
   const [model, setModel] = useState(initial?.model || '');
   const [description, setDescription] = useState(initial?.description || '');
@@ -58,7 +87,7 @@ export default function StartForm({ onStart, initial, status }) {
   );
 
   const visionReady = status?.llm?.available !== false;
-  const descError = submitted && !description.trim() ? 'Describe the problem so RepairMind has something to work from.' : null;
+  const descError = submitted && !description.trim() ? 'Describe the problem first.' : null;
 
   const fillExample = (ex) => {
     setBrand(ex.brand);
@@ -78,7 +107,6 @@ export default function StartForm({ onStart, initial, status }) {
     try {
       const result = await api.identifyImage(file);
       if (result?.ok) {
-        if (result.device_type) setDeviceType(result.device_type);
         if (result.brand) setBrand(result.brand);
         if (result.model) setModel(result.model);
         setScan({ preview, busy: false, result });
@@ -96,7 +124,7 @@ export default function StartForm({ onStart, initial, status }) {
     setSubmitted(true);
     if (!description.trim()) return;
     onStart({
-      device_type: deviceType.trim() || 'washing machine',
+      device_type: DEVICE_TYPE,
       brand: brand.trim() || 'unknown',
       model: model.trim() || 'unknown',
       description: description.trim(),
@@ -107,104 +135,97 @@ export default function StartForm({ onStart, initial, status }) {
     <div className="page">
       <div className="page-head">
         <h1 className="page-title">New diagnosis</h1>
-        <p className="page-sub">
-          Tell RepairMind which machine it is and what it is doing. It will ask a few safe questions and only give a
-          diagnosis when the evidence supports one.
-        </p>
       </div>
 
       <div className="start-grid">
-        <Card title="Machine and complaint">
+        <Card>
           <form onSubmit={submit} noValidate className="stack-form">
-            <div className="examples" aria-label="Example cases">
-              <span className="examples-label">Try an example</span>
-              <div className="examples-row">
-                {EXAMPLES.map((ex) => (
-                  <button key={ex.title} type="button" className="example" onClick={() => fillExample(ex)}>
-                    <span className="example-title">{ex.title}</span>
-                    <span className="example-meta">{ex.meta}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
+            <AppliancePicker />
 
             <div className="form-grid">
               <div className="field">
-                <label htmlFor="device-type">Device type</label>
-                <input id="device-type" value={deviceType} onChange={(e) => setDeviceType(e.target.value)} />
-              </div>
-              <div className="field">
                 <label htmlFor="brand">Brand</label>
-                <input id="brand" value={brand} placeholder="e.g. Samsung or 'unknown'" onChange={(e) => setBrand(e.target.value)} />
+                <input id="brand" value={brand} placeholder="Samsung" onChange={(e) => setBrand(e.target.value)} />
               </div>
               <div className="field">
-                <label htmlFor="model">Model number</label>
-                <input
-                  id="model"
-                  className="mono"
-                  value={model}
-                  placeholder="e.g. WW80T554DAN or 'unknown'"
-                  onChange={(e) => setModel(e.target.value)}
-                />
+                <div className="label-row">
+                  <label htmlFor="model">Model</label>
+                  <InfoTip text="On a label inside the door or on the back. Unsure? Type 'unknown'." label="Where to find the model number" />
+                </div>
+                <div className="input-affix">
+                  <input
+                    id="model"
+                    className="mono"
+                    value={model}
+                    placeholder="WW80T554DAN"
+                    onChange={(e) => setModel(e.target.value)}
+                  />
+                  <button
+                    type="button"
+                    className="affix-btn"
+                    onClick={() => fileRef.current?.click()}
+                    disabled={!visionReady || scan?.busy}
+                    aria-label="Scan the rating plate"
+                    title={visionReady ? 'Scan rating plate' : 'Needs the language model'}
+                  >
+                    {scan?.busy ? <Spinner size="sm" /> : <Icon name="camera" size={16} />}
+                  </button>
+                </div>
+                <input ref={fileRef} type="file" accept="image/*" hidden onChange={onScan} />
               </div>
             </div>
 
-            <div className="scan">
-              <button
-                type="button"
-                className="btn btn-sm"
-                onClick={() => fileRef.current?.click()}
-                disabled={!visionReady || scan?.busy}
-                title={visionReady ? 'Read brand and model from a photo of the rating plate' : 'Needs the language model'}
-              >
-                {scan?.busy ? <Spinner size="sm" /> : <Icon name="camera" size={16} />}
-                {scan?.busy ? 'Reading rating plate…' : 'Scan rating plate'}
-              </button>
-              <input ref={fileRef} type="file" accept="image/*" hidden onChange={onScan} />
-              {scan?.preview && <img className="scan-thumb" src={scan.preview} alt="Rating plate photo" />}
-              {scan?.result && (
-                <p className="scan-note">
-                  <Icon name="info" size={14} />
-                  Read from photo{scan.result.confidence != null ? ` (confidence ${pct(scan.result.confidence, 0)})` : ''} —
-                  please confirm the brand and model above.
-                </p>
-              )}
-              {scan?.failed && (
-                <p className="scan-note scan-note-warn">
-                  <Icon name="alert" size={14} />
-                  {scan.message || 'Could not read the plate. Enter the details by hand.'}
-                </p>
-              )}
-              {!scan && <p className="field-hint">The model number is usually on a label inside the door or on the back.</p>}
-            </div>
+            {scan && (
+              <div className="scan">
+                {scan.preview && <img className="scan-thumb" src={scan.preview} alt="Rating plate photo" />}
+                {scan.busy && <span className="scan-note">Reading the plate…</span>}
+                {scan.result && (
+                  <span className="scan-note">
+                    <Icon name="info" size={14} />
+                    From photo{scan.result.confidence != null ? ` · ${pct(scan.result.confidence, 0)}` : ''} · please confirm
+                  </span>
+                )}
+                {scan.failed && (
+                  <span className="scan-note scan-note-warn">
+                    <Icon name="alert" size={14} />
+                    {scan.message || 'Could not read the plate. Enter it by hand.'}
+                  </span>
+                )}
+              </div>
+            )}
 
             <div className={`field ${descError ? 'has-error' : ''}`}>
-              <label htmlFor="description">What is the problem?</label>
+              <div className="label-row">
+                <label htmlFor="description">Problem</label>
+                <InfoTip text="Type or speak, in any language. Include any error code on the display." label="Tips for describing the problem" />
+              </div>
               <textarea
                 id="description"
                 rows={4}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                placeholder="e.g. Loud grinding noise during the spin cycle, and it shakes a lot"
+                placeholder="Loud grinding during spin, and it shakes"
                 aria-invalid={!!descError}
-                aria-describedby={descError ? 'description-error' : 'description-hint'}
+                aria-describedby={descError ? 'description-error' : undefined}
               />
-              <VoiceInput
-                onText={(text) => setDescription((d) => (d.trim() ? `${d.trim()} ${text}` : text))}
-              />
-              {descError ? (
+              {descError && (
                 <p className="field-error" id="description-error">
                   <Icon name="alert" size={14} />
                   {descError}
                 </p>
-              ) : (
-                <p className="field-hint" id="description-hint">
-                  Type or speak, in any language. If the display shows an error code, include it.
-                </p>
               )}
+              <VoiceInput onText={(text) => setDescription((d) => (d.trim() ? `${d.trim()} ${text}` : text))} />
             </div>
 
-            <div className="form-actions">
+            <div className="form-foot">
+              <div className="examples" aria-label="Examples">
+                <span className="examples-label">Try</span>
+                {EXAMPLES.map((ex) => (
+                  <button key={ex.title} type="button" className="example" onClick={() => fillExample(ex)} title={ex.meta}>
+                    {ex.title}
+                  </button>
+                ))}
+              </div>
               <button type="submit" className="btn btn-primary">
                 Start diagnosis
                 <Icon name="arrowRight" size={16} />
@@ -214,22 +235,10 @@ export default function StartForm({ onStart, initial, status }) {
         </Card>
 
         <Card title="What happens next">
-          <ol className="next-steps">
-            {NEXT_STEPS.map(([icon, title, text], i) => (
-              <li key={title}>
-                <span className="next-num">{i + 1}</span>
-                <div>
-                  <p className="next-title">
-                    <Icon name={icon} size={16} />
-                    {title}
-                  </p>
-                  <p className="next-text">{text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <FlowLoop />
           <p className="fine-print">
-            RepairMind never asks you to open panels or touch wiring. Checks that need a technician are filtered out.
+            <Icon name="shield" size={16} />
+            Safe checks only — no panels, no wiring.
           </p>
         </Card>
       </div>

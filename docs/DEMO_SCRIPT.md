@@ -13,19 +13,22 @@ About 8–10 minutes. Cases A, B and C below were rehearsed end to end on this m
 3. **Save tokens:** Groq's free tier gives each model a daily token budget. Don't run
    dozens of test diagnoses before the talk. If a model is rate-limited the app switches
    to another one automatically; if all are, it still works with the keyword rules.
-4. Sign in with **demo@repairmind.app / repairmind123** (or create your own account
+4. Click **Try the demo account** → **Sign in** (demo@repairmind.app / repairmind123), or create your own account
    live — registration works).
 5. Have a photo of a washing machine's rating label on the laptop (for the photo demo).
 
 ## The demo
 
 ### 1. Sign in and the idea (30 s)
+Point at the sign-in animation: the appliance ring (washing machines today, more
+appliances "soon") and the live preview of the bars converging on one fault.
+
 "RepairMind diagnoses washing-machine faults like a technician: it keeps six possible
 faults with probabilities, asks only the most informative safe question, and refuses to
 guess when the evidence isn't enough."
 
 ### 2. Case A — exact manual, confident diagnosis (3 min)
-Click the example **Grinding on spin** (Samsung WW80T554DAN) → **Start diagnosis**.
+Next to *Try*, click **Grinding on spin** (Samsung WW80T554DAN) → **Start diagnosis**.
 
 - Green banner: *Manual in use: Samsung WW80T554DAN user manual (exact match), 76 pages,
   org.downloadcenter.samsung.com* — "the agent found the official manual for this model."
@@ -55,7 +58,7 @@ Brand **LG**, model **FHM1207SDW**, complaint:
   the drain filter and hose), labelled as coming from a similar-model manual.
 
 ### 4. Case C — honest "insufficient evidence" (1.5 min)
-Click the example **Vague complaint** (unknown model, "it makes a strange noise
+Click **Vague noise** next to *Try* (unknown model, "it makes a strange noise
 sometimes"). Answer exactly:
 
 | Question | Answer |

@@ -18,12 +18,10 @@ export default function SymptomsCard({ session }) {
   const answers = session.qa_history || [];
 
   return (
-    <Card title="Evidence collected" subtitle="What the complaint said, what the manual says about error codes, and your answers.">
+    <Card title="Evidence">
       <h4 className="mini-h">Symptoms</h4>
       {symptoms.length === 0 ? (
-        <p className="muted text-13">
-          No symptoms recognised in the complaint, so the beliefs start from the prior and the questions do the work.
-        </p>
+        <p className="muted text-13">None recognised — the questions will do the work.</p>
       ) : (
         <>
           <ul className="chips">
@@ -66,10 +64,10 @@ export default function SymptomsCard({ session }) {
                   <span>
                     {c.meaning}
                     {c.page != null && <span className="cite">p. {c.page}</span>}
-                    {c.tags?.length > 0 && <span className="muted text-13"> — used as evidence for {c.tags.join(', ')}</span>}
+                    {c.tags?.length > 0 && <span className="muted text-13"> → {c.tags.join(', ')}</span>}
                   </span>
                 ) : (
-                  <span className="muted">Not found in the manual, so it is not used as evidence.</span>
+                  <span className="muted">Not in the manual — not used</span>
                 )}
               </li>
             ))}
