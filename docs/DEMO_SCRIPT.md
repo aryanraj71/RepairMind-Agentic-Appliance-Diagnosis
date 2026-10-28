@@ -17,6 +17,24 @@ About 8–10 minutes. Cases A, B and C below were rehearsed end to end on this m
    button fills them in), or create your own account live — registration works.
 5. Have a photo of a washing machine's rating label on the laptop (for the photo demo).
 
+## Verified demo inputs (re-run on 29 Oct 2026)
+
+Only two manuals are in the library: **Samsung WW80T554DAN** and **LG FHM1207ZDL**. Other
+models trigger a slow web search and often end in "No manual found", so stick to these.
+
+| # | Brand | Model | Problem (type exactly) | Answers to give | Result |
+|---|---|---|---|---|---|
+| A | Samsung | WW80T554DAN | `My washing machine makes a loud grinding noise during the spin cycle and vibrates a lot` | Object at door seal? **No** · Grinding when rotating by hand? **Yes** | Worn drum bearing, p = 0.908, manual steps p. 59 |
+| B | LG | FHM1207SDW | `machine me paani drain nahi ho raha aur end me humming sound aata hai` | Pop-up: **Use this manual** · no questions | Drain pump blockage, p = 0.909, steps p. 21 (OE code) and p. 26 |
+| C | *(empty)* | *(empty)* | `it makes a strange noise sometimes` | **No, No, Yes, Yes** | Insufficient evidence: unbalanced load 0.744 vs worn suspension 0.235 |
+| D | Samsung | WW80T554DAN | `Washing machine door is not getting closed` | Pick the door problem · checks **No** · Fixed? **Yes** (or **No**) | Solved with your manual (or: contact Samsung customer care) |
+| E | Samsung | WW80T554DAN | `The machine shows LC error and the water is not draining` | usually no questions | LC read from manual p. 63; drain pump blockage, p = 0.751, filter steps p. 55 |
+| F | LG | FHM1207ZDL | `There is a rattling sound like coins in the drum when it spins` | Object at door seal? **Yes** | Foreign object, p = 0.902, step p. 26 |
+
+Wording from the language model (the manual problems offered in D, step text) can vary
+slightly between runs; verdicts and probabilities come from the Bayesian engine and are
+stable. Case E sits just above the 0.75 threshold, so it may occasionally ask one question.
+
 ## The demo
 
 ### 1. Landing page — the idea, how it works, the proof (2 min, before signing in)

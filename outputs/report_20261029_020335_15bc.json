@@ -1,0 +1,411 @@
+{
+  "session_id": "20261029_020335_15bc",
+  "timestamp": "2026-10-29T02:03:35",
+  "tool": "RepairMind AI v1.0.0 (web)",
+  "user_id": 1,
+  "device": {
+    "device_type": "washing machine",
+    "brand": "Samsung",
+    "model": "WW80T554XAN",
+    "model_known": true,
+    "label": "Samsung washing machine (WW80T554XAN)"
+  },
+  "description": "Washing machine door is not getting closed",
+  "language": "english",
+  "symptom_matches": [],
+  "symptoms": [],
+  "error_codes": [],
+  "symptom_names": {
+    "grinding_noise": "Grinding or rough metallic noise",
+    "noise_during_spin": "Noise mainly during the spin cycle",
+    "noise_during_drain": "Noise mainly while draining water",
+    "high_vibration": "Heavy vibration or shaking",
+    "machine_walks": "Machine moves across the floor",
+    "water_not_draining": "Water left standing in the drum",
+    "burning_smell": "Burning or hot electrical smell",
+    "rattling_noise": "Rattling or clattering noise",
+    "humming_noise": "Humming or buzzing noise",
+    "noise_when_empty": "Noise still present with an empty drum"
+  },
+  "fault_names": {
+    "drum_bearing": "Worn drum bearing",
+    "foreign_object": "Foreign object in drum or door seal",
+    "drain_pump_blockage": "Drain pump blockage or worn pump",
+    "motor_or_carbon_brushes": "Motor fault or worn carbon brushes",
+    "unbalanced_load": "Unbalanced or overloaded drum",
+    "suspension_shock_absorbers": "Worn suspension or shock absorbers"
+  },
+  "fault_catalogue": {
+    "drum_bearing": {
+      "name": "Worn drum bearing",
+      "prior": 0.2,
+      "severity": "high",
+      "repairability": "likely repairable - professional recommended",
+      "next_step": "Stop using the spin cycle and book a technician. A failing bearing can damage the outer drum and shaft if the machine keeps running."
+    },
+    "foreign_object": {
+      "name": "Foreign object in drum or door seal",
+      "prior": 0.18,
+      "severity": "low",
+      "repairability": "user-resolvable",
+      "next_step": "Switch off and unplug the machine, then check the door seal folds and the drum for coins, wire clips or buttons and remove anything you find."
+    },
+    "drain_pump_blockage": {
+      "name": "Drain pump blockage or worn pump",
+      "prior": 0.17,
+      "severity": "medium",
+      "repairability": "user-resolvable with care",
+      "next_step": "Switch off and unplug, place a towel and a shallow tray under the filter flap, then open and clean the drain pump filter following the owner's manual."
+    },
+    "motor_or_carbon_brushes": {
+      "name": "Motor fault or worn carbon brushes",
+      "prior": 0.1,
+      "severity": "high",
+      "repairability": "likely repairable - professional recommended",
+      "next_step": "Stop running the machine and arrange a technician inspection. Do not open the motor housing yourself."
+    },
+    "unbalanced_load": {
+      "name": "Unbalanced or overloaded drum",
+      "prior": 0.22,
+      "severity": "low",
+      "repairability": "user-resolvable",
+      "next_step": "Pause the cycle, redistribute the laundry evenly around the drum, remove a few items if it is packed, and check the machine sits level on its feet."
+    },
+    "suspension_shock_absorbers": {
+      "name": "Worn suspension or shock absorbers",
+      "prior": 0.13,
+      "severity": "medium",
+      "repairability": "likely repairable - professional recommended",
+      "next_step": "Reduce load sizes and avoid the highest spin speeds, and have the damper and spring assembly inspected by a technician."
+    }
+  },
+  "belief_history": [
+    {
+      "step": "prior",
+      "detail": "fault-model priors",
+      "beliefs": {
+        "drum_bearing": 0.2,
+        "foreign_object": 0.18,
+        "drain_pump_blockage": 0.17,
+        "motor_or_carbon_brushes": 0.1,
+        "unbalanced_load": 0.22,
+        "suspension_shock_absorbers": 0.13
+      },
+      "entropy": 2.5396904585777946
+    }
+  ],
+  "initial_beliefs": {
+    "drum_bearing": 0.2,
+    "foreign_object": 0.18,
+    "drain_pump_blockage": 0.17,
+    "motor_or_carbon_brushes": 0.1,
+    "unbalanced_load": 0.22,
+    "suspension_shock_absorbers": 0.13
+  },
+  "final_beliefs": {
+    "drum_bearing": 0.2,
+    "foreign_object": 0.18,
+    "drain_pump_blockage": 0.17,
+    "motor_or_carbon_brushes": 0.1,
+    "unbalanced_load": 0.22,
+    "suspension_shock_absorbers": 0.13
+  },
+  "entropy_initial": 2.5396904585777946,
+  "entropy_final": 2.5396904585777946,
+  "qa_history": [],
+  "initial_retrieval": null,
+  "final_retrieval": {
+    "query": "Washing machine door is not getting closed the door not closing, opening or locking troubleshooting",
+    "kb": [],
+    "manual": [
+      {
+        "ref": "samsung_ww80t554dan#p58-1",
+        "title": "Samsung WW80T554DAN user manual",
+        "source": "org.downloadcenter.samsung.com",
+        "page": 58,
+        "origin": "manual",
+        "snippet": "English58 Troubleshooting If there is any problem, check the information message on the LCD screen and follow the on-screen instructions. If the problem persists, please contact the service center. Checkpoints If you en…",
+        "text": "English58 Troubleshooting If there is any problem, check the information message on the LCD screen and follow the on-screen instructions. If the problem persists, please contact the service center. Checkpoints If you encounter a problem with the washing machine, first check the table below and try these suggestions. Problem Action Does not start. • Make sure the washing machine is plugged in. • Make sure the door is properly closed. • Make sure the water taps are open. • Tap and hold to start the washing machine. • Make sure Child Lock is not activated. • Before the washing machine starts to fill, it will make a series of clicking noises to check the door lock and will do quick drain. • Check the fuse or reset the circuit breaker. • Check if power is supplied properly. • Low voltage detected. - Check if the power cord is plugged in. • Make sure laundry is not caught in the door.",
+        "score": 0.0323,
+        "bm25": 10.952,
+        "dense": 0.558
+      },
+      {
+        "ref": "samsung_ww80t554dan#p59-3",
+        "title": "Samsung WW80T554DAN user manual",
+        "source": "org.downloadcenter.samsung.com",
+        "page": 59,
+        "origin": "manual",
+        "snippet": "door is closed. • Make sure the drain hose is not frozen or clogged. • Make sure the drain hose is connected to a drain system that is not clogged. • If the washing machine is not supplied with sufficient power, the was…",
+        "text": "door is closed. • Make sure the drain hose is not frozen or clogged. • Make sure the drain hose is connected to a drain system that is not clogged. • If the washing machine is not supplied with sufficient power, the washing machine will temporarily not drain or spin. As soon as the washing machine regains sufficient power, it will operate normally. • Make sure the drain hose is positioned correctly, depending on the connection type. • Clean the debris filter as it may be clogged. The door does not open. • Tap and hold to stop the washing machine. • It may take a few moments for the door lock mechanism to disengage. • The door will not open until 3 minutes after the washing machine has stopped or the power has been off. • Make sure all the water in the drum is drained. • The door may not open if water remains in the drum. Drain the drum and open the door manually.",
+        "score": 0.0313,
+        "bm25": 8.755,
+        "dense": 0.64
+      },
+      {
+        "ref": "samsung_ww80t554dan#p60-1",
+        "title": "Samsung WW80T554DAN user manual",
+        "source": "org.downloadcenter.samsung.com",
+        "page": 60,
+        "origin": "manual",
+        "snippet": "Troubleshooting English60 Problem Action Excessive suds. • Make sure you use the recommended types of detergent as appropriate. • Use high efficiency (HE) detergent to prevent oversudsing. • Reduce the detergent amount…",
+        "text": "Troubleshooting English60 Problem Action Excessive suds. • Make sure you use the recommended types of detergent as appropriate. • Use high efficiency (HE) detergent to prevent oversudsing. • Reduce the detergent amount for soft water, small loads, or lightly soiled loads. • Non-HE detergent is not recommended. Cannot add additional detergent. • Make sure the remaining amount of detergent and fabric softener is not over the limit. Stops. • Plug the power cord into a live electrical outlet. • Check the fuse or reset the circuit breaker. • Close the door, and tap and hold to start the washing machine. For your safety, the washing machine will not tumble or spin unless the door is closed. • Before the washing machine starts to fill, it will make a series of clicking noises to check the door lock and will do quick drain. • There may be a pause or soak period in the cycle.",
+        "score": 0.0298,
+        "bm25": 10.564,
+        "dense": 0.498
+      },
+      {
+        "ref": "samsung_ww80t554dan#p30-1",
+        "title": "Samsung WW80T554DAN user manual",
+        "source": "org.downloadcenter.samsung.com",
+        "page": 30,
+        "origin": "manual",
+        "snippet": "Before you start English30 STEP 5 Determine the load capacity Do not overload the washing machine. Overloading may cause the washing machine to not wash properly. For the load capacity for the type of clothing, see page…",
+        "text": "Before you start English30 STEP 5 Determine the load capacity Do not overload the washing machine. Overloading may cause the washing machine to not wash properly. For the load capacity for the type of clothing, see page 38. NOTE When washing bedding or bedding covers, the wash time may be lengthened or the spin efficiency may be reduced. For bedding or bedding covers, the recommended maximum spin cycle speed is 800 rpm, and the load capacity is 2.0 kg or less. CAUTION • Unbalanced laundry may reduce the spinning performance. • Make sure the laundry is fully inserted in the drum and not caught in the door. • Do not slam the door. Close the door gently. Otherwise, the door may not be closed properly. CAUTION Make sure the laundry is fully inserted in the drum and not caught in the door.",
+        "score": 0.0292,
+        "bm25": 8.052,
+        "dense": 0.525
+      },
+      {
+        "ref": "samsung_ww80t554dan#p61-1",
+        "title": "Samsung WW80T554DAN user manual",
+        "source": "org.downloadcenter.samsung.com",
+        "page": 61,
+        "origin": "manual",
+        "snippet": "English 61 Problem Action Leaks water. • Make sure the door is properly closed. • Make sure all hose connections are tight. • Make sure the end of the drain hose is correctly inserted and secured to the drain system. •…",
+        "text": "English 61 Problem Action Leaks water. • Make sure the door is properly closed. • Make sure all hose connections are tight. • Make sure the end of the drain hose is correctly inserted and secured to the drain system. • Avoid overloading. • Use high efficiency (HE) detergent to prevent oversudsing. • Check the drain hose. - Make sure the end of the drain hose is not placed on the floor. - Make sure the drain hose is not clogged. Has odours. • Excessive suds collect in recesses and can cause foul odours. • Run cleansing cycles to sanitise periodically. • Clean the door seal (diaphragm). • Dry the washing machine interior after a cycle has finished. No bubbles are seen (Bubble models only). • You may not be able to see bubbles if there is too much items in the drum. • Severely contaminated laundry may not generate bubbles. Can I open the AddWash door at any time?",
+        "score": 0.0284,
+        "bm25": 6.121,
+        "dense": 0.548
+      },
+      {
+        "ref": "samsung_ww80t554dan#p8-2",
+        "title": "Samsung WW80T554DAN user manual",
+        "source": "org.downloadcenter.samsung.com",
+        "page": 8,
+        "origin": "manual",
+        "snippet": "or fire. Remove the washing machine door lever before disposing the appliance. • If trapped inside the appliance, children may suffocate to death. Make sure to remove the packaging (sponge, styrofoam) attached to the bo…",
+        "text": "or fire. Remove the washing machine door lever before disposing the appliance. • If trapped inside the appliance, children may suffocate to death. Make sure to remove the packaging (sponge, styrofoam) attached to the bottom of the washing machine before using it. Do not wash items contaminated with gasoline, kerosene, benzene, paint thinner, alcohol or other inflammable or explosive substances. • This may result in electric shock, fire, or an explosion. Do not open the washing machine door by force while it is operating (high-temperature washing/drying/ spinning). • Water flowing out of the washing machine may result in burns or cause the floor to be slippery. This may result in injury. • Opening the door by force may result in damage to the appliance or injury. Do not touch the power plug with wet hands. • This may result in electric shock.",
+        "score": 0.0282,
+        "bm25": 9.602,
+        "dense": 0.457
+      }
+    ]
+  },
+  "verification": {
+    "should_stop": true,
+    "reason": "out_of_scope",
+    "confident": false,
+    "message": "Contact Samsung customer care or an authorised Samsung service centre"
+  },
+  "manual": {
+    "status": "similar",
+    "in_use": true,
+    "requested_model": "WW80T554XAN",
+    "message": "Exact manual for WW80T554XAN not found. Found a manual for a similar model: WW80T554DAN (same WW80T554 series).",
+    "candidate": {
+      "id": "samsung_ww80t554dan",
+      "title": "Samsung WW80T554DAN user manual",
+      "brand": "Samsung",
+      "models": [
+        "WW80T554DAN",
+        "WW8*T******",
+        "WW8*T**4***"
+      ],
+      "source_url": "https://org.downloadcenter.samsung.com/downloadfile/ContentsFile.aspx?CDSite=UNI_UK&OriginYN=N&ModelType=N&ModelName=WW80T554DAN&CttFileID=10358930&CDCttType=UM&VPath=UM%2F202505%2F20250507165609769%2FOID41480_IB_U-PJT_WASHER-MD_SimpleUX_EN_250326.pdf",
+      "source_domain": "org.downloadcenter.samsung.com",
+      "pages": 76,
+      "chunks": 152,
+      "origin": "seed",
+      "added": "2026-10-28T22:10:41",
+      "matched_model": "WW80T554DAN",
+      "match": "similar"
+    }
+  },
+  "report": {
+    "confident": false,
+    "out_of_scope": true,
+    "guide_outcome": "not_in_manual",
+    "guide_issue": null,
+    "guide_issue_page": null,
+    "problem_area": "door",
+    "problem_label": "the door not closing, opening or locking",
+    "headline": "Contact Samsung customer care or an authorised Samsung service centre",
+    "top_fault": {
+      "id": "",
+      "name": "Outside the diagnostic model",
+      "probability": 0,
+      "severity": "",
+      "repairability": "",
+      "next_step": ""
+    },
+    "runner_up": {
+      "id": "",
+      "name": "",
+      "probability": 0
+    },
+    "ranked": [],
+    "explanation": "The door not closing, opening or locking is outside what RepairMind can diagnose, and your manual doesn't describe it. Contact Samsung customer care or an authorised Samsung service centre.",
+    "explanation_source": "template",
+    "manual_steps": [],
+    "manual_steps_note": "",
+    "removed_unsafe": [],
+    "sources": {
+      "kb": [],
+      "manual": [
+        {
+          "ref": "samsung_ww80t554dan#p58-1",
+          "title": "Samsung WW80T554DAN user manual",
+          "source": "org.downloadcenter.samsung.com",
+          "page": 58,
+          "origin": "manual",
+          "snippet": "English58 Troubleshooting If there is any problem, check the information message on the LCD screen and follow the on-screen instructions. If the problem persists, please contact the service center. Checkpoints If you en…",
+          "text": "English58 Troubleshooting If there is any problem, check the information message on the LCD screen and follow the on-screen instructions. If the problem persists, please contact the service center. Checkpoints If you encounter a problem with the washing machine, first check the table below and try these suggestions. Problem Action Does not start. • Make sure the washing machine is plugged in. • Make sure the door is properly closed. • Make sure the water taps are open. • Tap and hold to start the washing machine. • Make sure Child Lock is not activated. • Before the washing machine starts to fill, it will make a series of clicking noises to check the door lock and will do quick drain. • Check the fuse or reset the circuit breaker. • Check if power is supplied properly. • Low voltage detected. - Check if the power cord is plugged in. • Make sure laundry is not caught in the door.",
+          "score": 0.0323,
+          "bm25": 10.952,
+          "dense": 0.558
+        },
+        {
+          "ref": "samsung_ww80t554dan#p59-3",
+          "title": "Samsung WW80T554DAN user manual",
+          "source": "org.downloadcenter.samsung.com",
+          "page": 59,
+          "origin": "manual",
+          "snippet": "door is closed. • Make sure the drain hose is not frozen or clogged. • Make sure the drain hose is connected to a drain system that is not clogged. • If the washing machine is not supplied with sufficient power, the was…",
+          "text": "door is closed. • Make sure the drain hose is not frozen or clogged. • Make sure the drain hose is connected to a drain system that is not clogged. • If the washing machine is not supplied with sufficient power, the washing machine will temporarily not drain or spin. As soon as the washing machine regains sufficient power, it will operate normally. • Make sure the drain hose is positioned correctly, depending on the connection type. • Clean the debris filter as it may be clogged. The door does not open. • Tap and hold to stop the washing machine. • It may take a few moments for the door lock mechanism to disengage. • The door will not open until 3 minutes after the washing machine has stopped or the power has been off. • Make sure all the water in the drum is drained. • The door may not open if water remains in the drum. Drain the drum and open the door manually.",
+          "score": 0.0313,
+          "bm25": 8.755,
+          "dense": 0.64
+        },
+        {
+          "ref": "samsung_ww80t554dan#p60-1",
+          "title": "Samsung WW80T554DAN user manual",
+          "source": "org.downloadcenter.samsung.com",
+          "page": 60,
+          "origin": "manual",
+          "snippet": "Troubleshooting English60 Problem Action Excessive suds. • Make sure you use the recommended types of detergent as appropriate. • Use high efficiency (HE) detergent to prevent oversudsing. • Reduce the detergent amount…",
+          "text": "Troubleshooting English60 Problem Action Excessive suds. • Make sure you use the recommended types of detergent as appropriate. • Use high efficiency (HE) detergent to prevent oversudsing. • Reduce the detergent amount for soft water, small loads, or lightly soiled loads. • Non-HE detergent is not recommended. Cannot add additional detergent. • Make sure the remaining amount of detergent and fabric softener is not over the limit. Stops. • Plug the power cord into a live electrical outlet. • Check the fuse or reset the circuit breaker. • Close the door, and tap and hold to start the washing machine. For your safety, the washing machine will not tumble or spin unless the door is closed. • Before the washing machine starts to fill, it will make a series of clicking noises to check the door lock and will do quick drain. • There may be a pause or soak period in the cycle.",
+          "score": 0.0298,
+          "bm25": 10.564,
+          "dense": 0.498
+        },
+        {
+          "ref": "samsung_ww80t554dan#p30-1",
+          "title": "Samsung WW80T554DAN user manual",
+          "source": "org.downloadcenter.samsung.com",
+          "page": 30,
+          "origin": "manual",
+          "snippet": "Before you start English30 STEP 5 Determine the load capacity Do not overload the washing machine. Overloading may cause the washing machine to not wash properly. For the load capacity for the type of clothing, see page…",
+          "text": "Before you start English30 STEP 5 Determine the load capacity Do not overload the washing machine. Overloading may cause the washing machine to not wash properly. For the load capacity for the type of clothing, see page 38. NOTE When washing bedding or bedding covers, the wash time may be lengthened or the spin efficiency may be reduced. For bedding or bedding covers, the recommended maximum spin cycle speed is 800 rpm, and the load capacity is 2.0 kg or less. CAUTION • Unbalanced laundry may reduce the spinning performance. • Make sure the laundry is fully inserted in the drum and not caught in the door. • Do not slam the door. Close the door gently. Otherwise, the door may not be closed properly. CAUTION Make sure the laundry is fully inserted in the drum and not caught in the door.",
+          "score": 0.0292,
+          "bm25": 8.052,
+          "dense": 0.525
+        },
+        {
+          "ref": "samsung_ww80t554dan#p61-1",
+          "title": "Samsung WW80T554DAN user manual",
+          "source": "org.downloadcenter.samsung.com",
+          "page": 61,
+          "origin": "manual",
+          "snippet": "English 61 Problem Action Leaks water. • Make sure the door is properly closed. • Make sure all hose connections are tight. • Make sure the end of the drain hose is correctly inserted and secured to the drain system. •…",
+          "text": "English 61 Problem Action Leaks water. • Make sure the door is properly closed. • Make sure all hose connections are tight. • Make sure the end of the drain hose is correctly inserted and secured to the drain system. • Avoid overloading. • Use high efficiency (HE) detergent to prevent oversudsing. • Check the drain hose. - Make sure the end of the drain hose is not placed on the floor. - Make sure the drain hose is not clogged. Has odours. • Excessive suds collect in recesses and can cause foul odours. • Run cleansing cycles to sanitise periodically. • Clean the door seal (diaphragm). • Dry the washing machine interior after a cycle has finished. No bubbles are seen (Bubble models only). • You may not be able to see bubbles if there is too much items in the drum. • Severely contaminated laundry may not generate bubbles. Can I open the AddWash door at any time?",
+          "score": 0.0284,
+          "bm25": 6.121,
+          "dense": 0.548
+        },
+        {
+          "ref": "samsung_ww80t554dan#p8-2",
+          "title": "Samsung WW80T554DAN user manual",
+          "source": "org.downloadcenter.samsung.com",
+          "page": 8,
+          "origin": "manual",
+          "snippet": "or fire. Remove the washing machine door lever before disposing the appliance. • If trapped inside the appliance, children may suffocate to death. Make sure to remove the packaging (sponge, styrofoam) attached to the bo…",
+          "text": "or fire. Remove the washing machine door lever before disposing the appliance. • If trapped inside the appliance, children may suffocate to death. Make sure to remove the packaging (sponge, styrofoam) attached to the bottom of the washing machine before using it. Do not wash items contaminated with gasoline, kerosene, benzene, paint thinner, alcohol or other inflammable or explosive substances. • This may result in electric shock, fire, or an explosion. Do not open the washing machine door by force while it is operating (high-temperature washing/drying/ spinning). • Water flowing out of the washing machine may result in burns or cause the floor to be slippery. This may result in injury. • Opening the door by force may result in damage to the appliance or injury. Do not touch the power plug with wet hands. • This may result in electric shock.",
+          "score": 0.0282,
+          "bm25": 9.602,
+          "dense": 0.457
+        }
+      ]
+    },
+    "uncertainty": {
+      "before": 2.5397,
+      "after": 2.5397,
+      "reduced": 0.0,
+      "percent": 0.0
+    },
+    "stop_reason": "out_of_scope",
+    "questions_asked": 0,
+    "saved_to": "",
+    "disclaimer": "These checks come from your manual's troubleshooting table. RepairMind is a diagnostic aid, not a replacement for a certified technician."
+  },
+  "events": [
+    {
+      "time": "02:03:35",
+      "stage": "OBSERVE",
+      "level": "info",
+      "message": "Device: Samsung washing machine (WW80T554XAN)"
+    },
+    {
+      "time": "02:03:35",
+      "stage": "OBSERVE",
+      "level": "info",
+      "message": "Manual agent started."
+    },
+    {
+      "time": "02:03:35",
+      "stage": "OBSERVE",
+      "level": "info",
+      "message": "Checking the local manual library…"
+    },
+    {
+      "time": "02:03:35",
+      "stage": "OBSERVE",
+      "level": "warn",
+      "message": "Similar-model manual in the library: Samsung WW80T554DAN user manual (WW80T554DAN)."
+    },
+    {
+      "time": "02:03:35",
+      "stage": "OBSERVE",
+      "level": "warn",
+      "message": "Similar-model manual found - waiting for your decision."
+    },
+    {
+      "time": "02:03:40",
+      "stage": "OBSERVE",
+      "level": "ok",
+      "message": "You accepted the similar-model manual (WW80T554DAN)."
+    },
+    {
+      "time": "02:03:40",
+      "stage": "OBSERVE",
+      "level": "info",
+      "message": "LLM symptom extraction (qwen/qwen3.8-27b) - language: english."
+    },
+    {
+      "time": "02:03:40",
+      "stage": "OBSERVE",
+      "level": "warn",
+      "message": "No symptoms recognised - starting from the prior."
+    },
+    {
+      "time": "02:03:40",
+      "stage": "OBSERVE",
+      "level": "warn",
+      "message": "The complaint is about the door not closing, opening or locking, which is outside the diagnostic model - checking what your manual says instead."
+    },
+    {
+      "time": "02:03:45",
+      "stage": "RETRIEVE",
+      "level": "warn",
+      "message": "Your manual doesn't describe a matching problem."
+    },
+    {
+      "time": "02:03:45",
+      "stage": "DIAGNOSE",
+      "level": "warn",
+      "message": "Contact Samsung customer care or an authorised Samsung service centre"
+    }
+  ],
+  "model_note": "PROTOTYPE LIKELIHOOD MODEL. All prior probabilities and conditional likelihoods below are hand-specified, expert-style estimates authored for this final-year prototype. They are NOT calibrated from real service data and must not be read as empirical failure rates. Calibration against curated real fault cases is planned future work.",
+  "disclaimer": "Probabilities come from a hand-specified likelihood model and are not yet calibrated on real data. RepairMind is a diagnostic aid, not a replacement for a certified technician."
+}

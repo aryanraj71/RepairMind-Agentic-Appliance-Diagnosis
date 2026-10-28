@@ -1,0 +1,602 @@
+{
+  "session_id": "20261029_020508_41f7",
+  "timestamp": "2026-10-29T02:05:08",
+  "tool": "RepairMind AI v1.0.0 (web)",
+  "user_id": 1,
+  "device": {
+    "device_type": "washing machine",
+    "brand": "LG",
+    "model": "FX1412A9K",
+    "model_known": true,
+    "label": "LG washing machine (FX1412A9K)"
+  },
+  "description": "Drainage and \"OE\" Error Codes",
+  "language": "english",
+  "symptom_matches": [],
+  "symptoms": [],
+  "error_codes": [
+    {
+      "code": "OE",
+      "found": false,
+      "page": null,
+      "tags": [],
+      "meaning": "No manual in use - code not interpreted."
+    }
+  ],
+  "symptom_names": {
+    "grinding_noise": "Grinding or rough metallic noise",
+    "noise_during_spin": "Noise mainly during the spin cycle",
+    "noise_during_drain": "Noise mainly while draining water",
+    "high_vibration": "Heavy vibration or shaking",
+    "machine_walks": "Machine moves across the floor",
+    "water_not_draining": "Water left standing in the drum",
+    "burning_smell": "Burning or hot electrical smell",
+    "rattling_noise": "Rattling or clattering noise",
+    "humming_noise": "Humming or buzzing noise",
+    "noise_when_empty": "Noise still present with an empty drum"
+  },
+  "fault_names": {
+    "drum_bearing": "Worn drum bearing",
+    "foreign_object": "Foreign object in drum or door seal",
+    "drain_pump_blockage": "Drain pump blockage or worn pump",
+    "motor_or_carbon_brushes": "Motor fault or worn carbon brushes",
+    "unbalanced_load": "Unbalanced or overloaded drum",
+    "suspension_shock_absorbers": "Worn suspension or shock absorbers"
+  },
+  "fault_catalogue": {
+    "drum_bearing": {
+      "name": "Worn drum bearing",
+      "prior": 0.2,
+      "severity": "high",
+      "repairability": "likely repairable - professional recommended",
+      "next_step": "Stop using the spin cycle and book a technician. A failing bearing can damage the outer drum and shaft if the machine keeps running."
+    },
+    "foreign_object": {
+      "name": "Foreign object in drum or door seal",
+      "prior": 0.18,
+      "severity": "low",
+      "repairability": "user-resolvable",
+      "next_step": "Switch off and unplug the machine, then check the door seal folds and the drum for coins, wire clips or buttons and remove anything you find."
+    },
+    "drain_pump_blockage": {
+      "name": "Drain pump blockage or worn pump",
+      "prior": 0.17,
+      "severity": "medium",
+      "repairability": "user-resolvable with care",
+      "next_step": "Switch off and unplug, place a towel and a shallow tray under the filter flap, then open and clean the drain pump filter following the owner's manual."
+    },
+    "motor_or_carbon_brushes": {
+      "name": "Motor fault or worn carbon brushes",
+      "prior": 0.1,
+      "severity": "high",
+      "repairability": "likely repairable - professional recommended",
+      "next_step": "Stop running the machine and arrange a technician inspection. Do not open the motor housing yourself."
+    },
+    "unbalanced_load": {
+      "name": "Unbalanced or overloaded drum",
+      "prior": 0.22,
+      "severity": "low",
+      "repairability": "user-resolvable",
+      "next_step": "Pause the cycle, redistribute the laundry evenly around the drum, remove a few items if it is packed, and check the machine sits level on its feet."
+    },
+    "suspension_shock_absorbers": {
+      "name": "Worn suspension or shock absorbers",
+      "prior": 0.13,
+      "severity": "medium",
+      "repairability": "likely repairable - professional recommended",
+      "next_step": "Reduce load sizes and avoid the highest spin speeds, and have the damper and spring assembly inspected by a technician."
+    }
+  },
+  "belief_history": [
+    {
+      "step": "prior",
+      "detail": "fault-model priors",
+      "beliefs": {
+        "drum_bearing": 0.2,
+        "foreign_object": 0.18,
+        "drain_pump_blockage": 0.17,
+        "motor_or_carbon_brushes": 0.1,
+        "unbalanced_load": 0.22,
+        "suspension_shock_absorbers": 0.13
+      },
+      "entropy": 2.5396904585777946
+    },
+    {
+      "step": "question_1",
+      "detail": "q_drum_rotate = yes",
+      "beliefs": {
+        "drum_bearing": 0.5100414408670705,
+        "foreign_object": 0.3442779725852725,
+        "drain_pump_blockage": 0.027095951546063115,
+        "motor_or_carbon_brushes": 0.04781638508128785,
+        "unbalanced_load": 0.021039209435766655,
+        "suspension_shock_absorbers": 0.04972904048453936
+      },
+      "entropy": 1.7083465624503251
+    },
+    {
+      "step": "question_2",
+      "detail": "q_object_visible = no",
+      "beliefs": {
+        "drum_bearing": 0.700447918010728,
+        "foreign_object": 0.09953733571731392,
+        "drain_pump_blockage": 0.03525280639988203,
+        "motor_or_carbon_brushes": 0.06704945530957954,
+        "unbalanced_load": 0.027981051040533816,
+        "suspension_shock_absorbers": 0.06973143352196273
+      },
+      "entropy": 1.534919415711144
+    },
+    {
+      "step": "question_3",
+      "detail": "q_drum_play = yes",
+      "beliefs": {
+        "drum_bearing": 0.9386220238271672,
+        "foreign_object": 0.008892208646783683,
+        "drain_pump_blockage": 0.0018895943374415331,
+        "motor_or_carbon_brushes": 0.005989890546791788,
+        "unbalanced_load": 0.000999879461171677,
+        "suspension_shock_absorbers": 0.04360640318064423
+      },
+      "entropy": 0.41471687026448023
+    }
+  ],
+  "initial_beliefs": {
+    "drum_bearing": 0.2,
+    "foreign_object": 0.18,
+    "drain_pump_blockage": 0.17,
+    "motor_or_carbon_brushes": 0.1,
+    "unbalanced_load": 0.22,
+    "suspension_shock_absorbers": 0.13
+  },
+  "final_beliefs": {
+    "drum_bearing": 0.9386220238271672,
+    "foreign_object": 0.008892208646783683,
+    "drain_pump_blockage": 0.0018895943374415331,
+    "motor_or_carbon_brushes": 0.005989890546791788,
+    "unbalanced_load": 0.000999879461171677,
+    "suspension_shock_absorbers": 0.04360640318064423
+  },
+  "entropy_initial": 2.5396904585777946,
+  "entropy_final": 0.41471687026448023,
+  "qa_history": [
+    {
+      "round": 1,
+      "id": "q_drum_rotate",
+      "text": "With the machine switched OFF and unplugged, does rotating the drum by hand produce a grinding or rough sound?",
+      "safety": "safe_user",
+      "answer": "yes",
+      "expected_gain_bits": 0.357,
+      "p_yes_expected": 0.3137,
+      "entropy_before": 2.5397,
+      "entropy_after": 1.7083
+    },
+    {
+      "round": 2,
+      "id": "q_object_visible",
+      "text": "Can you see or feel any object between the drum and the door seal?",
+      "safety": "safe_user",
+      "answer": "no",
+      "expected_gain_bits": 0.4564,
+      "p_yes_expected": 0.3082,
+      "entropy_before": 1.7083,
+      "entropy_after": 1.5349
+    },
+    {
+      "round": 3,
+      "id": "q_drum_play",
+      "text": "With the machine OFF, can you rock the drum up and down or in and out by a noticeable amount?",
+      "safety": "safe_user",
+      "answer": "yes",
+      "expected_gain_bits": 0.2978,
+      "p_yes_expected": 0.5597,
+      "entropy_before": 1.5349,
+      "entropy_after": 0.4147
+    }
+  ],
+  "initial_retrieval": {
+    "query": "Unbalanced or overloaded drum Unbalanced or overloaded drum Worn drum bearing",
+    "kb": [
+      {
+        "ref": "unbalanced_load#0",
+        "title": "Unbalanced and Overloaded Loads",
+        "source": "RepairMind prototype knowledge base (curated for evaluation)",
+        "page": null,
+        "origin": "kb",
+        "snippet": "An unbalanced load is the single most common cause of noise and vibration complaints, and it is not a fault in the machine at all. When heavy items such as towels, jeans or a bathmat clump together on one side of the dr…",
+        "text": "An unbalanced load is the single most common cause of noise and vibration complaints, and it is not a fault in the machine at all. When heavy items such as towels, jeans or a bathmat clump together on one side of the drum, the drum becomes eccentric. At spin speed that imbalance produces a large rotating force which the suspension cannot fully absorb.",
+        "score": 0.0328,
+        "bm25": 11.481,
+        "dense": 0.68
+      },
+      {
+        "ref": "unbalanced_load#2",
+        "title": "Unbalanced and Overloaded Loads",
+        "source": "RepairMind prototype knowledge base (curated for evaluation)",
+        "page": null,
+        "origin": "kb",
+        "snippet": "The distinguishing test is simple. Run the machine empty. If the noise and vibration disappear with an empty drum, the load rather than the mechanism is responsible. Noise that persists on an empty run points instead at…",
+        "text": "The distinguishing test is simple. Run the machine empty. If the noise and vibration disappear with an empty drum, the load rather than the mechanism is responsible. Noise that persists on an empty run points instead at bearings, suspension or a trapped object.",
+        "score": 0.0323,
+        "bm25": 10.727,
+        "dense": 0.655
+      },
+      {
+        "ref": "suspension#2",
+        "title": "Suspension Springs and Shock Absorbers",
+        "source": "RepairMind prototype knowledge base (curated for evaluation)",
+        "page": null,
+        "origin": "kb",
+        "snippet": "Worn suspension and an unbalanced load produce very similar symptoms, which makes them hard to separate from a description alone. The useful discriminator is the empty run. An unbalanced load is quiet with an empty drum…",
+        "text": "Worn suspension and an unbalanced load produce very similar symptoms, which makes them hard to separate from a description alone. The useful discriminator is the empty run. An unbalanced load is quiet with an empty drum; worn dampers still let the drum move excessively, so some vibration usually remains. Pushing the drum down by hand with the machine off is another indicator: a healthy damper resists and returns slowly, while a worn one lets the drum bounce freely.",
+        "score": 0.0315,
+        "bm25": 10.165,
+        "dense": 0.583
+      }
+    ],
+    "manual": []
+  },
+  "final_retrieval": {
+    "query": "Worn drum bearing Worn drum bearing Worn suspension or shock absorbers",
+    "kb": [
+      {
+        "ref": "suspension#2",
+        "title": "Suspension Springs and Shock Absorbers",
+        "source": "RepairMind prototype knowledge base (curated for evaluation)",
+        "page": null,
+        "origin": "kb",
+        "snippet": "Worn suspension and an unbalanced load produce very similar symptoms, which makes them hard to separate from a description alone. The useful discriminator is the empty run. An unbalanced load is quiet with an empty drum…",
+        "text": "Worn suspension and an unbalanced load produce very similar symptoms, which makes them hard to separate from a description alone. The useful discriminator is the empty run. An unbalanced load is quiet with an empty drum; worn dampers still let the drum move excessively, so some vibration usually remains. Pushing the drum down by hand with the machine off is another indicator: a healthy damper resists and returns slowly, while a worn one lets the drum bounce freely.",
+        "score": 0.0328,
+        "bm25": 15.498,
+        "dense": 0.605
+      },
+      {
+        "ref": "bearing_symptoms#2",
+        "title": "Drum Bearing Wear",
+        "source": "RepairMind prototype knowledge base (curated for evaluation)",
+        "page": null,
+        "origin": "kb",
+        "snippet": "A second sign is mechanical play. With the machine switched off and unplugged, a healthy drum can be rocked only very slightly. If the drum can be lifted, dropped or pulled in and out by a noticeable amount, the bearing…",
+        "text": "A second sign is mechanical play. With the machine switched off and unplugged, a healthy drum can be rocked only very slightly. If the drum can be lifted, dropped or pulled in and out by a noticeable amount, the bearing or the shaft mounting has worn. Rotating the drum slowly by hand often reproduces the rough, gritty sound without the machine running at all.",
+        "score": 0.0318,
+        "bm25": 13.334,
+        "dense": 0.546
+      },
+      {
+        "ref": "suspension#1",
+        "title": "Suspension Springs and Shock Absorbers",
+        "source": "RepairMind prototype knowledge base (curated for evaluation)",
+        "page": null,
+        "origin": "kb",
+        "snippet": "When the dampers are worn the drum is no longer controlled. The machine vibrates heavily during spin, bangs as the drum contacts the cabinet, and can creep or walk across the floor. Unlike an unbalanced load the problem…",
+        "text": "When the dampers are worn the drum is no longer controlled. The machine vibrates heavily during spin, bangs as the drum contacts the cabinet, and can creep or walk across the floor. Unlike an unbalanced load the problem does not go away when the laundry is redistributed, and it tends to appear on every spin rather than occasionally.",
+        "score": 0.0317,
+        "bm25": 12.699,
+        "dense": 0.553
+      }
+    ],
+    "manual": []
+  },
+  "verification": {
+    "should_stop": true,
+    "reason": "sufficient_evidence",
+    "message": "Sufficient evidence: top probability 0.939 >= 0.75 and margin 0.895 >= 0.30.",
+    "confident": true,
+    "top_fault": "drum_bearing",
+    "top_probability": 0.9386,
+    "runner_up_fault": "suspension_shock_absorbers",
+    "runner_up_probability": 0.0436,
+    "margin": 0.895,
+    "best_remaining_gain": 0.0336,
+    "questions_asked": 3,
+    "thresholds": {
+      "confidence": 0.75,
+      "margin": 0.3,
+      "min_useful_gain": 0.05,
+      "question_budget": 4
+    }
+  },
+  "manual": {
+    "status": "not_found",
+    "in_use": false,
+    "requested_model": "FX1412A9K",
+    "message": "No manual found for LG FX1412A9K.",
+    "candidate": null
+  },
+  "report": {
+    "confident": true,
+    "headline": "Most likely issue: Worn drum bearing",
+    "top_fault": {
+      "id": "drum_bearing",
+      "name": "Worn drum bearing",
+      "probability": 0.9386,
+      "severity": "high",
+      "repairability": "likely repairable - professional recommended",
+      "next_step": "Stop using the spin cycle and book a technician. A failing bearing can damage the outer drum and shaft if the machine keeps running."
+    },
+    "runner_up": {
+      "id": "suspension_shock_absorbers",
+      "name": "Worn suspension or shock absorbers",
+      "probability": 0.0436
+    },
+    "ranked": [
+      {
+        "id": "drum_bearing",
+        "name": "Worn drum bearing",
+        "probability": 0.9386
+      },
+      {
+        "id": "suspension_shock_absorbers",
+        "name": "Worn suspension or shock absorbers",
+        "probability": 0.0436
+      },
+      {
+        "id": "foreign_object",
+        "name": "Foreign object in drum or door seal",
+        "probability": 0.0089
+      },
+      {
+        "id": "motor_or_carbon_brushes",
+        "name": "Motor fault or worn carbon brushes",
+        "probability": 0.006
+      },
+      {
+        "id": "drain_pump_blockage",
+        "name": "Drain pump blockage or worn pump",
+        "probability": 0.0019
+      },
+      {
+        "id": "unbalanced_load",
+        "name": "Unbalanced or overloaded drum",
+        "probability": 0.001
+      }
+    ],
+    "explanation": "The evidence strongly supports a worn drum bearing because you confirmed the drum has noticeable mechanical play and makes a grinding sound when rotated by hand [KB: Drum Bearing Wear]. These specific signs indicate that the bearing or shaft mounting has worn out, which is distinct from suspension issues that typically involve bouncing rather than grinding [KB: Suspension Springs and Shock Absorbers]. Since a failing bearing can cause further damage to the outer drum and shaft, it is critical to stop using the spin cycle immediately. We recommend booking a technician to replace the bearing before any additional damage occurs.",
+    "explanation_source": "llm",
+    "manual_steps": [],
+    "manual_steps_note": "No model manual in use - steps come from the generic fault model.",
+    "removed_unsafe": [],
+    "sources": {
+      "kb": [
+        {
+          "ref": "suspension#2",
+          "title": "Suspension Springs and Shock Absorbers",
+          "source": "RepairMind prototype knowledge base (curated for evaluation)",
+          "page": null,
+          "origin": "kb",
+          "snippet": "Worn suspension and an unbalanced load produce very similar symptoms, which makes them hard to separate from a description alone. The useful discriminator is the empty run. An unbalanced load is quiet with an empty drum…",
+          "text": "Worn suspension and an unbalanced load produce very similar symptoms, which makes them hard to separate from a description alone. The useful discriminator is the empty run. An unbalanced load is quiet with an empty drum; worn dampers still let the drum move excessively, so some vibration usually remains. Pushing the drum down by hand with the machine off is another indicator: a healthy damper resists and returns slowly, while a worn one lets the drum bounce freely.",
+          "score": 0.0328,
+          "bm25": 15.498,
+          "dense": 0.605
+        },
+        {
+          "ref": "bearing_symptoms#2",
+          "title": "Drum Bearing Wear",
+          "source": "RepairMind prototype knowledge base (curated for evaluation)",
+          "page": null,
+          "origin": "kb",
+          "snippet": "A second sign is mechanical play. With the machine switched off and unplugged, a healthy drum can be rocked only very slightly. If the drum can be lifted, dropped or pulled in and out by a noticeable amount, the bearing…",
+          "text": "A second sign is mechanical play. With the machine switched off and unplugged, a healthy drum can be rocked only very slightly. If the drum can be lifted, dropped or pulled in and out by a noticeable amount, the bearing or the shaft mounting has worn. Rotating the drum slowly by hand often reproduces the rough, gritty sound without the machine running at all.",
+          "score": 0.0318,
+          "bm25": 13.334,
+          "dense": 0.546
+        },
+        {
+          "ref": "suspension#1",
+          "title": "Suspension Springs and Shock Absorbers",
+          "source": "RepairMind prototype knowledge base (curated for evaluation)",
+          "page": null,
+          "origin": "kb",
+          "snippet": "When the dampers are worn the drum is no longer controlled. The machine vibrates heavily during spin, bangs as the drum contacts the cabinet, and can creep or walk across the floor. Unlike an unbalanced load the problem…",
+          "text": "When the dampers are worn the drum is no longer controlled. The machine vibrates heavily during spin, bangs as the drum contacts the cabinet, and can creep or walk across the floor. Unlike an unbalanced load the problem does not go away when the laundry is redistributed, and it tends to appear on every spin rather than occasionally.",
+          "score": 0.0317,
+          "bm25": 12.699,
+          "dense": 0.553
+        }
+      ],
+      "manual": []
+    },
+    "uncertainty": {
+      "before": 2.5397,
+      "after": 0.4147,
+      "reduced": 2.125,
+      "percent": 83.7
+    },
+    "stop_reason": "sufficient_evidence",
+    "questions_asked": 3,
+    "saved_to": "",
+    "disclaimer": "Probabilities come from a hand-specified likelihood model and are not yet calibrated on real data. RepairMind is a diagnostic aid, not a replacement for a certified technician."
+  },
+  "events": [
+    {
+      "time": "02:05:08",
+      "stage": "OBSERVE",
+      "level": "info",
+      "message": "Device: LG washing machine (FX1412A9K)"
+    },
+    {
+      "time": "02:05:08",
+      "stage": "OBSERVE",
+      "level": "info",
+      "message": "Manual agent started."
+    },
+    {
+      "time": "02:05:08",
+      "stage": "OBSERVE",
+      "level": "info",
+      "message": "Checking the local manual library…"
+    },
+    {
+      "time": "02:05:08",
+      "stage": "OBSERVE",
+      "level": "info",
+      "message": "No matching manual in the library."
+    },
+    {
+      "time": "02:05:08",
+      "stage": "OBSERVE",
+      "level": "info",
+      "message": "Searching the web for the LG FX1412A9K manual… (this can take up to a minute)"
+    },
+    {
+      "time": "02:05:54",
+      "stage": "OBSERVE",
+      "level": "info",
+      "message": "Web search returned 69 link(s); 12 look like manuals."
+    },
+    {
+      "time": "02:05:54",
+      "stage": "OBSERVE",
+      "level": "info",
+      "message": "Downloading candidate 1/12 from media.us.lg.com…"
+    },
+    {
+      "time": "02:06:14",
+      "stage": "OBSERVE",
+      "level": "warn",
+      "message": "Rejected media.us.lg.com: PDF does not mention the FX1412A9 series."
+    },
+    {
+      "time": "02:06:14",
+      "stage": "OBSERVE",
+      "level": "info",
+      "message": "Downloading candidate 2/12 from media.us.lg.com…"
+    },
+    {
+      "time": "02:07:24",
+      "stage": "OBSERVE",
+      "level": "warn",
+      "message": "Rejected media.us.lg.com: PDF does not mention the FX1412A9 series."
+    },
+    {
+      "time": "02:07:24",
+      "stage": "OBSERVE",
+      "level": "warn",
+      "message": "Download budget used up."
+    },
+    {
+      "time": "02:07:24",
+      "stage": "OBSERVE",
+      "level": "warn",
+      "message": "No usable manual found - continuing without one."
+    },
+    {
+      "time": "02:07:24",
+      "stage": "OBSERVE",
+      "level": "warn",
+      "message": "No manual found - upload one or continue without."
+    },
+    {
+      "time": "02:08:38",
+      "stage": "OBSERVE",
+      "level": "info",
+      "message": "Continuing without a manual - generic knowledge base only."
+    },
+    {
+      "time": "02:08:38",
+      "stage": "OBSERVE",
+      "level": "info",
+      "message": "LLM symptom extraction (qwen/qwen3.8-27b) - language: english."
+    },
+    {
+      "time": "02:08:38",
+      "stage": "OBSERVE",
+      "level": "warn",
+      "message": "No symptoms recognised - starting from the prior."
+    },
+    {
+      "time": "02:08:38",
+      "stage": "OBSERVE",
+      "level": "warn",
+      "message": "Error code OE: No manual in use - code not interpreted."
+    },
+    {
+      "time": "02:08:38",
+      "stage": "HYPOTHESIZE",
+      "level": "info",
+      "message": "Naive-Bayes update: leading hypothesis Unbalanced or overloaded drum (0.220); entropy 2.540 bits."
+    },
+    {
+      "time": "02:08:38",
+      "stage": "RETRIEVE",
+      "level": "info",
+      "message": "BM25 + embeddings (RRF): 3 knowledge-base passages"
+    },
+    {
+      "time": "02:08:38",
+      "stage": "VERIFY",
+      "level": "info",
+      "message": "Continue: top probability 0.220 (margin 0.020); best remaining safe question offers 0.357 bits."
+    },
+    {
+      "time": "02:08:38",
+      "stage": "ASK",
+      "level": "info",
+      "message": "Q1: With the machine switched OFF and unplugged, does rotating the drum by hand produce a grinding or rough sound? (expected gain 0.357 bits)"
+    },
+    {
+      "time": "02:08:54",
+      "stage": "UPDATE",
+      "level": "info",
+      "message": "Answer: YES - entropy 2.540 -> 1.708 bits."
+    },
+    {
+      "time": "02:08:54",
+      "stage": "VERIFY",
+      "level": "info",
+      "message": "Continue: top probability 0.510 (margin 0.166); best remaining safe question offers 0.456 bits."
+    },
+    {
+      "time": "02:08:54",
+      "stage": "ASK",
+      "level": "info",
+      "message": "Q2: Can you see or feel any object between the drum and the door seal? (expected gain 0.456 bits)"
+    },
+    {
+      "time": "02:08:58",
+      "stage": "UPDATE",
+      "level": "info",
+      "message": "Answer: NO - entropy 1.708 -> 1.535 bits."
+    },
+    {
+      "time": "02:08:58",
+      "stage": "VERIFY",
+      "level": "info",
+      "message": "Continue: top probability 0.700 (margin 0.601); best remaining safe question offers 0.298 bits."
+    },
+    {
+      "time": "02:08:58",
+      "stage": "ASK",
+      "level": "info",
+      "message": "Q3: With the machine OFF, can you rock the drum up and down or in and out by a noticeable amount? (expected gain 0.298 bits)"
+    },
+    {
+      "time": "02:09:06",
+      "stage": "UPDATE",
+      "level": "info",
+      "message": "Answer: YES - entropy 1.535 -> 0.415 bits."
+    },
+    {
+      "time": "02:09:06",
+      "stage": "VERIFY",
+      "level": "ok",
+      "message": "Sufficient evidence: top probability 0.939 >= 0.75 and margin 0.895 >= 0.30."
+    },
+    {
+      "time": "02:09:06",
+      "stage": "RETRIEVE",
+      "level": "info",
+      "message": "BM25 + embeddings (RRF): 3 knowledge-base passages"
+    },
+    {
+      "time": "02:09:07",
+      "stage": "DIAGNOSE",
+      "level": "ok",
+      "message": "Most likely issue: Worn drum bearing (p = 0.939)"
+    }
+  ],
+  "model_note": "PROTOTYPE LIKELIHOOD MODEL. All prior probabilities and conditional likelihoods below are hand-specified, expert-style estimates authored for this final-year prototype. They are NOT calibrated from real service data and must not be read as empirical failure rates. Calibration against curated real fault cases is planned future work.",
+  "disclaimer": "Probabilities come from a hand-specified likelihood model and are not yet calibrated on real data. RepairMind is a diagnostic aid, not a replacement for a certified technician."
+}
