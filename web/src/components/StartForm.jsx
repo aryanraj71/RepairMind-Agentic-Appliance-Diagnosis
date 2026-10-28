@@ -9,30 +9,6 @@ import VoiceInput from './VoiceInput.jsx';
 import { APPLIANCES, FlowLoop } from './Visuals.jsx';
 import { pct } from '../util.js';
 
-const EXAMPLES = [
-  {
-    title: 'Grinding on spin',
-    meta: 'Samsung WW80T554DAN',
-    brand: 'Samsung',
-    model: 'WW80T554DAN',
-    description: 'My washing machine makes a loud grinding noise during the spin cycle and vibrates a lot',
-  },
-  {
-    title: 'Vague noise',
-    meta: 'Unknown model',
-    brand: 'unknown',
-    model: 'unknown',
-    description: 'it makes a strange noise sometimes',
-  },
-  {
-    title: 'Not draining · Hinglish',
-    meta: 'LG FHM1207ZDL',
-    brand: 'LG',
-    model: 'FHM1207ZDL',
-    description: 'machine me paani drain nahi ho raha aur end me humming sound aata hai',
-  },
-];
-
 // Only washing machines are diagnosable today; the rest are visible but disabled.
 const DEVICE_TYPE = 'washing machine';
 
@@ -88,13 +64,6 @@ export default function StartForm({ onStart, initial, status }) {
 
   const visionReady = status?.llm?.available !== false;
   const descError = submitted && !description.trim() ? 'Describe the problem first.' : null;
-
-  const fillExample = (ex) => {
-    setBrand(ex.brand);
-    setModel(ex.model);
-    setDescription(ex.description);
-    setScan(null);
-  };
 
   const onScan = async (e) => {
     const file = e.target.files?.[0];
@@ -218,14 +187,6 @@ export default function StartForm({ onStart, initial, status }) {
             </div>
 
             <div className="form-foot">
-              <div className="examples" aria-label="Examples">
-                <span className="examples-label">Try</span>
-                {EXAMPLES.map((ex) => (
-                  <button key={ex.title} type="button" className="example" onClick={() => fillExample(ex)} title={ex.meta}>
-                    {ex.title}
-                  </button>
-                ))}
-              </div>
               <button type="submit" className="btn btn-primary">
                 Start diagnosis
                 <Icon name="arrowRight" size={16} />

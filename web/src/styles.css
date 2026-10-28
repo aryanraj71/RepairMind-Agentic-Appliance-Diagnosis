@@ -1860,40 +1860,10 @@ input:disabled {
 .form-foot {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: var(--sp-3);
   flex-wrap: wrap;
   padding-top: var(--sp-1);
-}
-
-.examples {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--sp-2);
-}
-
-.examples-label {
-  font-size: var(--fs-12);
-  color: var(--muted);
-}
-
-.example {
-  height: 28px;
-  padding: 0 var(--sp-3);
-  border: 1px solid var(--border);
-  border-radius: var(--r-sm);
-  background: var(--surface);
-  color: var(--ink-2);
-  font-size: var(--fs-12);
-  font-weight: 550;
-  cursor: pointer;
-}
-
-.example:hover {
-  border-color: var(--border-strong);
-  background: var(--surface-2);
-  color: var(--ink);
 }
 
 .scan,
@@ -3577,13 +3547,11 @@ input:disabled {
 
 .btn,
 .appliance,
-.example,
 .suggestion {
   transition: background-color 0.12s, border-color 0.12s, color 0.12s, transform 0.08s;
 }
 
 .btn:active:not(:disabled),
-.example:active,
 .suggestion:active,
 .appliance.is-selected:active {
   transform: scale(0.98);

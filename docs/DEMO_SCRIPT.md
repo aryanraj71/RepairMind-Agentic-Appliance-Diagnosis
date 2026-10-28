@@ -41,7 +41,9 @@ Start on the landing page and scroll down; don't sign in yet.
 - Click **Sign in** in the top bar → **Try the demo account** → **Sign in**.
 
 ### 2. Case A — exact manual, confident diagnosis (3 min)
-Next to *Try*, click **Grinding on spin** (Samsung WW80T554DAN) → **Start diagnosis**.
+Type Brand **Samsung**, Model **WW80T554DAN**, Problem
+`My washing machine makes a loud grinding noise during the spin cycle and vibrates a lot`
+→ **Start diagnosis**.
 
 - Green banner: *Manual in use: Samsung WW80T554DAN user manual (exact match), 76 pages,
   org.downloadcenter.samsung.com* — "the agent found the official manual for this model."
@@ -73,8 +75,8 @@ Brand **LG**, model **FHM1207SDW**, complaint:
   the drain filter and hose), labelled as coming from a similar-model manual.
 
 ### 4. Case C — honest "insufficient evidence" (1.5 min)
-Click **Vague noise** next to *Try* (unknown model, "it makes a strange noise
-sometimes"). Answer exactly:
+Leave Brand and Model empty (or type `unknown`), Problem
+`it makes a strange noise sometimes` → **Start diagnosis**. Answer exactly:
 
 | Question | Answer |
 |---|---|
