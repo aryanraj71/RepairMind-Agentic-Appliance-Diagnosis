@@ -16,11 +16,11 @@ import webbrowser
 from typing import Dict, Optional
 
 from fastapi import Depends, FastAPI, File, Header, HTTPException, UploadFile
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from repairmind import __version__, auth, config, device as dev, embeddings, llm, manuals, retrieval
+from repairmind import __version__, auth, config, device as dev, embeddings, llm, manuals, pdf_report, retrieval
 from repairmind import beliefs as bel
 from repairmind.engine import DiagnosticSession, SessionError
 
@@ -305,6 +305,16 @@ def history_item(session_id: str, user: dict = Depends(current_user)):
         if data.get("session_id") == session_id and data.get("user_id") == user["id"]:
             data.pop("_file", None)
             return data
+    raise HTTPException(status_code=404, detail="Saved session not found.")
+
+
+@app.get("/api/history/{session_id}/pdf")
+def history_pdf(session_id: str, user: dict = Depends(current_user)):
+    for data in _saved_sessions():
+        if data.get("session_id") == session_id and data.get("user_id") == user["id"]:
+            pdf = pdf_report.build_pdf(data)
+            return Response(pdf, media_type="application/pdf", headers={
+                "Content-Disposition": f'attachment; filename="RepairMind_report_{session_id}.pdf"'})
     raise HTTPException(status_code=404, detail="Saved session not found.")
 
 

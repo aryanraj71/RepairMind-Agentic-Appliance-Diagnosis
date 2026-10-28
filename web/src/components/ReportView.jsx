@@ -1,4 +1,6 @@
-import { downloadJSON } from '../api.js';
+import { useState } from 'react';
+import { downloadReportPdf } from '../api.js';
+import { useToast } from './Toast.jsx';
 import Card from './Card.jsx';
 import CitedText from './CitedText.jsx';
 import Icon from './Icons.jsx';
@@ -44,6 +46,8 @@ function UncertaintyCard({ u }) {
 }
 
 export default function ReportView({ session, onNew }) {
+  const notify = useToast();
+  const [pdfBusy, setPdfBusy] = useState(false);
   const r = session.report;
   if (!r) return null;
   const top = r.top_fault || {};
@@ -215,9 +219,23 @@ export default function ReportView({ session, onNew }) {
       {r.disclaimer && <p className="disclaimer">{r.disclaimer}</p>}
 
       <div className="report-actions">
-        <button type="button" className="btn" onClick={() => downloadJSON(session, `repairmind_${session.id}.json`)}>
+        <button
+          type="button"
+          className="btn"
+          disabled={pdfBusy}
+          onClick={async () => {
+            setPdfBusy(true);
+            try {
+              await downloadReportPdf(session.id);
+            } catch (err) {
+              if (err.status !== 401) notify(err.message);
+            } finally {
+              setPdfBusy(false);
+            }
+          }}
+        >
           <Icon name="download" size={16} />
-          Download JSON
+          {pdfBusy ? 'Preparing PDF…' : 'Download PDF report'}
         </button>
         <button type="button" className="btn btn-primary" onClick={onNew}>
           <Icon name="plus" size={16} />

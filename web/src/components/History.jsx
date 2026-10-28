@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { api, downloadJSON } from '../api.js';
+import { api, downloadReportPdf } from '../api.js';
 import Card from './Card.jsx';
 import Icon from './Icons.jsx';
 import { EmptyState, ErrorState, Skeleton } from './States.jsx';
@@ -31,7 +31,7 @@ function SessionsTable({ sessions }) {
   const download = async (id) => {
     setDownloading(id);
     try {
-      downloadJSON(await api.historyItem(id), `repairmind_${id}.json`);
+      await downloadReportPdf(id);
     } catch (err) {
       if (err.status !== 401) notify(err.message);
     } finally {
@@ -91,8 +91,8 @@ function SessionsTable({ sessions }) {
                   className="icon-btn"
                   onClick={() => download(s.session_id)}
                   disabled={downloading === s.session_id}
-                  aria-label={`Download session ${s.session_id} as JSON`}
-                  title="Download JSON"
+                  aria-label={`Download the report for session ${s.session_id} as PDF`}
+                  title="Download PDF report"
                 >
                   <Icon name="download" size={16} />
                 </button>

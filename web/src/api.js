@@ -125,8 +125,39 @@ export const api = {
   evaluation: () => request('/api/evaluation', { auth: false }),
 };
 
+// Signed-in binary download (the PDF report): fetch with the token, then save the file.
+export async function downloadFile(path, filename) {
+  let res;
+  try {
+    res = await fetch(path, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
+  } catch {
+    throw new ApiError('Cannot reach the RepairMind server. Check that "python app.py" is running.', 0);
+  }
+  if (!res.ok) {
+    let data = null;
+    try {
+      data = await res.json();
+    } catch {
+      data = null;
+    }
+    if (res.status === 401) {
+      setToken(null);
+      if (unauthorizedHandler) unauthorizedHandler();
+      throw new ApiError('Your session has ended. Please sign in again.', 401);
+    }
+    throw new ApiError(errorMessage(data, res.status), res.status);
+  }
+  saveBlob(await res.blob(), filename);
+}
+
+export const downloadReportPdf = (id) =>
+  downloadFile(`/api/history/${sid(id)}/pdf`, `RepairMind_report_${id}.pdf`);
+
 export function downloadJSON(data, filename) {
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  saveBlob(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }), filename);
+}
+
+function saveBlob(blob, filename) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;

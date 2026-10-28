@@ -55,6 +55,8 @@ Next to *Try*, click **Grinding on spin** (Samsung WW80T554DAN) → **Start diag
   - *Steps from your manual* cite **p. 59** (level the feet, check the transit/shipping
     bolts, rebalance the load).
 - **Ask the manual:** type *How do I clean the debris filter?* → answer cites **p. 55**.
+- **Download PDF report:** a 2-page report an owner can read or hand to a technician
+  (verdict, what to do, manual steps with page numbers, what it was based on).
 
 ### 3. Case B — Hinglish complaint + similar-model pop-up (2 min)
 Brand **LG**, model **FHM1207SDW**, complaint:
@@ -93,7 +95,7 @@ a recommendation to call a technician. "This is the most important behaviour: it
 
 ### 6. History (30 s)
 The **History** tab shows the diagnoses you just ran: how many were confident, average
-questions, uncertainty removed, and each session (downloadable as JSON).
+questions, uncertainty removed, and each session (downloadable as a PDF report).
 
 ## Likely questions
 
