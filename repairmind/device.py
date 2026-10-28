@@ -117,15 +117,47 @@ def identify_device(scripted: Optional[dict] = None) -> Device:
     return device
 
 
-def identify_from_image(path: str) -> Device:
-    """PLANNED: identify the appliance from a photo of its rating plate.
+VISION_PROMPT = """This is a photo of a household appliance's rating plate, label or front panel.
+Read it and return JSON only:
+{"device_type": "washing machine | dishwasher | refrigerator | other",
+ "brand": "brand name or unknown",
+ "model": "the model number exactly as printed, or unknown",
+ "raw_text": "the text you can read on the label",
+ "confidence": 0.0}
+Never guess or complete a model number you cannot read clearly - use "unknown" instead."""
 
-    The full RepairMind design uses a vision-language model plus OCR to read the
-    brand, model and serial number from a photograph of the door-frame rating
-    plate, then reconciles the result with the user before it is trusted.
-    Not implemented in the v0.1 terminal prototype.
+
+def identify_from_image(image_bytes: bytes, mime: str = "image/jpeg") -> dict:
+    """Read brand and model from a rating-plate photo with a vision-language model.
+
+    The result is a proposal only: the web client shows it to the user, who must
+    confirm or correct it before the diagnosis starts (human in the loop). Model
+    strings go through the same validation as manual entry, so an unreadable or
+    malformed model is reported as unknown rather than invented.
     """
-    raise NotImplementedError(
-        "Vision + OCR device identification is planned future work; "
-        "use identify_device() for manual entry in v0.1."
-    )
+    from . import llm
+
+    if not llm.available():
+        return {"ok": False, "message": "Photo reading needs the Groq API key in .env."}
+    try:
+        data = llm.vision_json(VISION_PROMPT, image_bytes, mime)
+    except Exception as exc:
+        return {"ok": False, "message": f"Could not read the photo: {exc}"}
+
+    model = normalise_model(str(data.get("model", "unknown")))
+    brand = str(data.get("brand") or "unknown").strip() or "unknown"
+    try:
+        confidence = float(data.get("confidence", 0))
+    except (TypeError, ValueError):
+        confidence = 0.0
+    found = model != "unknown"
+    return {
+        "ok": found or brand.lower() != "unknown",
+        "device_type": str(data.get("device_type") or DEFAULT_DEVICE_TYPE),
+        "brand": brand,
+        "model": model,
+        "confidence": round(max(0.0, min(1.0, confidence)), 2),
+        "raw_text": str(data.get("raw_text") or ""),
+        "message": ("Read from photo - please confirm the details." if found
+                    else "The model number could not be read clearly - please type it in."),
+    }

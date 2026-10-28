@@ -10,13 +10,14 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, List, Sequence
+from typing import Dict, List, Optional, Sequence
 
+import numpy as np
 from rank_bm25 import BM25Okapi
 from rich.box import ROUNDED
 from rich.table import Table
 
-from . import ui
+from . import embeddings, ui
 
 DOCS_DIR = Path(__file__).resolve().parent.parent / "knowledge" / "docs"
 SOURCE_LINE_PREFIX = "Source:"
@@ -132,11 +133,124 @@ def retrieve_for_state(kb: KnowledgeBase, symptom_tags: Sequence[str],
     return query, kb.search(query, k=k)
 
 
+# --------------------------------------------------------------------------- #
+# v1.0 hybrid retrieval: BM25 + dense embeddings, fused with reciprocal rank
+# --------------------------------------------------------------------------- #
+
+@dataclass
+class Passage:
+    """A retrievable unit from any source (knowledge base chunk or manual page chunk)."""
+    ref: str
+    title: str
+    source: str
+    text: str
+    page: Optional[int] = None
+    origin: str = "kb"          # "kb" | "manual"
+
+    def snippet(self, length: int = 220) -> str:
+        flat = re.sub(r"\s+", " ", self.text).strip()
+        return flat if len(flat) <= length else flat[: length - 1].rstrip() + "…"
+
+    def to_dict(self) -> dict:
+        return {"ref": self.ref, "title": self.title, "source": self.source,
+                "text": self.text, "page": self.page, "origin": self.origin}
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "Passage":
+        return cls(ref=data["ref"], title=data["title"], source=data.get("source", ""),
+                   text=data["text"], page=data.get("page"), origin=data.get("origin", "kb"))
+
+
+class HybridIndex:
+    """Sparse (BM25) and dense (sentence-embedding) retrieval fused with RRF.
+
+    Each retriever ranks the passages independently; a passage's fused score is
+    sum(1 / (RRF_K + rank)) over the retrievers that returned it. BM25 catches exact
+    tokens such as error codes and part names, embeddings catch paraphrases. If
+    embeddings are unavailable the index degrades to BM25 only.
+    """
+
+    RRF_K = 60
+
+    def __init__(self, passages: List[Passage], vectors: Optional[np.ndarray] = None,
+                 use_dense: bool = True):
+        if not passages:
+            raise ValueError("HybridIndex needs at least one passage")
+        self.passages = passages
+        self.bm25 = BM25Okapi([tokenize(p.title + " " + p.text) for p in passages])
+        if vectors is None and use_dense:
+            vectors = embeddings.encode([p.title + ". " + p.text for p in passages])
+        self.vectors = vectors
+
+    @property
+    def dense(self) -> bool:
+        return self.vectors is not None
+
+    def search(self, query: str, k: int = 3, pool: int = 25) -> List[dict]:
+        sparse = self.bm25.get_scores(tokenize(query))
+        sparse_order = [i for i in np.argsort(-sparse)[:pool] if sparse[i] > 0]
+
+        dense_scores = None
+        dense_order: List[int] = []
+        if self.vectors is not None:
+            q = embeddings.encode([query])
+            if q is not None:
+                dense_scores = self.vectors @ q[0]
+                dense_order = list(np.argsort(-dense_scores)[:pool])
+
+        fused: Dict[int, float] = {}
+        for order in (sparse_order, dense_order):
+            for rank, idx in enumerate(order):
+                fused[int(idx)] = fused.get(int(idx), 0.0) + 1.0 / (self.RRF_K + rank + 1)
+
+        best = sorted(fused, key=lambda i: fused[i], reverse=True)[:k]
+        results = []
+        for i in best:
+            p = self.passages[i]
+            results.append({
+                "ref": p.ref, "title": p.title, "source": p.source, "page": p.page,
+                "origin": p.origin, "snippet": p.snippet(), "text": p.text,
+                "score": round(fused[i], 4),
+                "bm25": round(float(sparse[i]), 3),
+                "dense": round(float(dense_scores[i]), 3) if dense_scores is not None else None,
+            })
+        return results
+
+
+def kb_passages(docs_dir: Path = DOCS_DIR) -> List[Passage]:
+    return [Passage(ref=c.ref, title=c.title, source=c.source.replace("Source: ", ""),
+                    text=c.text, page=None, origin="kb")
+            for c in load_chunks(docs_dir)]
+
+
+_kb_index: Optional[HybridIndex] = None
+
+
+def kb_index() -> HybridIndex:
+    """Shared hybrid index over the generic washing-machine knowledge base."""
+    global _kb_index
+    if _kb_index is None:
+        _kb_index = HybridIndex(kb_passages())
+    return _kb_index
+
+
+def belief_query(symptom_tags: Sequence[str], beliefs: Dict[str, float],
+                 fault_names: Dict[str, str], symptom_names: Dict[str, str]) -> str:
+    """Same belief-aware query as retrieve_for_state, usable with any index."""
+    top = sorted(beliefs.items(), key=lambda kv: kv[1], reverse=True)[:2]
+    parts: List[str] = []
+    for tag in symptom_tags:
+        parts.append(symptom_names.get(tag, tag.replace("_", " ")))
+    parts.extend([fault_names[top[0][0]], fault_names[top[0][0]]])
+    if len(top) > 1:
+        parts.append(fault_names[top[1][0]])
+    return " ".join(parts) if parts else "washing machine noise diagnosis"
+
+
 def rerank_with_cross_encoder(query: str, results: List[dict]) -> List[dict]:
     """PLANNED: hybrid retrieval with dense vectors and cross-encoder reranking.
 
-    The production design runs BM25 and a dense embedding index in parallel,
-    fuses the candidate lists, then reranks with a cross-encoder before the
-    passages are handed to the diagnosis stage. v0.1 is sparse retrieval only.
+    v1.0 implements the BM25 + dense fusion (HybridIndex above); cross-encoder
+    reranking of the fused candidates remains future work.
     """
     raise NotImplementedError("Dense retrieval + reranking is planned future work.")

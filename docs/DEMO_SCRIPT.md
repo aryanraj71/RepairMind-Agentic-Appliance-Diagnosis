@@ -1,0 +1,127 @@
+# RepairMind AI — live demo script
+
+About 8–10 minutes. Cases A, B and C below were rehearsed end to end on this machine
+(voice and photo reading were tested with sample inputs, not a live microphone).
+
+## Before you present
+
+1. **Start the app:** double-click `start.bat` (or `python app.py`). The browser opens
+   at http://127.0.0.1:8000. Check the header shows a green **Groq** dot and **2 manuals**.
+2. **Make the manual pop-up instant:** in `.env` set `REPAIRMIND_OFFLINE=1` and restart.
+   Without it, Case B searched the web for the exact manual first and took ~2 minutes to
+   show the pop-up. It only switches off the *live web search* for manuals; the two downloaded manuals, the LLM, voice and photo reading all still work.
+3. **Save tokens:** Groq's free tier gives each model a daily token budget. Don't run
+   dozens of test diagnoses before the talk. If a model is rate-limited the app switches
+   to another one automatically; if all are, it still works with the keyword rules.
+4. Sign in with **demo@repairmind.app / repairmind123** (or create your own account
+   live — registration works).
+5. Have a photo of a washing machine's rating label on the laptop (for the photo demo).
+
+## The demo
+
+### 1. Sign in and the idea (30 s)
+"RepairMind diagnoses washing-machine faults like a technician: it keeps six possible
+faults with probabilities, asks only the most informative safe question, and refuses to
+guess when the evidence isn't enough."
+
+### 2. Case A — exact manual, confident diagnosis (3 min)
+Click the example **Grinding on spin** (Samsung WW80T554DAN) → **Start diagnosis**.
+
+- Green banner: *Manual in use: Samsung WW80T554DAN user manual (exact match), 76 pages,
+  org.downloadcenter.samsung.com* — "the agent found the official manual for this model."
+- **Why this question?** table: "every question is scored by expected information gain.
+  *Is the machine white?* scores 0 bits, it's a control. The carbon-brush check is
+  **Technician only** — the safety filter never asks a user to do it."
+- Belief panel: the bars move after each answer; entropy falls.
+- Answer **No** (no object in the door seal), then **Yes** (grinding when rotating by hand).
+- Report: **Worn drum bearing, p = 0.908**, uncertainty 2.54 → 0.58 bits (77% removed).
+  - *Explanation* is written by the LLM from the evidence, with citations.
+  - *Steps from your manual* cite **p. 59** (level the feet, check the transit/shipping
+    bolts, rebalance the load).
+- **Ask the manual:** type *How do I clean the debris filter?* → answer cites **p. 55**.
+
+### 3. Case B — Hinglish complaint + similar-model pop-up (2 min)
+Brand **LG**, model **FHM1207SDW**, complaint:
+`machine me paani drain nahi ho raha aur end me humming sound aata hai`
+
+- Pop-up: *Similar model manual found — FHM1207ZDL*. Say: "it never silently uses the
+  wrong manual; the user decides." Click **Use this manual** (or **Continue without
+  manual** to show the generic path).
+- Symptom chips marked **language model**: the LLM understood Hinglish
+  ("paani drain nahi ho raha" → water not draining, "humming sound" → humming noise).
+- Expect a confident **Drain pump blockage (p = 0.909)** with no questions — "when the
+  complaint is already strong evidence, it doesn't ask unnecessary questions."
+- Steps come from the LG manual: **p. 21** (the *OE* drainage code) and **p. 26** (check
+  the drain filter and hose), labelled as coming from a similar-model manual.
+
+### 4. Case C — honest "insufficient evidence" (1.5 min)
+Click the example **Vague complaint** (unknown model, "it makes a strange noise
+sometimes"). Answer exactly:
+
+| Question | Answer |
+|---|---|
+| Rotating the drum by hand gives a grinding sound? | **No** |
+| Noise only during draining? | **No** |
+| Noise goes away when run empty? | **Yes** |
+| Machine walks across the floor? | **Yes** |
+
+Result: **Insufficient evidence** between *Unbalanced load* and *Worn suspension*, with
+a recommendation to call a technician. "This is the most important behaviour: it says
+'not sure' instead of guessing."
+
+### 5. Multimodal inputs (1 min)
+- **Speak:** click *Speak*, say the complaint in Hindi or English, *Stop* — Whisper
+  transcribes it into the box.
+- **Scan rating plate:** upload the label photo → brand and model are filled in, marked
+  *please confirm* (human in the loop, a model number is never guessed).
+
+### 6. Dashboard (1 min)
+- Your sessions, confident-diagnosis rate, average questions.
+- **Simulated evaluation:** information-gain questioning 71.9% vs 66.9% for random
+  questions, with fewer questions (1.83). Clearly labelled *simulated*.
+- **Scenario evaluation (40 written complaints):** the LLM raises symptom recall from
+  45.7% to 95.1% and accuracy from the complaint alone from 40% to 77.5%; Hinglish recall
+  11% → 94%.
+
+### 7. How it works tab (30 s)
+The 7-stage loop and "the LLM reads, the Bayesian engine decides."
+
+## Likely questions
+
+**Why not just ask ChatGPT?** A chatbot gives a one-shot answer with no calibrated
+uncertainty and can't say how sure it is. RepairMind keeps explicit probabilities,
+chooses questions mathematically, stops only on a stated rule, and the LLM is restricted
+to reading and explaining — it can't change a probability or the verdict.
+
+**Where do the probabilities come from?** A hand-specified expert likelihood model
+(`knowledge/fault_model.json`): priors and P(symptom | fault). Not yet calibrated on
+real repair data — that is the main future-work item, and the app says so.
+
+**How do you stop hallucination?** The LLM's symptom output is constrained to a fixed
+tag vocabulary; manual answers must cite retrieved pages and say "not covered" otherwise
+(e.g. error code 5C isn't in the Samsung manual and the system says so); a safety filter
+removes technician-only steps.
+
+**What is RAG here?** The manual PDF is split into page-numbered passages, indexed with
+BM25 and sentence embeddings, fused with reciprocal rank fusion; the top passages are
+the only context the LLM sees.
+
+**What if the manual is for the wrong model?** The agent checks the PDF text for the
+model number and brand. Exact match → used; same series → the user is asked; otherwise
+rejected.
+
+**Is it accurate?** Simulated results validate the questioning logic; the scenario set
+tests language understanding. Neither is field accuracy — a real evaluation on curated
+repair cases is planned.
+
+**Why naive Bayes?** Transparent and auditable: every update can be shown and checked,
+which matters for a safety-relevant diagnostic aid.
+
+## If something goes wrong
+
+| Problem | Fix |
+|---|---|
+| Header shows LLM grey / rate-limit messages | Keep going — rules-only mode still diagnoses; mention the fallback |
+| Manual search spins for a long time | Set `REPAIRMIND_OFFLINE=1` in `.env` and restart |
+| Page blank or server closed | Re-run `start.bat`, refresh the browser |
+| Microphone blocked | Allow mic for 127.0.0.1 in the browser's site settings, or type instead |

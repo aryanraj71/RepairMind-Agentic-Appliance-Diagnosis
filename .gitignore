@@ -13,3 +13,12 @@ web/dist/
 report_assets/
 report_assets.zip
 knowledge/manuals/files/
+
+# manual library indexes (chunk text + embeddings of downloaded manuals)
+knowledge/manuals/index/
+
+# user accounts database
+data/
+
+# scenario LLM cache
+outputs/scenario_llm_cache.json

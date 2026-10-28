@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "manuals": [
+    {
+      "id": "samsung_ww80t554dan",
+      "title": "Samsung WW80T554DAN user manual",
+      "brand": "Samsung",
+      "models": [
+        "WW80T554DAN",
+        "WW8*T******",
+        "WW8*T**4***"
+      ],
+      "source_url": "https://org.downloadcenter.samsung.com/downloadfile/ContentsFile.aspx?CDSite=UNI_UK&OriginYN=N&ModelType=N&ModelName=WW80T554DAN&CttFileID=10358930&CDCttType=UM&VPath=UM%2F202505%2F20250507165609769%2FOID41480_IB_U-PJT_WASHER-MD_SimpleUX_EN_250326.pdf",
+      "source_domain": "org.downloadcenter.samsung.com",
+      "file": "files/samsung_ww80t554dan_98033b9f9c2c.pdf",
+      "pages": 76,
+      "chunks": 152,
+      "origin": "seed",
+      "added": "2026-10-28T22:10:41"
+    },
+    {
+      "id": "lg_fhm1207",
+      "title": "LG FHM1207ZDL owner's manual",
+      "brand": "LG",
+      "models": [
+        "FHM1207ZDL",
+        "FHM1207"
+      ],
+      "source_url": "https://gscs-b2c.lge.com/downloadFile?fileId=XdnlumNijOpiiejJHq9VEg",
+      "source_domain": "gscs-b2c.lge.com",
+      "file": "files/lg_fhm1207_2709aef1f524.pdf",
+      "pages": 32,
+      "chunks": 27,
+      "origin": "seed",
+      "added": "2026-10-28T22:30:14"
+    }
+  ]
+}

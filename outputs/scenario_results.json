@@ -1,0 +1,1893 @@
+{
+  "label": "SCENARIO EVALUATION",
+  "n_cases": 40,
+  "conditions": [
+    {
+      "condition": "Rules only",
+      "extractor": "rules",
+      "n_cases": 40,
+      "accuracy": 0.825,
+      "one_shot_accuracy": 0.4,
+      "symptom_precision": 0.8809523809523809,
+      "symptom_recall": 0.4567901234567901,
+      "confident_rate": 0.75,
+      "accuracy_when_confident": 0.8666666666666667,
+      "avg_questions": 2.45
+    },
+    {
+      "condition": "Rules + LLM (Groq)",
+      "extractor": "llm",
+      "n_cases": 40,
+      "accuracy": 0.825,
+      "one_shot_accuracy": 0.775,
+      "symptom_precision": 0.9390243902439024,
+      "symptom_recall": 0.9506172839506173,
+      "confident_rate": 0.9,
+      "accuracy_when_confident": 0.8611111111111112,
+      "avg_questions": 1.575
+    }
+  ],
+  "by_category": [
+    {
+      "category": "clear",
+      "n": 8,
+      "rules": 0.875,
+      "rules_one_shot": 0.875,
+      "rules_recall": 1.0,
+      "llm": 0.875,
+      "llm_one_shot": 0.875,
+      "llm_recall": 1.0
+    },
+    {
+      "category": "paraphrase",
+      "n": 8,
+      "rules": 0.875,
+      "rules_one_shot": 0.125,
+      "rules_recall": 0.0,
+      "llm": 0.875,
+      "llm_one_shot": 0.875,
+      "llm_recall": 0.8235294117647058
+    },
+    {
+      "category": "typos",
+      "n": 6,
+      "rules": 0.8333333333333334,
+      "rules_one_shot": 0.16666666666666666,
+      "rules_recall": 0.23076923076923078,
+      "llm": 0.8333333333333334,
+      "llm_one_shot": 0.8333333333333334,
+      "llm_recall": 1.0
+    },
+    {
+      "category": "hinglish",
+      "n": 8,
+      "rules": 0.875,
+      "rules_one_shot": 0.25,
+      "rules_recall": 0.1111111111111111,
+      "llm": 0.875,
+      "llm_one_shot": 0.875,
+      "llm_recall": 0.9444444444444444
+    },
+    {
+      "category": "vague",
+      "n": 5,
+      "rules": 0.8,
+      "rules_one_shot": 0.4,
+      "rules_recall": 1.0,
+      "llm": 0.8,
+      "llm_one_shot": 0.4,
+      "llm_recall": 1.0
+    },
+    {
+      "category": "negation",
+      "n": 5,
+      "rules": 0.6,
+      "rules_one_shot": 0.6,
+      "rules_recall": 0.9,
+      "llm": 0.6,
+      "llm_one_shot": 0.6,
+      "llm_recall": 1.0
+    }
+  ],
+  "skipped": [],
+  "llm": {
+    "api_calls": 40,
+    "errors": 3,
+    "model": "qwen/qwen3.8-27b"
+  },
+  "cases": [
+    {
+      "id": "c01",
+      "category": "clear",
+      "complaint": "Loud grinding noise during the spin cycle, and it still makes the noise even when empty.",
+      "true_fault": "drum_bearing",
+      "expected_tags": [
+        "grinding_noise",
+        "noise_during_spin",
+        "noise_when_empty"
+      ],
+      "rules": {
+        "tags": [
+          "grinding_noise",
+          "noise_during_spin",
+          "noise_when_empty"
+        ],
+        "true_positives": 3,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "drum_bearing",
+        "one_shot_correct": true,
+        "top1": "drum_bearing",
+        "top1_probability": 0.7716,
+        "correct": true,
+        "questions": 1,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      },
+      "llm": {
+        "tags": [
+          "grinding_noise",
+          "noise_during_spin",
+          "noise_when_empty"
+        ],
+        "true_positives": 3,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "drum_bearing",
+        "one_shot_correct": true,
+        "top1": "drum_bearing",
+        "top1_probability": 0.7716,
+        "correct": true,
+        "questions": 1,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      }
+    },
+    {
+      "id": "c02",
+      "category": "clear",
+      "complaint": "There is a rattling noise when spinning, like something loose inside the drum.",
+      "true_fault": "foreign_object",
+      "expected_tags": [
+        "rattling_noise",
+        "noise_during_spin"
+      ],
+      "rules": {
+        "tags": [
+          "noise_during_spin",
+          "rattling_noise"
+        ],
+        "true_positives": 2,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "foreign_object",
+        "one_shot_correct": true,
+        "top1": "foreign_object",
+        "top1_probability": 0.9017,
+        "correct": true,
+        "questions": 1,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      },
+      "llm": {
+        "tags": [
+          "noise_during_spin",
+          "rattling_noise"
+        ],
+        "true_positives": 2,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "foreign_object",
+        "one_shot_correct": true,
+        "top1": "foreign_object",
+        "top1_probability": 0.9017,
+        "correct": true,
+        "questions": 1,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      }
+    },
+    {
+      "id": "c03",
+      "category": "clear",
+      "complaint": "Water is not draining and there is a humming noise while draining.",
+      "true_fault": "drain_pump_blockage",
+      "expected_tags": [
+        "water_not_draining",
+        "humming_noise",
+        "noise_during_drain"
+      ],
+      "rules": {
+        "tags": [
+          "noise_during_drain",
+          "water_not_draining",
+          "humming_noise"
+        ],
+        "true_positives": 3,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "drain_pump_blockage",
+        "one_shot_correct": true,
+        "top1": "drain_pump_blockage",
+        "top1_probability": 0.9845,
+        "correct": true,
+        "questions": 0,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      },
+      "llm": {
+        "tags": [
+          "noise_during_drain",
+          "water_not_draining",
+          "humming_noise"
+        ],
+        "true_positives": 3,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "drain_pump_blockage",
+        "one_shot_correct": true,
+        "top1": "drain_pump_blockage",
+        "top1_probability": 0.9845,
+        "correct": true,
+        "questions": 0,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      }
+    },
+    {
+      "id": "c04",
+      "category": "clear",
+      "complaint": "There is a burning smell during the wash and a buzzing sound from the back of the machine.",
+      "true_fault": "motor_or_carbon_brushes",
+      "expected_tags": [
+        "burning_smell",
+        "humming_noise"
+      ],
+      "rules": {
+        "tags": [
+          "burning_smell",
+          "humming_noise"
+        ],
+        "true_positives": 2,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "motor_or_carbon_brushes",
+        "one_shot_correct": true,
+        "top1": "motor_or_carbon_brushes",
+        "top1_probability": 0.7672,
+        "correct": true,
+        "questions": 1,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      },
+      "llm": {
+        "tags": [
+          "burning_smell",
+          "humming_noise"
+        ],
+        "true_positives": 2,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "motor_or_carbon_brushes",
+        "one_shot_correct": true,
+        "top1": "motor_or_carbon_brushes",
+        "top1_probability": 0.7672,
+        "correct": true,
+        "questions": 1,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      }
+    },
+    {
+      "id": "c05",
+      "category": "clear",
+      "complaint": "Loud banging, the machine vibrates a lot and walks across the floor during spin when it is full of towels.",
+      "true_fault": "unbalanced_load",
+      "expected_tags": [
+        "rattling_noise",
+        "noise_during_spin",
+        "high_vibration",
+        "machine_walks"
+      ],
+      "rules": {
+        "tags": [
+          "noise_during_spin",
+          "high_vibration",
+          "machine_walks",
+          "rattling_noise"
+        ],
+        "true_positives": 4,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": true,
+        "top1": "unbalanced_load",
+        "top1_probability": 0.7691,
+        "correct": true,
+        "questions": 3,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      },
+      "llm": {
+        "tags": [
+          "noise_during_spin",
+          "high_vibration",
+          "machine_walks",
+          "rattling_noise"
+        ],
+        "true_positives": 4,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": true,
+        "top1": "unbalanced_load",
+        "top1_probability": 0.7691,
+        "correct": true,
+        "questions": 3,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      }
+    },
+    {
+      "id": "c06",
+      "category": "clear",
+      "complaint": "Heavy shaking and banging every spin, the washer moves across the floor even with small loads.",
+      "true_fault": "suspension_shock_absorbers",
+      "expected_tags": [
+        "high_vibration",
+        "rattling_noise",
+        "noise_during_spin",
+        "machine_walks"
+      ],
+      "rules": {
+        "tags": [
+          "noise_during_spin",
+          "high_vibration",
+          "machine_walks",
+          "rattling_noise"
+        ],
+        "true_positives": 4,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": false,
+        "top1": "unbalanced_load",
+        "top1_probability": 0.7691,
+        "correct": false,
+        "questions": 3,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      },
+      "llm": {
+        "tags": [
+          "noise_during_spin",
+          "high_vibration",
+          "machine_walks",
+          "rattling_noise"
+        ],
+        "true_positives": 4,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": false,
+        "top1": "unbalanced_load",
+        "top1_probability": 0.7691,
+        "correct": false,
+        "questions": 3,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      }
+    },
+    {
+      "id": "c07",
+      "category": "clear",
+      "complaint": "Rumbling grinding sound on spin that has been getting worse for weeks.",
+      "true_fault": "drum_bearing",
+      "expected_tags": [
+        "grinding_noise",
+        "noise_during_spin"
+      ],
+      "rules": {
+        "tags": [
+          "grinding_noise",
+          "noise_during_spin"
+        ],
+        "true_positives": 2,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "drum_bearing",
+        "one_shot_correct": true,
+        "top1": "drum_bearing",
+        "top1_probability": 0.9319,
+        "correct": true,
+        "questions": 2,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      },
+      "llm": {
+        "tags": [
+          "grinding_noise",
+          "noise_during_spin"
+        ],
+        "true_positives": 2,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "drum_bearing",
+        "one_shot_correct": true,
+        "top1": "drum_bearing",
+        "top1_probability": 0.9319,
+        "correct": true,
+        "questions": 2,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      }
+    },
+    {
+      "id": "c08",
+      "category": "clear",
+      "complaint": "Clattering metal sound during the spin cycle, I think a coin is stuck somewhere.",
+      "true_fault": "foreign_object",
+      "expected_tags": [
+        "rattling_noise",
+        "noise_during_spin"
+      ],
+      "rules": {
+        "tags": [
+          "noise_during_spin",
+          "rattling_noise"
+        ],
+        "true_positives": 2,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "foreign_object",
+        "one_shot_correct": true,
+        "top1": "foreign_object",
+        "top1_probability": 0.9017,
+        "correct": true,
+        "questions": 1,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      },
+      "llm": {
+        "tags": [
+          "noise_during_spin",
+          "rattling_noise"
+        ],
+        "true_positives": 2,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "foreign_object",
+        "one_shot_correct": true,
+        "top1": "foreign_object",
+        "top1_probability": 0.9017,
+        "correct": true,
+        "questions": 1,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      }
+    },
+    {
+      "id": "p01",
+      "category": "paraphrase",
+      "complaint": "Sounds like a jet engine taking off when the drum goes fast at the end of the wash, and there is a gritty roar even with nothing inside.",
+      "true_fault": "drum_bearing",
+      "expected_tags": [
+        "grinding_noise",
+        "noise_during_spin",
+        "noise_when_empty"
+      ],
+      "rules": {
+        "tags": [],
+        "true_positives": 0,
+        "false_positives": [],
+        "missed": [
+          "grinding_noise",
+          "noise_during_spin",
+          "noise_when_empty"
+        ],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": false,
+        "top1": "drum_bearing",
+        "top1_probability": 0.9386,
+        "correct": true,
+        "questions": 3,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      },
+      "llm": {
+        "tags": [
+          "noise_during_spin",
+          "noise_when_empty"
+        ],
+        "true_positives": 2,
+        "false_positives": [],
+        "missed": [
+          "grinding_noise"
+        ],
+        "one_shot_top1": "drum_bearing",
+        "one_shot_correct": true,
+        "top1": "drum_bearing",
+        "top1_probability": 0.828,
+        "correct": true,
+        "questions": 2,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      }
+    },
+    {
+      "id": "p02",
+      "category": "paraphrase",
+      "complaint": "Sounds like gravel in a tin can whenever the drum turns fast.",
+      "true_fault": "foreign_object",
+      "expected_tags": [
+        "rattling_noise",
+        "noise_during_spin"
+      ],
+      "rules": {
+        "tags": [],
+        "true_positives": 0,
+        "false_positives": [],
+        "missed": [
+          "noise_during_spin",
+          "rattling_noise"
+        ],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": false,
+        "top1": "foreign_object",
+        "top1_probability": 0.8935,
+        "correct": true,
+        "questions": 2,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      },
+      "llm": {
+        "tags": [
+          "rattling_noise",
+          "noise_during_spin"
+        ],
+        "true_positives": 2,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "foreign_object",
+        "one_shot_correct": true,
+        "top1": "foreign_object",
+        "top1_probability": 0.9017,
+        "correct": true,
+        "questions": 1,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      }
+    },
+    {
+      "id": "p03",
+      "category": "paraphrase",
+      "complaint": "At the end of the wash the clothes are soaking and there is still a pool of water at the bottom of the drum.",
+      "true_fault": "drain_pump_blockage",
+      "expected_tags": [
+        "water_not_draining"
+      ],
+      "rules": {
+        "tags": [],
+        "true_positives": 0,
+        "false_positives": [],
+        "missed": [
+          "water_not_draining"
+        ],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": false,
+        "top1": "drain_pump_blockage",
+        "top1_probability": 0.8472,
+        "correct": true,
+        "questions": 2,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      },
+      "llm": {
+        "tags": [
+          "water_not_draining"
+        ],
+        "true_positives": 1,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "drain_pump_blockage",
+        "one_shot_correct": true,
+        "top1": "drain_pump_blockage",
+        "top1_probability": 0.7514,
+        "correct": true,
+        "questions": 0,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      }
+    },
+    {
+      "id": "p04",
+      "category": "paraphrase",
+      "complaint": "There is a hot electrical odour coming from the back and the drum barely gets up to speed.",
+      "true_fault": "motor_or_carbon_brushes",
+      "expected_tags": [
+        "burning_smell"
+      ],
+      "rules": {
+        "tags": [],
+        "true_positives": 0,
+        "false_positives": [],
+        "missed": [
+          "burning_smell"
+        ],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": false,
+        "top1": "motor_or_carbon_brushes",
+        "top1_probability": 0.3271,
+        "correct": true,
+        "questions": 4,
+        "stop_reason": "budget_reached",
+        "confident": false
+      },
+      "llm": {
+        "tags": [
+          "burning_smell"
+        ],
+        "true_positives": 1,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "motor_or_carbon_brushes",
+        "one_shot_correct": true,
+        "top1": "motor_or_carbon_brushes",
+        "top1_probability": 0.7538,
+        "correct": true,
+        "questions": 2,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      }
+    },
+    {
+      "id": "p05",
+      "category": "paraphrase",
+      "complaint": "When I wash the bath mat on its own the whole machine starts jumping around the laundry room during the fast part.",
+      "true_fault": "unbalanced_load",
+      "expected_tags": [
+        "high_vibration",
+        "machine_walks"
+      ],
+      "rules": {
+        "tags": [],
+        "true_positives": 0,
+        "false_positives": [],
+        "missed": [
+          "high_vibration",
+          "machine_walks"
+        ],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": true,
+        "top1": "unbalanced_load",
+        "top1_probability": 0.744,
+        "correct": true,
+        "questions": 4,
+        "stop_reason": "budget_reached",
+        "confident": false
+      },
+      "llm": {
+        "tags": [
+          "machine_walks",
+          "high_vibration"
+        ],
+        "true_positives": 2,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": true,
+        "top1": "unbalanced_load",
+        "top1_probability": 0.8036,
+        "correct": true,
+        "questions": 2,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      }
+    },
+    {
+      "id": "p06",
+      "category": "paraphrase",
+      "complaint": "The drum swings wildly and thumps against the cabinet on every fast cycle, and the washer creeps forward across the room.",
+      "true_fault": "suspension_shock_absorbers",
+      "expected_tags": [
+        "high_vibration",
+        "noise_during_spin",
+        "machine_walks"
+      ],
+      "rules": {
+        "tags": [],
+        "true_positives": 0,
+        "false_positives": [],
+        "missed": [
+          "high_vibration",
+          "machine_walks",
+          "noise_during_spin"
+        ],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": false,
+        "top1": "unbalanced_load",
+        "top1_probability": 0.744,
+        "correct": false,
+        "questions": 4,
+        "stop_reason": "budget_reached",
+        "confident": false
+      },
+      "llm": {
+        "tags": [
+          "high_vibration",
+          "machine_walks"
+        ],
+        "true_positives": 2,
+        "false_positives": [],
+        "missed": [
+          "noise_during_spin"
+        ],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": false,
+        "top1": "unbalanced_load",
+        "top1_probability": 0.8036,
+        "correct": false,
+        "questions": 2,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      }
+    },
+    {
+      "id": "p07",
+      "category": "paraphrase",
+      "complaint": "When I turn the drum by hand it feels gritty and loose, and the noise is a deep rumble when it goes fast.",
+      "true_fault": "drum_bearing",
+      "expected_tags": [
+        "grinding_noise",
+        "noise_during_spin"
+      ],
+      "rules": {
+        "tags": [],
+        "true_positives": 0,
+        "false_positives": [],
+        "missed": [
+          "grinding_noise",
+          "noise_during_spin"
+        ],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": false,
+        "top1": "drum_bearing",
+        "top1_probability": 0.9386,
+        "correct": true,
+        "questions": 3,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      },
+      "llm": {
+        "tags": [
+          "grinding_noise",
+          "noise_during_spin"
+        ],
+        "true_positives": 2,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "drum_bearing",
+        "one_shot_correct": true,
+        "top1": "drum_bearing",
+        "top1_probability": 0.9319,
+        "correct": true,
+        "questions": 2,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      }
+    },
+    {
+      "id": "p08",
+      "category": "paraphrase",
+      "complaint": "Loud droning from the bottom of the machine while it tries to get rid of the water, and the water never goes away.",
+      "true_fault": "drain_pump_blockage",
+      "expected_tags": [
+        "humming_noise",
+        "noise_during_drain",
+        "water_not_draining"
+      ],
+      "rules": {
+        "tags": [],
+        "true_positives": 0,
+        "false_positives": [],
+        "missed": [
+          "humming_noise",
+          "noise_during_drain",
+          "water_not_draining"
+        ],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": false,
+        "top1": "drain_pump_blockage",
+        "top1_probability": 0.8472,
+        "correct": true,
+        "questions": 2,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      },
+      "llm": {
+        "tags": [
+          "noise_during_drain",
+          "water_not_draining"
+        ],
+        "true_positives": 2,
+        "false_positives": [],
+        "missed": [
+          "humming_noise"
+        ],
+        "one_shot_top1": "drain_pump_blockage",
+        "one_shot_correct": true,
+        "top1": "drain_pump_blockage",
+        "top1_probability": 0.9372,
+        "correct": true,
+        "questions": 0,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      }
+    },
+    {
+      "id": "t01",
+      "category": "typos",
+      "complaint": "theres a ratling and klattering noise wen spining, sumthing loose in the drum",
+      "true_fault": "foreign_object",
+      "expected_tags": [
+        "rattling_noise",
+        "noise_during_spin"
+      ],
+      "rules": {
+        "tags": [
+          "noise_during_spin"
+        ],
+        "true_positives": 1,
+        "false_positives": [],
+        "missed": [
+          "rattling_noise"
+        ],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": false,
+        "top1": "foreign_object",
+        "top1_probability": 0.8909,
+        "correct": true,
+        "questions": 2,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      },
+      "llm": {
+        "tags": [
+          "noise_during_spin",
+          "rattling_noise"
+        ],
+        "true_positives": 2,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "foreign_object",
+        "one_shot_correct": true,
+        "top1": "foreign_object",
+        "top1_probability": 0.9017,
+        "correct": true,
+        "questions": 1,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      }
+    },
+    {
+      "id": "t02",
+      "category": "typos",
+      "complaint": "water not drianing and loud humm at the end of wash",
+      "true_fault": "drain_pump_blockage",
+      "expected_tags": [
+        "water_not_draining",
+        "humming_noise"
+      ],
+      "rules": {
+        "tags": [],
+        "true_positives": 0,
+        "false_positives": [],
+        "missed": [
+          "humming_noise",
+          "water_not_draining"
+        ],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": false,
+        "top1": "drain_pump_blockage",
+        "top1_probability": 0.8472,
+        "correct": true,
+        "questions": 2,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      },
+      "llm": {
+        "tags": [
+          "water_not_draining",
+          "humming_noise"
+        ],
+        "true_positives": 2,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "drain_pump_blockage",
+        "one_shot_correct": true,
+        "top1": "drain_pump_blockage",
+        "top1_probability": 0.909,
+        "correct": true,
+        "questions": 0,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      }
+    },
+    {
+      "id": "t03",
+      "category": "typos",
+      "complaint": "grnding noize on spinn cycle, still noisy when emty",
+      "true_fault": "drum_bearing",
+      "expected_tags": [
+        "grinding_noise",
+        "noise_during_spin",
+        "noise_when_empty"
+      ],
+      "rules": {
+        "tags": [
+          "noise_during_spin"
+        ],
+        "true_positives": 1,
+        "false_positives": [],
+        "missed": [
+          "grinding_noise",
+          "noise_when_empty"
+        ],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": false,
+        "top1": "drum_bearing",
+        "top1_probability": 0.7533,
+        "correct": true,
+        "questions": 2,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      },
+      "llm": {
+        "tags": [
+          "noise_during_spin",
+          "grinding_noise",
+          "noise_when_empty"
+        ],
+        "true_positives": 3,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "drum_bearing",
+        "one_shot_correct": true,
+        "top1": "drum_bearing",
+        "top1_probability": 0.7716,
+        "correct": true,
+        "questions": 1,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      }
+    },
+    {
+      "id": "t04",
+      "category": "typos",
+      "complaint": "machine vibrats like crazy and wlaks across the flor with a big load of jeans",
+      "true_fault": "unbalanced_load",
+      "expected_tags": [
+        "high_vibration",
+        "machine_walks"
+      ],
+      "rules": {
+        "tags": [
+          "high_vibration"
+        ],
+        "true_positives": 1,
+        "false_positives": [],
+        "missed": [
+          "machine_walks"
+        ],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": true,
+        "top1": "unbalanced_load",
+        "top1_probability": 0.784,
+        "correct": true,
+        "questions": 3,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      },
+      "llm": {
+        "tags": [
+          "high_vibration",
+          "machine_walks"
+        ],
+        "true_positives": 2,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": true,
+        "top1": "unbalanced_load",
+        "top1_probability": 0.8036,
+        "correct": true,
+        "questions": 2,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      }
+    },
+    {
+      "id": "t05",
+      "category": "typos",
+      "complaint": "burnign smel and buzing from the motor area",
+      "true_fault": "motor_or_carbon_brushes",
+      "expected_tags": [
+        "burning_smell",
+        "humming_noise"
+      ],
+      "rules": {
+        "tags": [],
+        "true_positives": 0,
+        "false_positives": [],
+        "missed": [
+          "burning_smell",
+          "humming_noise"
+        ],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": false,
+        "top1": "motor_or_carbon_brushes",
+        "top1_probability": 0.3271,
+        "correct": true,
+        "questions": 4,
+        "stop_reason": "budget_reached",
+        "confident": false
+      },
+      "llm": {
+        "tags": [
+          "burning_smell",
+          "humming_noise"
+        ],
+        "true_positives": 2,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "motor_or_carbon_brushes",
+        "one_shot_correct": true,
+        "top1": "motor_or_carbon_brushes",
+        "top1_probability": 0.7672,
+        "correct": true,
+        "questions": 1,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      }
+    },
+    {
+      "id": "t06",
+      "category": "typos",
+      "complaint": "drum bouncs a lot and the hole machine shakng and moving acros the floor evry time it spins",
+      "true_fault": "suspension_shock_absorbers",
+      "expected_tags": [
+        "high_vibration",
+        "machine_walks"
+      ],
+      "rules": {
+        "tags": [
+          "noise_during_spin"
+        ],
+        "true_positives": 0,
+        "false_positives": [
+          "noise_during_spin"
+        ],
+        "missed": [
+          "high_vibration",
+          "machine_walks"
+        ],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": false,
+        "top1": "unbalanced_load",
+        "top1_probability": 0.752,
+        "correct": false,
+        "questions": 3,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      },
+      "llm": {
+        "tags": [
+          "noise_during_spin",
+          "high_vibration",
+          "machine_walks"
+        ],
+        "true_positives": 2,
+        "false_positives": [
+          "noise_during_spin"
+        ],
+        "missed": [],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": false,
+        "top1": "unbalanced_load",
+        "top1_probability": 0.8132,
+        "correct": false,
+        "questions": 2,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      }
+    },
+    {
+      "id": "h01",
+      "category": "hinglish",
+      "complaint": "spin ke time bahut zor se ghis ghis ki awaaz aati hai, khali machine me bhi",
+      "true_fault": "drum_bearing",
+      "expected_tags": [
+        "grinding_noise",
+        "noise_during_spin",
+        "noise_when_empty"
+      ],
+      "rules": {
+        "tags": [
+          "noise_during_spin"
+        ],
+        "true_positives": 1,
+        "false_positives": [],
+        "missed": [
+          "grinding_noise",
+          "noise_when_empty"
+        ],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": false,
+        "top1": "drum_bearing",
+        "top1_probability": 0.7533,
+        "correct": true,
+        "questions": 2,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      },
+      "llm": {
+        "tags": [
+          "noise_during_spin",
+          "grinding_noise",
+          "noise_when_empty"
+        ],
+        "true_positives": 3,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "drum_bearing",
+        "one_shot_correct": true,
+        "top1": "drum_bearing",
+        "top1_probability": 0.7716,
+        "correct": true,
+        "questions": 1,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      }
+    },
+    {
+      "id": "h02",
+      "category": "hinglish",
+      "complaint": "ghumte waqt andar kuch khat khat bajta hai, shayad sikka phas gaya hai",
+      "true_fault": "foreign_object",
+      "expected_tags": [
+        "rattling_noise",
+        "noise_during_spin"
+      ],
+      "rules": {
+        "tags": [],
+        "true_positives": 0,
+        "false_positives": [],
+        "missed": [
+          "noise_during_spin",
+          "rattling_noise"
+        ],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": false,
+        "top1": "foreign_object",
+        "top1_probability": 0.8935,
+        "correct": true,
+        "questions": 2,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      },
+      "llm": {
+        "tags": [
+          "rattling_noise"
+        ],
+        "true_positives": 1,
+        "false_positives": [],
+        "missed": [
+          "noise_during_spin"
+        ],
+        "one_shot_top1": "foreign_object",
+        "one_shot_correct": true,
+        "top1": "foreign_object",
+        "top1_probability": 0.8731,
+        "correct": true,
+        "questions": 1,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      }
+    },
+    {
+      "id": "h03",
+      "category": "hinglish",
+      "complaint": "machine me paani drain nahi ho raha aur end me humming sound aata hai",
+      "true_fault": "drain_pump_blockage",
+      "expected_tags": [
+        "water_not_draining",
+        "humming_noise"
+      ],
+      "rules": {
+        "tags": [
+          "humming_noise"
+        ],
+        "true_positives": 1,
+        "false_positives": [],
+        "missed": [
+          "water_not_draining"
+        ],
+        "one_shot_top1": "drain_pump_blockage",
+        "one_shot_correct": true,
+        "top1": "drain_pump_blockage",
+        "top1_probability": 0.897,
+        "correct": true,
+        "questions": 1,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      },
+      "llm": {
+        "tags": [
+          "humming_noise",
+          "water_not_draining"
+        ],
+        "true_positives": 2,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "drain_pump_blockage",
+        "one_shot_correct": true,
+        "top1": "drain_pump_blockage",
+        "top1_probability": 0.909,
+        "correct": true,
+        "questions": 0,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      }
+    },
+    {
+      "id": "h04",
+      "category": "hinglish",
+      "complaint": "kapde zyada bhar diye to machine bahut hilti hai aur apni jagah se khisak jaati hai",
+      "true_fault": "unbalanced_load",
+      "expected_tags": [
+        "high_vibration",
+        "machine_walks"
+      ],
+      "rules": {
+        "tags": [],
+        "true_positives": 0,
+        "false_positives": [],
+        "missed": [
+          "high_vibration",
+          "machine_walks"
+        ],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": true,
+        "top1": "unbalanced_load",
+        "top1_probability": 0.744,
+        "correct": true,
+        "questions": 4,
+        "stop_reason": "budget_reached",
+        "confident": false
+      },
+      "llm": {
+        "tags": [
+          "high_vibration",
+          "machine_walks"
+        ],
+        "true_positives": 2,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": true,
+        "top1": "unbalanced_load",
+        "top1_probability": 0.8036,
+        "correct": true,
+        "questions": 2,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      }
+    },
+    {
+      "id": "h05",
+      "category": "hinglish",
+      "complaint": "wash ke time jalne ki smell aati hai aur motor se bhanbhanahat hoti hai",
+      "true_fault": "motor_or_carbon_brushes",
+      "expected_tags": [
+        "burning_smell",
+        "humming_noise"
+      ],
+      "rules": {
+        "tags": [],
+        "true_positives": 0,
+        "false_positives": [],
+        "missed": [
+          "burning_smell",
+          "humming_noise"
+        ],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": false,
+        "top1": "motor_or_carbon_brushes",
+        "top1_probability": 0.3271,
+        "correct": true,
+        "questions": 4,
+        "stop_reason": "budget_reached",
+        "confident": false
+      },
+      "llm": {
+        "tags": [
+          "burning_smell",
+          "humming_noise"
+        ],
+        "true_positives": 2,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "motor_or_carbon_brushes",
+        "one_shot_correct": true,
+        "top1": "motor_or_carbon_brushes",
+        "top1_probability": 0.7672,
+        "correct": true,
+        "questions": 1,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      }
+    },
+    {
+      "id": "h06",
+      "category": "hinglish",
+      "complaint": "har spin pe machine bahut hilti hai aur aage khisak jaati hai, chhota load ho tab bhi",
+      "true_fault": "suspension_shock_absorbers",
+      "expected_tags": [
+        "high_vibration",
+        "machine_walks"
+      ],
+      "rules": {
+        "tags": [
+          "noise_during_spin"
+        ],
+        "true_positives": 0,
+        "false_positives": [
+          "noise_during_spin"
+        ],
+        "missed": [
+          "high_vibration",
+          "machine_walks"
+        ],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": false,
+        "top1": "unbalanced_load",
+        "top1_probability": 0.752,
+        "correct": false,
+        "questions": 3,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      },
+      "llm": {
+        "tags": [
+          "noise_during_spin",
+          "high_vibration",
+          "machine_walks"
+        ],
+        "true_positives": 2,
+        "false_positives": [
+          "noise_during_spin"
+        ],
+        "missed": [],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": false,
+        "top1": "unbalanced_load",
+        "top1_probability": 0.8132,
+        "correct": false,
+        "questions": 2,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      }
+    },
+    {
+      "id": "h07",
+      "category": "hinglish",
+      "complaint": "मशीन से पानी नहीं निकल रहा और पानी निकालते समय ज़ोर की आवाज़ आती है",
+      "true_fault": "drain_pump_blockage",
+      "expected_tags": [
+        "water_not_draining",
+        "noise_during_drain"
+      ],
+      "rules": {
+        "tags": [],
+        "true_positives": 0,
+        "false_positives": [],
+        "missed": [
+          "noise_during_drain",
+          "water_not_draining"
+        ],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": false,
+        "top1": "drain_pump_blockage",
+        "top1_probability": 0.8472,
+        "correct": true,
+        "questions": 2,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      },
+      "llm": {
+        "tags": [
+          "water_not_draining",
+          "noise_during_drain"
+        ],
+        "true_positives": 2,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "drain_pump_blockage",
+        "one_shot_correct": true,
+        "top1": "drain_pump_blockage",
+        "top1_probability": 0.9372,
+        "correct": true,
+        "questions": 0,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      }
+    },
+    {
+      "id": "h08",
+      "category": "hinglish",
+      "complaint": "स्पिन के समय घिसने जैसी तेज़ आवाज़ आती है और मशीन ख़ाली होने पर भी आवाज़ आती है",
+      "true_fault": "drum_bearing",
+      "expected_tags": [
+        "grinding_noise",
+        "noise_during_spin",
+        "noise_when_empty"
+      ],
+      "rules": {
+        "tags": [],
+        "true_positives": 0,
+        "false_positives": [],
+        "missed": [
+          "grinding_noise",
+          "noise_during_spin",
+          "noise_when_empty"
+        ],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": false,
+        "top1": "drum_bearing",
+        "top1_probability": 0.9386,
+        "correct": true,
+        "questions": 3,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      },
+      "llm": {
+        "tags": [
+          "grinding_noise",
+          "noise_during_spin",
+          "noise_when_empty"
+        ],
+        "true_positives": 3,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "drum_bearing",
+        "one_shot_correct": true,
+        "top1": "drum_bearing",
+        "top1_probability": 0.7716,
+        "correct": true,
+        "questions": 1,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      }
+    },
+    {
+      "id": "v01",
+      "category": "vague",
+      "complaint": "it's acting weird lately",
+      "true_fault": "unbalanced_load",
+      "expected_tags": [],
+      "rules": {
+        "tags": [],
+        "true_positives": 0,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": true,
+        "top1": "unbalanced_load",
+        "top1_probability": 0.744,
+        "correct": true,
+        "questions": 4,
+        "stop_reason": "budget_reached",
+        "confident": false
+      },
+      "llm": {
+        "tags": [],
+        "true_positives": 0,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": true,
+        "top1": "unbalanced_load",
+        "top1_probability": 0.744,
+        "correct": true,
+        "questions": 4,
+        "stop_reason": "budget_reached",
+        "confident": false
+      }
+    },
+    {
+      "id": "v02",
+      "category": "vague",
+      "complaint": "it makes a strange noise sometimes",
+      "true_fault": "foreign_object",
+      "expected_tags": [],
+      "rules": {
+        "tags": [],
+        "true_positives": 0,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": false,
+        "top1": "foreign_object",
+        "top1_probability": 0.8935,
+        "correct": true,
+        "questions": 2,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      },
+      "llm": {
+        "tags": [],
+        "true_positives": 0,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": false,
+        "top1": "foreign_object",
+        "top1_probability": 0.8935,
+        "correct": true,
+        "questions": 2,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      }
+    },
+    {
+      "id": "v03",
+      "category": "vague",
+      "complaint": "my washer is not working properly, very noisy",
+      "true_fault": "suspension_shock_absorbers",
+      "expected_tags": [],
+      "rules": {
+        "tags": [],
+        "true_positives": 0,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": false,
+        "top1": "unbalanced_load",
+        "top1_probability": 0.744,
+        "correct": false,
+        "questions": 4,
+        "stop_reason": "budget_reached",
+        "confident": false
+      },
+      "llm": {
+        "tags": [],
+        "true_positives": 0,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": false,
+        "top1": "unbalanced_load",
+        "top1_probability": 0.744,
+        "correct": false,
+        "questions": 4,
+        "stop_reason": "budget_reached",
+        "confident": false
+      }
+    },
+    {
+      "id": "v04",
+      "category": "vague",
+      "complaint": "washing machine kharab ho gaya hai, theek se nahi chal raha",
+      "true_fault": "motor_or_carbon_brushes",
+      "expected_tags": [],
+      "rules": {
+        "tags": [],
+        "true_positives": 0,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": false,
+        "top1": "motor_or_carbon_brushes",
+        "top1_probability": 0.3271,
+        "correct": true,
+        "questions": 4,
+        "stop_reason": "budget_reached",
+        "confident": false
+      },
+      "llm": {
+        "tags": [],
+        "true_positives": 0,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": false,
+        "top1": "motor_or_carbon_brushes",
+        "top1_probability": 0.3271,
+        "correct": true,
+        "questions": 4,
+        "stop_reason": "budget_reached",
+        "confident": false
+      }
+    },
+    {
+      "id": "v05",
+      "category": "vague",
+      "complaint": "it's a bit loud during spin",
+      "true_fault": "unbalanced_load",
+      "expected_tags": [
+        "noise_during_spin"
+      ],
+      "rules": {
+        "tags": [
+          "noise_during_spin"
+        ],
+        "true_positives": 1,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": true,
+        "top1": "unbalanced_load",
+        "top1_probability": 0.752,
+        "correct": true,
+        "questions": 3,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      },
+      "llm": {
+        "tags": [
+          "noise_during_spin"
+        ],
+        "true_positives": 1,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": true,
+        "top1": "unbalanced_load",
+        "top1_probability": 0.752,
+        "correct": true,
+        "questions": 3,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      }
+    },
+    {
+      "id": "n01",
+      "category": "negation",
+      "complaint": "no burning smell but it hums and won't drain",
+      "true_fault": "drain_pump_blockage",
+      "expected_tags": [
+        "humming_noise",
+        "water_not_draining"
+      ],
+      "rules": {
+        "tags": [
+          "water_not_draining",
+          "humming_noise"
+        ],
+        "true_positives": 2,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "drain_pump_blockage",
+        "one_shot_correct": true,
+        "top1": "drain_pump_blockage",
+        "top1_probability": 0.909,
+        "correct": true,
+        "questions": 0,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      },
+      "llm": {
+        "tags": [
+          "water_not_draining",
+          "humming_noise"
+        ],
+        "true_positives": 2,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "drain_pump_blockage",
+        "one_shot_correct": true,
+        "top1": "drain_pump_blockage",
+        "top1_probability": 0.909,
+        "correct": true,
+        "questions": 0,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      }
+    },
+    {
+      "id": "n02",
+      "category": "negation",
+      "complaint": "there is a burnt smell and a buzzing noise, no vibration and it drains fine",
+      "true_fault": "motor_or_carbon_brushes",
+      "expected_tags": [
+        "burning_smell",
+        "humming_noise"
+      ],
+      "rules": {
+        "tags": [
+          "burning_smell",
+          "humming_noise"
+        ],
+        "true_positives": 2,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "motor_or_carbon_brushes",
+        "one_shot_correct": true,
+        "top1": "motor_or_carbon_brushes",
+        "top1_probability": 0.7672,
+        "correct": true,
+        "questions": 1,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      },
+      "llm": {
+        "tags": [
+          "burning_smell",
+          "humming_noise"
+        ],
+        "true_positives": 2,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "motor_or_carbon_brushes",
+        "one_shot_correct": true,
+        "top1": "motor_or_carbon_brushes",
+        "top1_probability": 0.7672,
+        "correct": true,
+        "questions": 1,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      }
+    },
+    {
+      "id": "n03",
+      "category": "negation",
+      "complaint": "a clattering noise during the spin cycle, but no shaking at all and no grinding",
+      "true_fault": "foreign_object",
+      "expected_tags": [
+        "rattling_noise",
+        "noise_during_spin"
+      ],
+      "rules": {
+        "tags": [
+          "noise_during_spin",
+          "rattling_noise"
+        ],
+        "true_positives": 2,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "foreign_object",
+        "one_shot_correct": true,
+        "top1": "foreign_object",
+        "top1_probability": 0.9017,
+        "correct": true,
+        "questions": 1,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      },
+      "llm": {
+        "tags": [
+          "noise_during_spin",
+          "rattling_noise"
+        ],
+        "true_positives": 2,
+        "false_positives": [],
+        "missed": [],
+        "one_shot_top1": "foreign_object",
+        "one_shot_correct": true,
+        "top1": "foreign_object",
+        "top1_probability": 0.9017,
+        "correct": true,
+        "questions": 1,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      }
+    },
+    {
+      "id": "n04",
+      "category": "negation",
+      "complaint": "it vibrates a lot during spin and jumps around, but it is quiet when empty and there is no grinding",
+      "true_fault": "unbalanced_load",
+      "expected_tags": [
+        "high_vibration",
+        "machine_walks"
+      ],
+      "rules": {
+        "tags": [
+          "noise_during_spin",
+          "high_vibration",
+          "noise_when_empty"
+        ],
+        "true_positives": 1,
+        "false_positives": [
+          "noise_during_spin",
+          "noise_when_empty"
+        ],
+        "missed": [
+          "machine_walks"
+        ],
+        "one_shot_top1": "drum_bearing",
+        "one_shot_correct": false,
+        "top1": "suspension_shock_absorbers",
+        "top1_probability": 0.6735,
+        "correct": false,
+        "questions": 4,
+        "stop_reason": "budget_reached",
+        "confident": false
+      },
+      "llm": {
+        "tags": [
+          "noise_during_spin",
+          "high_vibration",
+          "noise_when_empty",
+          "machine_walks"
+        ],
+        "true_positives": 2,
+        "false_positives": [
+          "noise_during_spin",
+          "noise_when_empty"
+        ],
+        "missed": [],
+        "one_shot_top1": "drum_bearing",
+        "one_shot_correct": false,
+        "top1": "suspension_shock_absorbers",
+        "top1_probability": 0.5991,
+        "correct": false,
+        "questions": 4,
+        "stop_reason": "no_useful_questions",
+        "confident": false
+      }
+    },
+    {
+      "id": "n05",
+      "category": "negation",
+      "complaint": "the washer shakes and walks across the floor on every spin, there is no rattling and nothing is stuck in the drum",
+      "true_fault": "suspension_shock_absorbers",
+      "expected_tags": [
+        "high_vibration",
+        "machine_walks"
+      ],
+      "rules": {
+        "tags": [
+          "noise_during_spin",
+          "high_vibration",
+          "machine_walks"
+        ],
+        "true_positives": 2,
+        "false_positives": [
+          "noise_during_spin"
+        ],
+        "missed": [],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": false,
+        "top1": "unbalanced_load",
+        "top1_probability": 0.8132,
+        "correct": false,
+        "questions": 2,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      },
+      "llm": {
+        "tags": [
+          "noise_during_spin",
+          "high_vibration",
+          "machine_walks"
+        ],
+        "true_positives": 2,
+        "false_positives": [
+          "noise_during_spin"
+        ],
+        "missed": [],
+        "one_shot_top1": "unbalanced_load",
+        "one_shot_correct": false,
+        "top1": "unbalanced_load",
+        "top1_probability": 0.8132,
+        "correct": false,
+        "questions": 2,
+        "stop_reason": "sufficient_evidence",
+        "confident": true
+      }
+    }
+  ],
+  "answer_rule": "yes iff P(yes | true fault) >= 0.5 (scripted, as in main.py --demo)",
+  "note": "Author-written test complaints, not field data. Expected tags are the author's reading of each complaint and follow-up answers are scripted from the hand-specified likelihood model, so results compare extractors on this test set and do not measure real-world diagnostic accuracy."
+}
