@@ -23,9 +23,18 @@ import { ErrorState } from './States.jsx';
 const SETTLED = new Set(['manual_decision', 'asking', 'guide', 'done', 'error', 'cancelled']);
 const POLL_MS = 800;
 
-function SessionBar({ session, onNew }) {
+function SessionBar({ session, onNew, onBack }) {
   return (
     <div className="session-bar">
+      <button
+        type="button"
+        className="icon-btn session-back"
+        onClick={onBack}
+        aria-label="Back to brand, model and problem"
+        title="Back to brand, model and problem"
+      >
+        <Icon name="arrowLeft" size={20} />
+      </button>
       <div className="session-id">
         <span className="session-device">{session.device?.label || 'Washing machine'}</span>
         {session.description && <span className="session-complaint">“{session.description}”</span>}
@@ -122,7 +131,7 @@ export default function DiagnoseView({ status, active, onSessionDone }) {
 
   const stage = session.stage;
   const budget = session.verification?.thresholds?.question_budget ?? 4;
-  const bar = <SessionBar session={session} onNew={reset} />;
+  const bar = <SessionBar session={session} onNew={reset} onBack={cancel} />;
 
   if (stage === 'error') {
     return (
@@ -155,6 +164,7 @@ export default function DiagnoseView({ status, active, onSessionDone }) {
               )
             }
             onUpload={(file) => act('Reading and indexing the manual…', (id) => api.manualUpload(id, file))}
+            onBack={cancel}
           />
         )}
       </div>

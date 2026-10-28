@@ -5,7 +5,7 @@ import { useFocusTrap } from '../hooks.js';
 
 // The user must make an explicit choice here, so the dialog does not close on Esc
 // or on a backdrop click.
-export default function ManualModal({ session, busy, onDecision, onUpload }) {
+export default function ManualModal({ session, busy, onDecision, onUpload, onBack }) {
   const dialogRef = useRef(null);
   const fileRef = useRef(null);
   useFocusTrap(dialogRef);
@@ -33,6 +33,12 @@ export default function ManualModal({ session, busy, onDecision, onUpload }) {
         aria-describedby="manual-dialog-desc"
         tabIndex={-1}
       >
+        {onBack && (
+          <button type="button" className="modal-back" onClick={onBack} disabled={!!busy}>
+            <Icon name="arrowLeft" size={16} />
+            Back to edit details
+          </button>
+        )}
         {similar ? (
           <>
             <div className="modal-head">

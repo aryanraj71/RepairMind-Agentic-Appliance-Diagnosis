@@ -2048,8 +2048,17 @@ input:disabled {
   gap: var(--sp-4);
 }
 
+.session-back {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-color: var(--border);
+  background: var(--surface);
+}
+
 .session-id {
   display: flex;
+  flex: 1;
   align-items: baseline;
   gap: var(--sp-3);
   min-width: 0;
@@ -2320,11 +2329,15 @@ input:disabled {
   color: var(--ink-2);
 }
 
+/* Choices stacked full-width: three options never wrap unevenly, and the primary leads. */
 .modal-actions {
-  display: flex;
+  display: grid;
   gap: var(--sp-2);
-  flex-wrap: wrap;
   margin-top: var(--sp-6);
+}
+
+.modal-actions .btn {
+  justify-content: center;
 }
 
 .modal-busy {
@@ -4505,4 +4518,23 @@ input:disabled {
   gap: var(--sp-2);
   font-size: var(--fs-14);
   color: var(--ink-2);
+}
+
+/* "Back to edit details" at the top left of the manual pop-up */
+.modal-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 var(--sp-4);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: var(--fs-13);
+  cursor: pointer;
+}
+
+.modal-back:hover:not(:disabled) {
+  color: var(--ink);
 }

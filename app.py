@@ -382,7 +382,9 @@ def spa(full_path: str):
         return FileResponse(candidate)
     index = config.WEB_DIST_DIR / "index.html"
     if index.exists():
-        return FileResponse(index)
+        # Always revalidate the page so a rebuild shows up on a normal refresh; the scripts it
+        # points to have content hashes in their names, so they can still be cached.
+        return FileResponse(index, headers={"Cache-Control": "no-cache"})
     return JSONResponse({"detail": "Frontend not built yet - run: npm --prefix web install && "
                                    "npm --prefix web run build"}, status_code=503)
 
