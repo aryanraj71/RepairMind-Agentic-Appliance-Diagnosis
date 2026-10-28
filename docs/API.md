@@ -1,8 +1,8 @@
 # RepairMind v1.0 — HTTP API contract
 
-Backend: FastAPI (`python app.py`, port 8000). All JSON. The React app in `web/` is
+Backend: FastAPI (`python app.py`, port 8765). All JSON. The React app in `web/` is
 served from `/` (built into `web/dist`); during development Vite proxies `/api` to
-`http://localhost:8000`.
+`http://localhost:8765`.
 
 ## Authentication (accounts)
 

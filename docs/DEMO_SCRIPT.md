@@ -6,7 +6,7 @@ About 8–10 minutes. Cases A, B and C below were rehearsed end to end on this m
 ## Before you present
 
 1. **Start the app:** double-click `start.bat` (or `python app.py`). The browser opens
-   at http://127.0.0.1:8000. Check the header shows a green **Groq** dot and **2 manuals**.
+   at http://127.0.0.1:8765. Check the header shows a green **Groq** dot and **2 manuals**.
 2. **Make the manual pop-up instant:** in `.env` set `REPAIRMIND_OFFLINE=1` and restart.
    Without it, Case B searched the web for the exact manual first and took ~2 minutes to
    show the pop-up. It only switches off the *live web search* for manuals; the two downloaded manuals, the LLM, voice and photo reading all still work.

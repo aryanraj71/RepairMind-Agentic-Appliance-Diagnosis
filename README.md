@@ -44,7 +44,7 @@ safety filter that removes technician-only steps (motor, brushes, wiring, panels
 pip install -r requirements.txt
 # put your Groq key in .env  (GROQ_API_KEY=...)  - see .env.example
 npm --prefix web install && npm --prefix web run build     # once
-python app.py                  # web app on http://127.0.0.1:8000 (opens the browser)
+python app.py                  # web app on http://127.0.0.1:8765 (opens the browser)
 ```
 
 On Windows, `start.bat` does the build (first time) and starts the server.

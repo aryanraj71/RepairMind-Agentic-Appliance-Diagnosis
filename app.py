@@ -1,6 +1,6 @@
 """RepairMind AI v1.0 - web server (FastAPI).
 
-    python app.py                 start on http://127.0.0.1:8000 and open the browser
+    python app.py                 start on http://127.0.0.1:8765 and open the browser
     python app.py --no-browser    start without opening a browser
     python app.py --port 9000
 
@@ -349,16 +349,29 @@ def spa(full_path: str):
                                    "npm --prefix web run build"}, status_code=503)
 
 
+def _port_in_use(port: int) -> bool:
+    import socket
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
+        probe.settimeout(0.5)
+        return probe.connect_ex(("127.0.0.1", port)) == 0
+
+
 def main() -> None:
     import uvicorn
 
     parser = argparse.ArgumentParser(description="RepairMind AI web server")
     parser.add_argument("--host", default="127.0.0.1")
-    parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--no-browser", action="store_true")
     args = parser.parse_args()
 
     url = f"http://{args.host}:{args.port}"
+    if _port_in_use(args.port):
+        # Windows lets another program bind 0.0.0.0 on the same port, and the browser
+        # may then reach that program and hang - so refuse to start instead.
+        print(f"Port {args.port} is already used by another program. "
+              f"Start RepairMind on a free port, e.g.:  python app.py --port {args.port + 1}")
+        raise SystemExit(1)
     print(f"RepairMind AI v{__version__} - {url}")
     print("Groq LLM:", llm.status()["message"])
     if not args.no_browser:
