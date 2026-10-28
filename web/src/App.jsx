@@ -2,23 +2,22 @@ import { useCallback, useEffect, useState } from 'react';
 import { api, getToken, onUnauthorized, setToken } from './api.js';
 import Header from './components/Header.jsx';
 import DiagnoseView from './components/DiagnoseView.jsx';
-import Dashboard from './components/Dashboard.jsx';
-import HowItWorks from './components/HowItWorks.jsx';
-import AuthScreen from './components/AuthScreen.jsx';
+import History from './components/History.jsx';
+import Landing from './components/Landing.jsx';
 import AccountPage from './components/AccountPage.jsx';
 import { FullPageError, FullPageLoader } from './components/States.jsx';
 import { ToastProvider } from './components/Toast.jsx';
 
 const TABS = [
   { id: 'diagnose', label: 'Diagnose' },
-  { id: 'dashboard', label: 'Dashboard' },
-  { id: 'how', label: 'How it works' },
+  { id: 'history', label: 'History' },
 ];
-const PAGES = new Set(['diagnose', 'dashboard', 'how', 'account']);
+const PAGES = new Set(['diagnose', 'history', 'account']);
 
 function readTab() {
   try {
     const saved = localStorage.getItem('rm-tab');
+    if (saved === 'dashboard') return 'history';
     return PAGES.has(saved) ? saved : 'diagnose';
   } catch {
     return 'diagnose';
@@ -75,6 +74,7 @@ export default function App() {
   const handleAuthed = ({ token, user }) => {
     setToken(token);
     setAuth({ state: 'signed_in', user, stats: null });
+    window.scrollTo(0, 0);
     setTab('diagnose');
     loadMe({ quiet: true });
   };
@@ -100,7 +100,7 @@ export default function App() {
   } else if (auth.state === 'unreachable') {
     body = <FullPageError title="Cannot reach the RepairMind server" message={auth.error} onRetry={() => loadMe()} />;
   } else if (auth.state === 'signed_out') {
-    body = <AuthScreen status={status} notice={auth.notice} onAuthed={handleAuthed} />;
+    body = <Landing status={status} notice={auth.notice} onAuthed={handleAuthed} />;
   } else {
     body = (
       <div className="app">
@@ -124,8 +124,7 @@ export default function App() {
               onSessionDone={onSessionDone}
             />
           </div>
-          {tab === 'dashboard' && <Dashboard />}
-          {tab === 'how' && <HowItWorks />}
+          {tab === 'history' && <History />}
           {tab === 'account' && (
             <AccountPage user={auth.user} stats={auth.stats} onRefresh={() => loadMe({ quiet: true })} />
           )}

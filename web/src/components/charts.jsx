@@ -49,10 +49,10 @@ function Grid({ ticks, max }) {
 }
 
 // rows: [{ key, label, value, color, tooltip }]
-export function HBarChart({ rows, max = 1, format = (v) => v, ticks = DEFAULT_TICKS, tickFormat = format, ariaLabel }) {
+export function HBarChart({ rows, max = 1, format = (v) => v, ticks = DEFAULT_TICKS, tickFormat = format, labelWidth, ariaLabel }) {
   const tip = useTip();
   return (
-    <div className="hbar" ref={tip.ref} role="img" aria-label={ariaLabel}>
+    <div className="hbar" ref={tip.ref} role="img" aria-label={ariaLabel} style={labelWidth ? { '--label-w': `${labelWidth}px` } : undefined}>
       {rows.map((r) => {
         const frac = Math.max(0, Math.min(1, (r.value || 0) / max));
         return (
@@ -80,10 +80,10 @@ export function HBarChart({ rows, max = 1, format = (v) => v, ticks = DEFAULT_TI
 }
 
 // groups: [{ label, values: [number|null per series] }], series: [{ name, color }]
-export function GroupedBars({ groups, series, max = 1, format = (v) => v, ticks = DEFAULT_TICKS, tickFormat = format, ariaLabel }) {
+export function GroupedBars({ groups, series, max = 1, format = (v) => v, ticks = DEFAULT_TICKS, tickFormat = format, labelWidth, ariaLabel }) {
   const tip = useTip();
   return (
-    <div className="hbar" ref={tip.ref} role="img" aria-label={ariaLabel}>
+    <div className="hbar" ref={tip.ref} role="img" aria-label={ariaLabel} style={labelWidth ? { '--label-w': `${labelWidth}px` } : undefined}>
       {groups.map((g) => (
         <div
           key={g.label}
@@ -123,51 +123,6 @@ export function GroupedBars({ groups, series, max = 1, format = (v) => v, ticks 
         </div>
       ))}
       <Axis ticks={ticks} max={max} tickFormat={tickFormat} />
-      <Tooltip tip={tip.tip} />
-    </div>
-  );
-}
-
-// segments: [{ label, value, color }]
-export function StackedBar({ segments, format = (v) => v, ariaLabel }) {
-  const tip = useTip();
-  const total = segments.reduce((s, x) => s + (x.value || 0), 0) || 1;
-  return (
-    <div className="stacked" ref={tip.ref}>
-      <div className="stack" role="img" aria-label={ariaLabel}>
-        {segments
-          .filter((s) => s.value > 0)
-          .map((s) => (
-            <span
-              key={s.label}
-              className="stack-seg"
-              style={{ flexGrow: s.value, background: s.color }}
-              onMouseMove={(e) =>
-                tip.show(
-                  e,
-                  <>
-                    <strong>{s.label}</strong>
-                    <span className="tnum">
-                      {format(s.value)} · {((s.value / total) * 100).toFixed(1)}%
-                    </span>
-                  </>,
-                )
-              }
-              onMouseLeave={tip.hide}
-            />
-          ))}
-      </div>
-      <div className="legend chart-legend">
-        {segments.map((s) => (
-          <span key={s.label}>
-            <span className="swatch" style={{ background: s.color }} aria-hidden="true" />
-            {s.label}
-            <span className="tnum muted">
-              {format(s.value)} ({((s.value / total) * 100).toFixed(1)}%)
-            </span>
-          </span>
-        ))}
-      </div>
       <Tooltip tip={tip.tip} />
     </div>
   );

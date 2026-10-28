@@ -13,19 +13,32 @@ About 8–10 minutes. Cases A, B and C below were rehearsed end to end on this m
 3. **Save tokens:** Groq's free tier gives each model a daily token budget. Don't run
    dozens of test diagnoses before the talk. If a model is rate-limited the app switches
    to another one automatically; if all are, it still works with the keyword rules.
-4. Click **Try the demo account** → **Sign in** (demo@repairmind.app / repairmind123), or create your own account
-   live — registration works).
+4. Sign-in details: **demo@repairmind.app / repairmind123** (the *Try the demo account*
+   button fills them in), or create your own account live — registration works.
 5. Have a photo of a washing machine's rating label on the laptop (for the photo demo).
 
 ## The demo
 
-### 1. Sign in and the idea (30 s)
-Point at the sign-in animation: the appliance ring (washing machines today, more
-appliances "soon") and the live preview of the bars converging on one fault.
+### 1. Landing page — the idea, how it works, the proof (2 min, before signing in)
+Start on the landing page and scroll down; don't sign in yet.
 
-"RepairMind diagnoses washing-machine faults like a technician: it keeps six possible
-faults with probabilities, asks only the most informative safe question, and refuses to
-guess when the evidence isn't enough."
+- **Hero:** the appliance ring (washing machines today, more appliances "soon") and the
+  live preview of the bars converging on one fault. "RepairMind diagnoses faults like a
+  technician: it keeps several possible faults with probabilities, asks only the most
+  informative safe question, and refuses to guess when the evidence isn't enough."
+- **How it works:** the 4 steps. Read the plain line for everyone; point at the small
+  "under the hood" captions for the technical examiners.
+- **Proof:**
+  - The 4 numbers: 1.83 questions on average · 77.7% right when it says it's sure ·
+    95% of symptoms caught in everyday language · 3 in 4 diagnosed from the words alone.
+  - "Smarter questions beat more questions": no questions 65.1%, three random questions
+    66.9%, RepairMind 71.9% with under two questions. Say it's *simulated*.
+  - "Understands how people really talk": keywords vs LLM on paraphrases, typos and
+    Hinglish (Hinglish 11% → 94% of symptoms caught).
+  - Open **Full results** only if an examiner asks for the detail.
+- **Safety:** the 3 promises (says "not sure", cites the manual page, never asks you to
+  open the machine).
+- Click **Sign in** in the top bar → **Try the demo account** → **Sign in**.
 
 ### 2. Case A — exact manual, confident diagnosis (3 min)
 Next to *Try*, click **Grinding on spin** (Samsung WW80T554DAN) → **Start diagnosis**.
@@ -78,16 +91,9 @@ a recommendation to call a technician. "This is the most important behaviour: it
 - **Scan rating plate:** upload the label photo → brand and model are filled in, marked
   *please confirm* (human in the loop, a model number is never guessed).
 
-### 6. Dashboard (1 min)
-- Your sessions, confident-diagnosis rate, average questions.
-- **Simulated evaluation:** information-gain questioning 71.9% vs 66.9% for random
-  questions, with fewer questions (1.83). Clearly labelled *simulated*.
-- **Scenario evaluation (40 written complaints):** the LLM raises symptom recall from
-  45.7% to 95.1% and accuracy from the complaint alone from 40% to 77.5%; Hinglish recall
-  11% → 94%.
-
-### 7. How it works tab (30 s)
-The 7-stage loop and "the LLM reads, the Bayesian engine decides."
+### 6. History (30 s)
+The **History** tab shows the diagnoses you just ran: how many were confident, average
+questions, uncertainty removed, and each session (downloadable as JSON).
 
 ## Likely questions
 

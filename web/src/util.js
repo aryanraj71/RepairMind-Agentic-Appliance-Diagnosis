@@ -29,6 +29,3 @@ export function normaliseAnswer(answer) {
 }
 
 export const ANSWER_LABEL = { yes: 'YES', no: 'NO', unsure: 'NOT SURE' };
-
-// Categorical slots in fixed order (never cycled) - values live in styles.css.
-export const SERIES = ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)', 'var(--s5)', 'var(--s6)', 'var(--s7)', 'var(--s8)'];

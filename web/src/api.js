@@ -119,10 +119,10 @@ export const api = {
   answer: (id, answer) => postJSON(`/api/sessions/${sid(id)}/answer`, { answer }),
   chat: (id, question) => postJSON(`/api/sessions/${sid(id)}/chat`, { question }),
 
-  // history & evaluation
+  // history (per user) & evaluation (public)
   history: () => request('/api/history'),
   historyItem: (id) => request(`/api/history/${sid(id)}`),
-  evaluation: () => request('/api/evaluation'),
+  evaluation: () => request('/api/evaluation', { auth: false }),
 };
 
 export function downloadJSON(data, filename) {

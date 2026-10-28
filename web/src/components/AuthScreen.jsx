@@ -1,8 +1,9 @@
-import { useRef, useState } from 'react';
+import { forwardRef, useImperativeHandle, useRef, useState } from 'react';
 import { api } from '../api.js';
 import Icon, { Logo } from './Icons.jsx';
 import { Spinner } from './States.jsx';
 import { ApplianceRing, LiveDiagnosisCard } from './Visuals.jsx';
+import { usePrefersReducedMotion } from '../hooks.js';
 
 const DEMO = { email: 'demo@repairmind.app', password: 'repairmind123' };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -51,7 +52,8 @@ function Field({ id, label, error, hint, children }) {
   );
 }
 
-export default function AuthScreen({ notice, onAuthed }) {
+// The landing page drives this form through the ref: focusEmail() and fillDemo().
+const AuthScreen = forwardRef(function AuthScreen({ notice, onAuthed }, ref) {
   const [mode, setMode] = useState('signin');
   const [values, setValues] = useState({ name: '', email: '', password: '' });
   const [touched, setTouched] = useState({});
@@ -60,6 +62,9 @@ export default function AuthScreen({ notice, onAuthed }) {
   const [busy, setBusy] = useState(false);
   const [serverError, setServerError] = useState(null);
   const submitRef = useRef(null);
+  const emailRef = useRef(null);
+  const cardRef = useRef(null);
+  const reduced = usePrefersReducedMotion();
 
   const errors = validate(mode, values);
   const visible = (field) => (touched[field] || submitted) && errors[field];
@@ -81,8 +86,22 @@ export default function AuthScreen({ notice, onAuthed }) {
   const useDemo = () => {
     switchMode('signin');
     setValues((v) => ({ ...v, email: DEMO.email, password: DEMO.password }));
-    setTimeout(() => submitRef.current?.focus(), 0);
+    setTimeout(() => submitRef.current?.focus({ preventScroll: true }), 0);
   };
+
+  const scrollToCard = () =>
+    cardRef.current?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+
+  useImperativeHandle(ref, () => ({
+    focusEmail() {
+      scrollToCard();
+      emailRef.current?.focus({ preventScroll: true });
+    },
+    fillDemo() {
+      useDemo();
+      scrollToCard();
+    },
+  }));
 
   const submit = async (e) => {
     e.preventDefault();
@@ -138,7 +157,7 @@ export default function AuthScreen({ notice, onAuthed }) {
       </aside>
 
       <main className="auth-main">
-        <div className="auth-card enter" style={{ '--i': 2 }}>
+        <div className="auth-card enter" style={{ '--i': 2 }} ref={cardRef} id="sign-in">
           <div className="segmented" role="group" aria-label="Sign in or create account">
             <button type="button" aria-pressed={mode === 'signin'} onClick={() => switchMode('signin')}>
               Sign in
@@ -188,6 +207,7 @@ export default function AuthScreen({ notice, onAuthed }) {
             <Field id="email" label="Email" error={visible('email')}>
               <input
                 id="email"
+                ref={emailRef}
                 type="email"
                 autoComplete="email"
                 inputMode="email"
@@ -245,4 +265,6 @@ export default function AuthScreen({ notice, onAuthed }) {
       </main>
     </div>
   );
-}
+});
+
+export default AuthScreen;

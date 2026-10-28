@@ -59,6 +59,31 @@ export function usePrefersReducedMotion() {
   return reduced;
 }
 
+// Reveal-on-scroll: `shown` flips to true once the element enters the viewport.
+export function useReveal() {
+  const ref = useRef(null);
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setShown(true);
+      return undefined;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setShown(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.05 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return [ref, shown];
+}
+
 // Hover tooltip positioned relative to a container.
 export function useTip() {
   const ref = useRef(null);

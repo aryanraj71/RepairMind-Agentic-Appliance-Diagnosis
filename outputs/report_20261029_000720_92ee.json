@@ -1,0 +1,824 @@
+{
+  "session_id": "20261029_000720_92ee",
+  "timestamp": "2026-10-29T00:07:20",
+  "tool": "RepairMind AI v1.0.0 (web)",
+  "user_id": 1,
+  "device": {
+    "device_type": "washing machine",
+    "brand": "Samsung",
+    "model": "WW80T554DAN",
+    "model_known": true,
+    "label": "Samsung washing machine (WW80T554DAN)"
+  },
+  "description": "My washing machine makes a loud grinding noise during the spin cycle and vibrates a lot",
+  "language": "english",
+  "symptom_matches": [
+    [
+      "grinding_noise",
+      "grinding"
+    ],
+    [
+      "noise_during_spin",
+      "spin cycle"
+    ],
+    [
+      "high_vibration",
+      "vibrates"
+    ]
+  ],
+  "symptoms": [
+    {
+      "tag": "grinding_noise",
+      "name": "Grinding or rough metallic noise",
+      "phrase": "grinding",
+      "source": "rule",
+      "confidence": 1.0,
+      "note": ""
+    },
+    {
+      "tag": "noise_during_spin",
+      "name": "Noise mainly during the spin cycle",
+      "phrase": "spin cycle",
+      "source": "rule",
+      "confidence": 1.0,
+      "note": ""
+    },
+    {
+      "tag": "high_vibration",
+      "name": "Heavy vibration or shaking",
+      "phrase": "vibrates",
+      "source": "rule",
+      "confidence": 1.0,
+      "note": ""
+    }
+  ],
+  "error_codes": [],
+  "symptom_names": {
+    "grinding_noise": "Grinding or rough metallic noise",
+    "noise_during_spin": "Noise mainly during the spin cycle",
+    "noise_during_drain": "Noise mainly while draining water",
+    "high_vibration": "Heavy vibration or shaking",
+    "machine_walks": "Machine moves across the floor",
+    "water_not_draining": "Water left standing in the drum",
+    "burning_smell": "Burning or hot electrical smell",
+    "rattling_noise": "Rattling or clattering noise",
+    "humming_noise": "Humming or buzzing noise",
+    "noise_when_empty": "Noise still present with an empty drum"
+  },
+  "fault_names": {
+    "drum_bearing": "Worn drum bearing",
+    "foreign_object": "Foreign object in drum or door seal",
+    "drain_pump_blockage": "Drain pump blockage or worn pump",
+    "motor_or_carbon_brushes": "Motor fault or worn carbon brushes",
+    "unbalanced_load": "Unbalanced or overloaded drum",
+    "suspension_shock_absorbers": "Worn suspension or shock absorbers"
+  },
+  "fault_catalogue": {
+    "drum_bearing": {
+      "name": "Worn drum bearing",
+      "prior": 0.2,
+      "severity": "high",
+      "repairability": "likely repairable - professional recommended",
+      "next_step": "Stop using the spin cycle and book a technician. A failing bearing can damage the outer drum and shaft if the machine keeps running."
+    },
+    "foreign_object": {
+      "name": "Foreign object in drum or door seal",
+      "prior": 0.18,
+      "severity": "low",
+      "repairability": "user-resolvable",
+      "next_step": "Switch off and unplug the machine, then check the door seal folds and the drum for coins, wire clips or buttons and remove anything you find."
+    },
+    "drain_pump_blockage": {
+      "name": "Drain pump blockage or worn pump",
+      "prior": 0.17,
+      "severity": "medium",
+      "repairability": "user-resolvable with care",
+      "next_step": "Switch off and unplug, place a towel and a shallow tray under the filter flap, then open and clean the drain pump filter following the owner's manual."
+    },
+    "motor_or_carbon_brushes": {
+      "name": "Motor fault or worn carbon brushes",
+      "prior": 0.1,
+      "severity": "high",
+      "repairability": "likely repairable - professional recommended",
+      "next_step": "Stop running the machine and arrange a technician inspection. Do not open the motor housing yourself."
+    },
+    "unbalanced_load": {
+      "name": "Unbalanced or overloaded drum",
+      "prior": 0.22,
+      "severity": "low",
+      "repairability": "user-resolvable",
+      "next_step": "Pause the cycle, redistribute the laundry evenly around the drum, remove a few items if it is packed, and check the machine sits level on its feet."
+    },
+    "suspension_shock_absorbers": {
+      "name": "Worn suspension or shock absorbers",
+      "prior": 0.13,
+      "severity": "medium",
+      "repairability": "likely repairable - professional recommended",
+      "next_step": "Reduce load sizes and avoid the highest spin speeds, and have the damper and spring assembly inspected by a technician."
+    }
+  },
+  "belief_history": [
+    {
+      "step": "prior",
+      "detail": "fault-model priors",
+      "beliefs": {
+        "drum_bearing": 0.2,
+        "foreign_object": 0.18,
+        "drain_pump_blockage": 0.17,
+        "motor_or_carbon_brushes": 0.1,
+        "unbalanced_load": 0.22,
+        "suspension_shock_absorbers": 0.13
+      },
+      "entropy": 2.5396904585777946
+    },
+    {
+      "step": "symptoms",
+      "detail": "applied symptoms: grinding_noise, noise_during_spin, high_vibration",
+      "beliefs": {
+        "drum_bearing": 0.5690649945991516,
+        "foreign_object": 0.22762599783966064,
+        "drain_pump_blockage": 0.0035830018178465103,
+        "motor_or_carbon_brushes": 0.023711041441631314,
+        "unbalanced_load": 0.08867929499170112,
+        "suspension_shock_absorbers": 0.08733566931000868
+      },
+      "entropy": 1.723132908498728
+    },
+    {
+      "step": "question_1",
+      "detail": "q_object_visible = no",
+      "beliefs": {
+        "drum_bearing": 0.6942830258965539,
+        "foreign_object": 0.05846593902286768,
+        "drain_pump_blockage": 0.004141337347453129,
+        "motor_or_carbon_brushes": 0.029537479610511275,
+        "unbalanced_load": 0.10477583489056413,
+        "suspension_shock_absorbers": 0.10879638323204988
+      },
+      "entropy": 1.4770223184831146
+    },
+    {
+      "step": "question_2",
+      "detail": "q_drum_rotate = no",
+      "beliefs": {
+        "drum_bearing": 0.3572724318249507,
+        "foreign_object": 0.06017219904420223,
+        "drain_pump_blockage": 0.01012271890170694,
+        "motor_or_carbon_brushes": 0.06459892983326138,
+        "unbalanced_load": 0.26149646796504206,
+        "suspension_shock_absorbers": 0.2463372524308367
+      },
+      "entropy": 2.1008431617180805
+    },
+    {
+      "step": "question_3",
+      "detail": "q_drum_play = no",
+      "beliefs": {
+        "drum_bearing": 0.14086797153322236,
+        "foreign_object": 0.09015550178126232,
+        "drain_pump_blockage": 0.01548608567055225,
+        "motor_or_carbon_brushes": 0.09678803544095155,
+        "unbalanced_load": 0.40417053485860255,
+        "suspension_shock_absorbers": 0.252531870715409
+      },
+      "entropy": 2.1601120505924643
+    },
+    {
+      "step": "question_4",
+      "detail": "q_empty_quiet = yes",
+      "beliefs": {
+        "drum_bearing": 0.02554627135267238,
+        "foreign_object": 0.04087403416427581,
+        "drain_pump_blockage": 0.00982935367412991,
+        "motor_or_carbon_brushes": 0.03510483455046397,
+        "unbalanced_load": 0.6596634451029754,
+        "suspension_shock_absorbers": 0.22898206115548247
+      },
+      "entropy": 1.4417825603132064
+    }
+  ],
+  "initial_beliefs": {
+    "drum_bearing": 0.2,
+    "foreign_object": 0.18,
+    "drain_pump_blockage": 0.17,
+    "motor_or_carbon_brushes": 0.1,
+    "unbalanced_load": 0.22,
+    "suspension_shock_absorbers": 0.13
+  },
+  "final_beliefs": {
+    "drum_bearing": 0.02554627135267238,
+    "foreign_object": 0.04087403416427581,
+    "drain_pump_blockage": 0.00982935367412991,
+    "motor_or_carbon_brushes": 0.03510483455046397,
+    "unbalanced_load": 0.6596634451029754,
+    "suspension_shock_absorbers": 0.22898206115548247
+  },
+  "entropy_initial": 2.5396904585777946,
+  "entropy_final": 1.4417825603132064,
+  "qa_history": [
+    {
+      "round": 1,
+      "id": "q_object_visible",
+      "text": "Can you see or feel any object between the drum and the door seal?",
+      "safety": "safe_user",
+      "answer": "no",
+      "expected_gain_bits": 0.3764,
+      "p_yes_expected": 0.2213,
+      "entropy_before": 1.7231,
+      "entropy_after": 1.477
+    },
+    {
+      "round": 2,
+      "id": "q_drum_rotate",
+      "text": "With the machine switched OFF and unplugged, does rotating the drum by hand produce a grinding or rough sound?",
+      "safety": "safe_user",
+      "answer": "no",
+      "expected_gain_bits": 0.3088,
+      "p_yes_expected": 0.6113,
+      "entropy_before": 1.477,
+      "entropy_after": 2.1008
+    },
+    {
+      "round": 3,
+      "id": "q_drum_play",
+      "text": "With the machine OFF, can you rock the drum up and down or in and out by a noticeable amount?",
+      "safety": "safe_user",
+      "answer": "no",
+      "expected_gain_bits": 0.3529,
+      "p_yes_expected": 0.3659,
+      "entropy_before": 2.1008,
+      "entropy_after": 2.1601
+    },
+    {
+      "round": 4,
+      "id": "q_empty_quiet",
+      "text": "Does the noise go away when you run the machine completely empty?",
+      "safety": "safe_user",
+      "answer": "yes",
+      "expected_gain_bits": 0.3267,
+      "p_yes_expected": 0.5514,
+      "entropy_before": 2.1601,
+      "entropy_after": 1.4418
+    }
+  ],
+  "initial_retrieval": {
+    "query": "Grinding or rough metallic noise Noise mainly during the spin cycle Heavy vibration or shaking Worn drum bearing Worn drum bearing Foreign object in drum or door seal",
+    "kb": [
+      {
+        "ref": "foreign_objects#1",
+        "title": "Foreign Objects in the Drum or Door Seal",
+        "source": "RepairMind prototype knowledge base (curated for evaluation)",
+        "page": null,
+        "origin": "kb",
+        "snippet": "The sound is usually described as rattling, clattering or scraping rather than a steady rumble. It is often irregular: loud for a few seconds, then quiet, then loud again as the object moves. Because the object only get…",
+        "text": "The sound is usually described as rattling, clattering or scraping rather than a steady rumble. It is often irregular: loud for a few seconds, then quiet, then loud again as the object moves. Because the object only gets thrown about at speed, the noise is worst during the spin cycle and is often still audible with an empty drum.",
+        "score": 0.0325,
+        "bm25": 13.223,
+        "dense": 0.738
+      },
+      {
+        "ref": "bearing_symptoms#2",
+        "title": "Drum Bearing Wear",
+        "source": "RepairMind prototype knowledge base (curated for evaluation)",
+        "page": null,
+        "origin": "kb",
+        "snippet": "A second sign is mechanical play. With the machine switched off and unplugged, a healthy drum can be rocked only very slightly. If the drum can be lifted, dropped or pulled in and out by a noticeable amount, the bearing…",
+        "text": "A second sign is mechanical play. With the machine switched off and unplugged, a healthy drum can be rocked only very slightly. If the drum can be lifted, dropped or pulled in and out by a noticeable amount, the bearing or the shaft mounting has worn. Rotating the drum slowly by hand often reproduces the rough, gritty sound without the machine running at all.",
+        "score": 0.0318,
+        "bm25": 16.009,
+        "dense": 0.634
+      },
+      {
+        "ref": "spin_noise_general#1",
+        "title": "Interpreting Spin-Cycle Noise",
+        "source": "RepairMind prototype knowledge base (curated for evaluation)",
+        "page": null,
+        "origin": "kb",
+        "snippet": "Character is the first clue. A steady grinding or rumbling that tracks drum speed points towards bearings. An irregular rattle or clatter suggests a loose object. A hum or buzz with little movement suggests a motor or p…",
+        "text": "Character is the first clue. A steady grinding or rumbling that tracks drum speed points towards bearings. An irregular rattle or clatter suggests a loose object. A hum or buzz with little movement suggests a motor or pump problem. Banging that coincides with the drum swinging usually means an imbalance or worn suspension.",
+        "score": 0.0318,
+        "bm25": 12.798,
+        "dense": 0.716
+      }
+    ],
+    "manual": [
+      {
+        "ref": "samsung_ww80t554dan#p59-1",
+        "title": "Samsung WW80T554DAN user manual",
+        "source": "org.downloadcenter.samsung.com",
+        "page": 59,
+        "origin": "manual",
+        "snippet": "English 59 Problem Action Excessive vibrations or makes noise. • Make sure the washing machine is installed on a level, solid floor that is not slippery. If the floor is not level, use the levelling feet to adjust the h…",
+        "text": "English 59 Problem Action Excessive vibrations or makes noise. • Make sure the washing machine is installed on a level, solid floor that is not slippery. If the floor is not level, use the levelling feet to adjust the height of the washing machine. • Make sure the shipping bolts are removed. • Make sure the washing machine is not in contact with any other object. • Make sure the laundry load is balanced. • The motor can cause noise during normal operation. • Overalls or clothes with metallic decorations can cause noise while being washed. This is normal. • Metal objects such as coins can cause noise. After washing, remove these objects from the drum or filter case. • Redistribute the load.",
+        "score": 0.0328,
+        "bm25": 25.106,
+        "dense": 0.609
+      },
+      {
+        "ref": "samsung_ww80t554dan#p39-2",
+        "title": "Samsung WW80T554DAN user manual",
+        "source": "org.downloadcenter.samsung.com",
+        "page": 39,
+        "origin": "manual",
+        "snippet": "remove the remaining detergent effectively. 4 4 Rinse+Spin • Featuring an additional rinse process after applying fabric softener to the laundry. Max Max Drain/Spin • For draining the water inside the drum and running a…",
+        "text": "remove the remaining detergent effectively. 4 4 Rinse+Spin • Featuring an additional rinse process after applying fabric softener to the laundry. Max Max Drain/Spin • For draining the water inside the drum and running an additional spin process to effectively remove moisture from laundry. Max Max Drum Clean+ (applicable models only) • Cleans the drum by removing dirt and bacteria from it. • Cleans the rubber door gasket by removing dirt from the gasket. • Perform once every 40 washes with no detergent or bleach applied. Notification message appears after every 40 washes. • Make sure the drum is empty. • Do not use any cleaning agents for cleaning the drum. - - Drum Clean (applicable models only) • Cleans the drum by removing dirt and bacteria from it. • Perform once every 40 washes with no detergent or bleach applied. Notification message appears after every 40 washes.",
+        "score": 0.0304,
+        "bm25": 8.903,
+        "dense": 0.396
+      },
+      {
+        "ref": "samsung_ww80t554dan#p40-2",
+        "title": "Samsung WW80T554DAN user manual",
+        "source": "org.downloadcenter.samsung.com",
+        "page": 40,
+        "origin": "manual",
+        "snippet": "in the main wash and an extra rinse cycle to ensure that no powder detergent remains. 3 3 Silent Wash • For reducing operating noise and vibration. 4 4 Mixed Load (applicable models only) • For mixed load consisting of…",
+        "text": "in the main wash and an extra rinse cycle to ensure that no powder detergent remains. 3 3 Silent Wash • For reducing operating noise and vibration. 4 4 Mixed Load (applicable models only) • For mixed load consisting of cotton and synthetic. 4 4 NOTE • Loading the household washing machine or the household washer-dryer up to the capacity indicated by the manufacturer for the respective cycles will contribute to energy and water savings. • The noise and remaining moisture content are influenced by the spinning speed: the higher the spinning speed in the spinning phase, the higher the noise and the lower the remaining moisture content. • The most efficient cycle in terms of energy consumption are generally those that perform at lower temperatures and longer duration. Untitled-19 40Untitled-19 40 2025-03-21 □□ 3:25:412025-03-21 □□ 3:25:41",
+        "score": 0.0302,
+        "bm25": 13.622,
+        "dense": 0.312
+      },
+      {
+        "ref": "samsung_ww80t554dan#p59-2",
+        "title": "Samsung WW80T554DAN user manual",
+        "source": "org.downloadcenter.samsung.com",
+        "page": 59,
+        "origin": "manual",
+        "snippet": "is normal. • Metal objects such as coins can cause noise. After washing, remove these objects from the drum or filter case. • Redistribute the load. If only one item of clothing needs washing, such as a bathrobe or pair…",
+        "text": "is normal. • Metal objects such as coins can cause noise. After washing, remove these objects from the drum or filter case. • Redistribute the load. If only one item of clothing needs washing, such as a bathrobe or pair of jeans, the final spin result might be unsatisfactory, and an “ Unbalanced laundry detected” check message will be shown in the display. Does not drain and/or spin. • Make sure the drain hose is straightened all the way to the drain system. If you encounter a drain problem, call for service. • Make sure the debris filter is not clogged. • Close the door and tap and hold . For your safety, the washing machine will not tumble or spin unless the door is closed. • Make sure the drain hose is not frozen or clogged. • Make sure the drain hose is connected to a drain system that is not clogged.",
+        "score": 0.0301,
+        "bm25": 12.167,
+        "dense": 0.329
+      }
+    ]
+  },
+  "final_retrieval": {
+    "query": "Grinding or rough metallic noise Noise mainly during the spin cycle Heavy vibration or shaking Unbalanced or overloaded drum Unbalanced or overloaded drum Worn suspension or shock absorbers",
+    "kb": [
+      {
+        "ref": "unbalanced_load#0",
+        "title": "Unbalanced and Overloaded Loads",
+        "source": "RepairMind prototype knowledge base (curated for evaluation)",
+        "page": null,
+        "origin": "kb",
+        "snippet": "An unbalanced load is the single most common cause of noise and vibration complaints, and it is not a fault in the machine at all. When heavy items such as towels, jeans or a bathmat clump together on one side of the dr…",
+        "text": "An unbalanced load is the single most common cause of noise and vibration complaints, and it is not a fault in the machine at all. When heavy items such as towels, jeans or a bathmat clump together on one side of the drum, the drum becomes eccentric. At spin speed that imbalance produces a large rotating force which the suspension cannot fully absorb.",
+        "score": 0.0328,
+        "bm25": 17.474,
+        "dense": 0.721
+      },
+      {
+        "ref": "suspension#2",
+        "title": "Suspension Springs and Shock Absorbers",
+        "source": "RepairMind prototype knowledge base (curated for evaluation)",
+        "page": null,
+        "origin": "kb",
+        "snippet": "Worn suspension and an unbalanced load produce very similar symptoms, which makes them hard to separate from a description alone. The useful discriminator is the empty run. An unbalanced load is quiet with an empty drum…",
+        "text": "Worn suspension and an unbalanced load produce very similar symptoms, which makes them hard to separate from a description alone. The useful discriminator is the empty run. An unbalanced load is quiet with an empty drum; worn dampers still let the drum move excessively, so some vibration usually remains. Pushing the drum down by hand with the machine off is another indicator: a healthy damper resists and returns slowly, while a worn one lets the drum bounce freely.",
+        "score": 0.0318,
+        "bm25": 15.815,
+        "dense": 0.657
+      },
+      {
+        "ref": "unbalanced_load#2",
+        "title": "Unbalanced and Overloaded Loads",
+        "source": "RepairMind prototype knowledge base (curated for evaluation)",
+        "page": null,
+        "origin": "kb",
+        "snippet": "The distinguishing test is simple. Run the machine empty. If the noise and vibration disappear with an empty drum, the load rather than the mechanism is responsible. Noise that persists on an empty run points instead at…",
+        "text": "The distinguishing test is simple. Run the machine empty. If the noise and vibration disappear with an empty drum, the load rather than the mechanism is responsible. Noise that persists on an empty run points instead at bearings, suspension or a trapped object.",
+        "score": 0.0317,
+        "bm25": 15.232,
+        "dense": 0.672
+      }
+    ],
+    "manual": [
+      {
+        "ref": "samsung_ww80t554dan#p59-1",
+        "title": "Samsung WW80T554DAN user manual",
+        "source": "org.downloadcenter.samsung.com",
+        "page": 59,
+        "origin": "manual",
+        "snippet": "English 59 Problem Action Excessive vibrations or makes noise. • Make sure the washing machine is installed on a level, solid floor that is not slippery. If the floor is not level, use the levelling feet to adjust the h…",
+        "text": "English 59 Problem Action Excessive vibrations or makes noise. • Make sure the washing machine is installed on a level, solid floor that is not slippery. If the floor is not level, use the levelling feet to adjust the height of the washing machine. • Make sure the shipping bolts are removed. • Make sure the washing machine is not in contact with any other object. • Make sure the laundry load is balanced. • The motor can cause noise during normal operation. • Overalls or clothes with metallic decorations can cause noise while being washed. This is normal. • Metal objects such as coins can cause noise. After washing, remove these objects from the drum or filter case. • Redistribute the load.",
+        "score": 0.0328,
+        "bm25": 26.514,
+        "dense": 0.631
+      },
+      {
+        "ref": "samsung_ww80t554dan#p59-2",
+        "title": "Samsung WW80T554DAN user manual",
+        "source": "org.downloadcenter.samsung.com",
+        "page": 59,
+        "origin": "manual",
+        "snippet": "is normal. • Metal objects such as coins can cause noise. After washing, remove these objects from the drum or filter case. • Redistribute the load. If only one item of clothing needs washing, such as a bathrobe or pair…",
+        "text": "is normal. • Metal objects such as coins can cause noise. After washing, remove these objects from the drum or filter case. • Redistribute the load. If only one item of clothing needs washing, such as a bathrobe or pair of jeans, the final spin result might be unsatisfactory, and an “ Unbalanced laundry detected” check message will be shown in the display. Does not drain and/or spin. • Make sure the drain hose is straightened all the way to the drain system. If you encounter a drain problem, call for service. • Make sure the debris filter is not clogged. • Close the door and tap and hold . For your safety, the washing machine will not tumble or spin unless the door is closed. • Make sure the drain hose is not frozen or clogged. • Make sure the drain hose is connected to a drain system that is not clogged.",
+        "score": 0.0313,
+        "bm25": 22.364,
+        "dense": 0.379
+      },
+      {
+        "ref": "samsung_ww80t554dan#p30-1",
+        "title": "Samsung WW80T554DAN user manual",
+        "source": "org.downloadcenter.samsung.com",
+        "page": 30,
+        "origin": "manual",
+        "snippet": "Before you start English30 STEP 5 Determine the load capacity Do not overload the washing machine. Overloading may cause the washing machine to not wash properly. For the load capacity for the type of clothing, see page…",
+        "text": "Before you start English30 STEP 5 Determine the load capacity Do not overload the washing machine. Overloading may cause the washing machine to not wash properly. For the load capacity for the type of clothing, see page 38. NOTE When washing bedding or bedding covers, the wash time may be lengthened or the spin efficiency may be reduced. For bedding or bedding covers, the recommended maximum spin cycle speed is 800 rpm, and the load capacity is 2.0 kg or less. CAUTION • Unbalanced laundry may reduce the spinning performance. • Make sure the laundry is fully inserted in the drum and not caught in the door. • Do not slam the door. Close the door gently. Otherwise, the door may not be closed properly. CAUTION Make sure the laundry is fully inserted in the drum and not caught in the door.",
+        "score": 0.0297,
+        "bm25": 15.79,
+        "dense": 0.332
+      },
+      {
+        "ref": "samsung_ww80t554dan#p21-1",
+        "title": "Samsung WW80T554DAN user manual",
+        "source": "org.downloadcenter.samsung.com",
+        "page": 21,
+        "origin": "manual",
+        "snippet": "English 21 STEP 3 Adjust the levelling feet 1. Gently slide the washing machine into position. Excessive force may damage the levelling feet. 2. Level the washing machine by manually adjusting the levelling feet. 3. Whe…",
+        "text": "English 21 STEP 3 Adjust the levelling feet 1. Gently slide the washing machine into position. Excessive force may damage the levelling feet. 2. Level the washing machine by manually adjusting the levelling feet. 3. When levelling is complete, tighten the nuts using the spanner. CAUTION When installing the product make sure the levelling feet is not pressing the power cord. CAUTION Make sure all the levelling feet are seating on the floor surface to avoid the washing machine from moving or generating noise due to vibration. Then, check if the washing machine is rocking. If the washing machine is not rocking, tighten the nuts. Untitled-19 21Untitled-19 21 2025-03-21 □□ 3:25:352025-03-21 □□ 3:25:35",
+        "score": 0.0295,
+        "bm25": 9.185,
+        "dense": 0.382
+      }
+    ]
+  },
+  "verification": {
+    "should_stop": true,
+    "reason": "budget_reached",
+    "message": "Question budget reached: 4 of 4 questions asked.",
+    "confident": false,
+    "top_fault": "unbalanced_load",
+    "top_probability": 0.6597,
+    "runner_up_fault": "suspension_shock_absorbers",
+    "runner_up_probability": 0.229,
+    "margin": 0.4307,
+    "best_remaining_gain": 0.1157,
+    "questions_asked": 4,
+    "thresholds": {
+      "confidence": 0.75,
+      "margin": 0.3,
+      "min_useful_gain": 0.05,
+      "question_budget": 4
+    }
+  },
+  "manual": {
+    "status": "exact",
+    "in_use": true,
+    "requested_model": "WW80T554DAN",
+    "message": "Found the exact manual for WW80T554DAN: Samsung WW80T554DAN user manual (76 pages, org.downloadcenter.samsung.com).",
+    "candidate": {
+      "id": "samsung_ww80t554dan",
+      "title": "Samsung WW80T554DAN user manual",
+      "brand": "Samsung",
+      "models": [
+        "WW80T554DAN",
+        "WW8*T******",
+        "WW8*T**4***"
+      ],
+      "source_url": "https://org.downloadcenter.samsung.com/downloadfile/ContentsFile.aspx?CDSite=UNI_UK&OriginYN=N&ModelType=N&ModelName=WW80T554DAN&CttFileID=10358930&CDCttType=UM&VPath=UM%2F202505%2F20250507165609769%2FOID41480_IB_U-PJT_WASHER-MD_SimpleUX_EN_250326.pdf",
+      "source_domain": "org.downloadcenter.samsung.com",
+      "pages": 76,
+      "chunks": 152,
+      "origin": "seed",
+      "added": "2026-10-28T22:10:41",
+      "matched_model": "WW80T554DAN",
+      "match": "exact"
+    }
+  },
+  "report": {
+    "confident": false,
+    "headline": "Insufficient evidence to distinguish between Unbalanced or overloaded drum and Worn suspension or shock absorbers",
+    "top_fault": {
+      "id": "unbalanced_load",
+      "name": "Unbalanced or overloaded drum",
+      "probability": 0.6597,
+      "severity": "low",
+      "repairability": "user-resolvable",
+      "next_step": "Pause the cycle, redistribute the laundry evenly around the drum, remove a few items if it is packed, and check the machine sits level on its feet."
+    },
+    "runner_up": {
+      "id": "suspension_shock_absorbers",
+      "name": "Worn suspension or shock absorbers",
+      "probability": 0.229
+    },
+    "ranked": [
+      {
+        "id": "unbalanced_load",
+        "name": "Unbalanced or overloaded drum",
+        "probability": 0.6597
+      },
+      {
+        "id": "suspension_shock_absorbers",
+        "name": "Worn suspension or shock absorbers",
+        "probability": 0.229
+      },
+      {
+        "id": "foreign_object",
+        "name": "Foreign object in drum or door seal",
+        "probability": 0.0409
+      },
+      {
+        "id": "motor_or_carbon_brushes",
+        "name": "Motor fault or worn carbon brushes",
+        "probability": 0.0351
+      },
+      {
+        "id": "drum_bearing",
+        "name": "Worn drum bearing",
+        "probability": 0.0255
+      },
+      {
+        "id": "drain_pump_blockage",
+        "name": "Drain pump blockage or worn pump",
+        "probability": 0.0098
+      }
+    ],
+    "explanation": "The evidence suggests the noise is likely caused by an unbalanced or overloaded drum rather than worn suspension, as the machine runs quietly when empty [KB: Unbalanced and Overloaded Loads]. Since rotating the drum by hand does not produce a grinding sound, mechanical faults like worn bearings are less likely. However, because the symptoms of an unbalanced load and worn suspension can be very similar, we cannot definitively rule out suspension issues without further professional inspection [KB: Suspension Springs and Shock Absorbers]. We recommend trying the simple load adjustments first to see if the problem resolves.",
+    "explanation_source": "llm",
+    "manual_steps": [
+      {
+        "text": "Ensure the washing machine is installed on a level, solid floor and use the levelling feet to adjust the height if necessary.",
+        "page": 59
+      },
+      {
+        "text": "Check that the laundry load is balanced and redistribute the items evenly around the drum.",
+        "page": 59
+      },
+      {
+        "text": "Verify that the machine is not overloaded, as overloading can cause excessive vibration and poor spin performance.",
+        "page": 30
+      },
+      {
+        "text": "Confirm that the shipping bolts have been removed from the back of the machine.",
+        "page": 59
+      },
+      {
+        "text": "Ensure the washing machine is not in contact with any other objects that could amplify vibration.",
+        "page": 59
+      }
+    ],
+    "manual_steps_note": "Steps taken from the official manual for WW80T554DAN.",
+    "removed_unsafe": [],
+    "sources": {
+      "kb": [
+        {
+          "ref": "unbalanced_load#0",
+          "title": "Unbalanced and Overloaded Loads",
+          "source": "RepairMind prototype knowledge base (curated for evaluation)",
+          "page": null,
+          "origin": "kb",
+          "snippet": "An unbalanced load is the single most common cause of noise and vibration complaints, and it is not a fault in the machine at all. When heavy items such as towels, jeans or a bathmat clump together on one side of the dr…",
+          "text": "An unbalanced load is the single most common cause of noise and vibration complaints, and it is not a fault in the machine at all. When heavy items such as towels, jeans or a bathmat clump together on one side of the drum, the drum becomes eccentric. At spin speed that imbalance produces a large rotating force which the suspension cannot fully absorb.",
+          "score": 0.0328,
+          "bm25": 17.474,
+          "dense": 0.721
+        },
+        {
+          "ref": "suspension#2",
+          "title": "Suspension Springs and Shock Absorbers",
+          "source": "RepairMind prototype knowledge base (curated for evaluation)",
+          "page": null,
+          "origin": "kb",
+          "snippet": "Worn suspension and an unbalanced load produce very similar symptoms, which makes them hard to separate from a description alone. The useful discriminator is the empty run. An unbalanced load is quiet with an empty drum…",
+          "text": "Worn suspension and an unbalanced load produce very similar symptoms, which makes them hard to separate from a description alone. The useful discriminator is the empty run. An unbalanced load is quiet with an empty drum; worn dampers still let the drum move excessively, so some vibration usually remains. Pushing the drum down by hand with the machine off is another indicator: a healthy damper resists and returns slowly, while a worn one lets the drum bounce freely.",
+          "score": 0.0318,
+          "bm25": 15.815,
+          "dense": 0.657
+        },
+        {
+          "ref": "unbalanced_load#2",
+          "title": "Unbalanced and Overloaded Loads",
+          "source": "RepairMind prototype knowledge base (curated for evaluation)",
+          "page": null,
+          "origin": "kb",
+          "snippet": "The distinguishing test is simple. Run the machine empty. If the noise and vibration disappear with an empty drum, the load rather than the mechanism is responsible. Noise that persists on an empty run points instead at…",
+          "text": "The distinguishing test is simple. Run the machine empty. If the noise and vibration disappear with an empty drum, the load rather than the mechanism is responsible. Noise that persists on an empty run points instead at bearings, suspension or a trapped object.",
+          "score": 0.0317,
+          "bm25": 15.232,
+          "dense": 0.672
+        }
+      ],
+      "manual": [
+        {
+          "ref": "samsung_ww80t554dan#p59-1",
+          "title": "Samsung WW80T554DAN user manual",
+          "source": "org.downloadcenter.samsung.com",
+          "page": 59,
+          "origin": "manual",
+          "snippet": "English 59 Problem Action Excessive vibrations or makes noise. • Make sure the washing machine is installed on a level, solid floor that is not slippery. If the floor is not level, use the levelling feet to adjust the h…",
+          "text": "English 59 Problem Action Excessive vibrations or makes noise. • Make sure the washing machine is installed on a level, solid floor that is not slippery. If the floor is not level, use the levelling feet to adjust the height of the washing machine. • Make sure the shipping bolts are removed. • Make sure the washing machine is not in contact with any other object. • Make sure the laundry load is balanced. • The motor can cause noise during normal operation. • Overalls or clothes with metallic decorations can cause noise while being washed. This is normal. • Metal objects such as coins can cause noise. After washing, remove these objects from the drum or filter case. • Redistribute the load.",
+          "score": 0.0328,
+          "bm25": 26.514,
+          "dense": 0.631
+        },
+        {
+          "ref": "samsung_ww80t554dan#p59-2",
+          "title": "Samsung WW80T554DAN user manual",
+          "source": "org.downloadcenter.samsung.com",
+          "page": 59,
+          "origin": "manual",
+          "snippet": "is normal. • Metal objects such as coins can cause noise. After washing, remove these objects from the drum or filter case. • Redistribute the load. If only one item of clothing needs washing, such as a bathrobe or pair…",
+          "text": "is normal. • Metal objects such as coins can cause noise. After washing, remove these objects from the drum or filter case. • Redistribute the load. If only one item of clothing needs washing, such as a bathrobe or pair of jeans, the final spin result might be unsatisfactory, and an “ Unbalanced laundry detected” check message will be shown in the display. Does not drain and/or spin. • Make sure the drain hose is straightened all the way to the drain system. If you encounter a drain problem, call for service. • Make sure the debris filter is not clogged. • Close the door and tap and hold . For your safety, the washing machine will not tumble or spin unless the door is closed. • Make sure the drain hose is not frozen or clogged. • Make sure the drain hose is connected to a drain system that is not clogged.",
+          "score": 0.0313,
+          "bm25": 22.364,
+          "dense": 0.379
+        },
+        {
+          "ref": "samsung_ww80t554dan#p30-1",
+          "title": "Samsung WW80T554DAN user manual",
+          "source": "org.downloadcenter.samsung.com",
+          "page": 30,
+          "origin": "manual",
+          "snippet": "Before you start English30 STEP 5 Determine the load capacity Do not overload the washing machine. Overloading may cause the washing machine to not wash properly. For the load capacity for the type of clothing, see page…",
+          "text": "Before you start English30 STEP 5 Determine the load capacity Do not overload the washing machine. Overloading may cause the washing machine to not wash properly. For the load capacity for the type of clothing, see page 38. NOTE When washing bedding or bedding covers, the wash time may be lengthened or the spin efficiency may be reduced. For bedding or bedding covers, the recommended maximum spin cycle speed is 800 rpm, and the load capacity is 2.0 kg or less. CAUTION • Unbalanced laundry may reduce the spinning performance. • Make sure the laundry is fully inserted in the drum and not caught in the door. • Do not slam the door. Close the door gently. Otherwise, the door may not be closed properly. CAUTION Make sure the laundry is fully inserted in the drum and not caught in the door.",
+          "score": 0.0297,
+          "bm25": 15.79,
+          "dense": 0.332
+        },
+        {
+          "ref": "samsung_ww80t554dan#p21-1",
+          "title": "Samsung WW80T554DAN user manual",
+          "source": "org.downloadcenter.samsung.com",
+          "page": 21,
+          "origin": "manual",
+          "snippet": "English 21 STEP 3 Adjust the levelling feet 1. Gently slide the washing machine into position. Excessive force may damage the levelling feet. 2. Level the washing machine by manually adjusting the levelling feet. 3. Whe…",
+          "text": "English 21 STEP 3 Adjust the levelling feet 1. Gently slide the washing machine into position. Excessive force may damage the levelling feet. 2. Level the washing machine by manually adjusting the levelling feet. 3. When levelling is complete, tighten the nuts using the spanner. CAUTION When installing the product make sure the levelling feet is not pressing the power cord. CAUTION Make sure all the levelling feet are seating on the floor surface to avoid the washing machine from moving or generating noise due to vibration. Then, check if the washing machine is rocking. If the washing machine is not rocking, tighten the nuts. Untitled-19 21Untitled-19 21 2025-03-21 □□ 3:25:352025-03-21 □□ 3:25:35",
+          "score": 0.0295,
+          "bm25": 9.185,
+          "dense": 0.382
+        }
+      ]
+    },
+    "uncertainty": {
+      "before": 2.5397,
+      "after": 1.4418,
+      "reduced": 1.0979,
+      "percent": 43.2
+    },
+    "stop_reason": "budget_reached",
+    "questions_asked": 4,
+    "saved_to": "",
+    "disclaimer": "Probabilities come from a hand-specified likelihood model and are not yet calibrated on real data. RepairMind is a diagnostic aid, not a replacement for a certified technician."
+  },
+  "events": [
+    {
+      "time": "00:07:20",
+      "stage": "OBSERVE",
+      "level": "info",
+      "message": "Device: Samsung washing machine (WW80T554DAN)"
+    },
+    {
+      "time": "00:07:20",
+      "stage": "OBSERVE",
+      "level": "info",
+      "message": "Manual agent started."
+    },
+    {
+      "time": "00:07:20",
+      "stage": "OBSERVE",
+      "level": "info",
+      "message": "Checking the local manual library…"
+    },
+    {
+      "time": "00:07:20",
+      "stage": "OBSERVE",
+      "level": "ok",
+      "message": "Exact manual already in library: Samsung WW80T554DAN user manual."
+    },
+    {
+      "time": "00:07:20",
+      "stage": "OBSERVE",
+      "level": "ok",
+      "message": "Using exact manual: Samsung WW80T554DAN user manual"
+    },
+    {
+      "time": "00:07:20",
+      "stage": "OBSERVE",
+      "level": "info",
+      "message": "LLM symptom extraction (qwen/qwen3.8-27b) - language: english."
+    },
+    {
+      "time": "00:07:20",
+      "stage": "OBSERVE",
+      "level": "ok",
+      "message": "Symptom [rule]: Grinding or rough metallic noise - \"grinding\""
+    },
+    {
+      "time": "00:07:20",
+      "stage": "OBSERVE",
+      "level": "ok",
+      "message": "Symptom [rule]: Noise mainly during the spin cycle - \"spin cycle\""
+    },
+    {
+      "time": "00:07:20",
+      "stage": "OBSERVE",
+      "level": "ok",
+      "message": "Symptom [rule]: Heavy vibration or shaking - \"vibrates\""
+    },
+    {
+      "time": "00:07:20",
+      "stage": "HYPOTHESIZE",
+      "level": "info",
+      "message": "Naive-Bayes update: leading hypothesis Worn drum bearing (0.569); entropy 1.723 bits."
+    },
+    {
+      "time": "00:07:21",
+      "stage": "RETRIEVE",
+      "level": "info",
+      "message": "BM25 + embeddings (RRF): 3 knowledge-base passages, 4 manual passages"
+    },
+    {
+      "time": "00:07:21",
+      "stage": "VERIFY",
+      "level": "info",
+      "message": "Continue: top probability 0.569 (margin 0.341); best remaining safe question offers 0.376 bits."
+    },
+    {
+      "time": "00:07:21",
+      "stage": "ASK",
+      "level": "info",
+      "message": "Q1: Can you see or feel any object between the drum and the door seal? (expected gain 0.376 bits)"
+    },
+    {
+      "time": "00:07:57",
+      "stage": "UPDATE",
+      "level": "info",
+      "message": "Answer: NO - entropy 1.723 -> 1.477 bits."
+    },
+    {
+      "time": "00:07:57",
+      "stage": "VERIFY",
+      "level": "info",
+      "message": "Continue: top probability 0.694 (margin 0.585); best remaining safe question offers 0.309 bits."
+    },
+    {
+      "time": "00:07:57",
+      "stage": "ASK",
+      "level": "info",
+      "message": "Q2: With the machine switched OFF and unplugged, does rotating the drum by hand produce a grinding or rough sound? (expected gain 0.309 bits)"
+    },
+    {
+      "time": "00:08:18",
+      "stage": "UPDATE",
+      "level": "info",
+      "message": "Answer: NO - entropy 1.477 -> 2.101 bits."
+    },
+    {
+      "time": "00:08:18",
+      "stage": "VERIFY",
+      "level": "info",
+      "message": "Continue: top probability 0.357 (margin 0.096); best remaining safe question offers 0.353 bits."
+    },
+    {
+      "time": "00:08:18",
+      "stage": "ASK",
+      "level": "info",
+      "message": "Q3: With the machine OFF, can you rock the drum up and down or in and out by a noticeable amount? (expected gain 0.353 bits)"
+    },
+    {
+      "time": "00:08:28",
+      "stage": "UPDATE",
+      "level": "info",
+      "message": "Answer: NO - entropy 2.101 -> 2.160 bits."
+    },
+    {
+      "time": "00:08:28",
+      "stage": "VERIFY",
+      "level": "info",
+      "message": "Continue: top probability 0.404 (margin 0.152); best remaining safe question offers 0.327 bits."
+    },
+    {
+      "time": "00:08:28",
+      "stage": "ASK",
+      "level": "info",
+      "message": "Q4: Does the noise go away when you run the machine completely empty? (expected gain 0.327 bits)"
+    },
+    {
+      "time": "00:08:31",
+      "stage": "UPDATE",
+      "level": "info",
+      "message": "Answer: YES - entropy 2.160 -> 1.442 bits."
+    },
+    {
+      "time": "00:08:31",
+      "stage": "VERIFY",
+      "level": "warn",
+      "message": "Question budget reached: 4 of 4 questions asked."
+    },
+    {
+      "time": "00:08:31",
+      "stage": "RETRIEVE",
+      "level": "info",
+      "message": "BM25 + embeddings (RRF): 3 knowledge-base passages, 4 manual passages"
+    },
+    {
+      "time": "00:08:32",
+      "stage": "DIAGNOSE",
+      "level": "warn",
+      "message": "Insufficient evidence to distinguish between Unbalanced or overloaded drum and Worn suspension or shock absorbers"
+    }
+  ],
+  "model_note": "PROTOTYPE LIKELIHOOD MODEL. All prior probabilities and conditional likelihoods below are hand-specified, expert-style estimates authored for this final-year prototype. They are NOT calibrated from real service data and must not be read as empirical failure rates. Calibration against curated real fault cases is planned future work.",
+  "disclaimer": "Probabilities come from a hand-specified likelihood model and are not yet calibrated on real data. RepairMind is a diagnostic aid, not a replacement for a certified technician."
+}

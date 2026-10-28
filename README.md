@@ -13,7 +13,8 @@ OBSERVE → HYPOTHESIZE → RETRIEVE → ASK → VERIFY → UPDATE → DIAGNOSE
 v1.0 turns the v0.1 terminal prototype into a working web application: user
 accounts, a Groq-powered LLM layer that reads complaints in any language, a **manual
 agent** that finds the user manual for the exact model on the web and grounds the
-diagnosis in it, rating-plate photo reading, hybrid retrieval, and a dashboard.
+diagnosis in it, rating-plate photo reading, hybrid retrieval, and a landing page that
+explains the method and shows the evaluation results.
 
 ## Design principle: the LLM reads, the Bayesian engine decides
 
@@ -172,7 +173,7 @@ Recall by category, rules → LLM: paraphrase 0% → 82%, typos 23% → 100%, Hi
 scripted answers come from the same likelihood model and carry most cases to the right
 fault either way; the extractor's value shows up as fewer questions and a better
 starting point. Results are written to `outputs/scenario_results.json` and shown on the
-dashboard. These are test cases written by the author, not field data.
+landing page's Proof section. These are test cases written by the author, not field data.
 
 ## Limitations and future work
 
