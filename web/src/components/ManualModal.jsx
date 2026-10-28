@@ -89,11 +89,15 @@ export default function ManualModal({ session, busy, onDecision, onUpload }) {
               )}
             </dl>
 
-            <p className="modal-note">Same-series models usually share a manual. Without one, RepairMind uses generic knowledge.</p>
+            <p className="modal-note">Same-series models usually share a manual. You can also upload the exact one, or continue with generic knowledge.</p>
 
             <div className="modal-actions">
               <button type="button" className="btn btn-primary" disabled={disabled} onClick={() => onDecision(true)} data-autofocus>
                 Use this manual
+              </button>
+              <button type="button" className="btn" disabled={disabled} onClick={() => fileRef.current?.click()}>
+                <Icon name="upload" size={16} />
+                Upload the right manual
               </button>
               <button type="button" className="btn" disabled={disabled} onClick={() => onDecision(false)}>
                 Continue without manual
@@ -121,13 +125,14 @@ export default function ManualModal({ session, busy, onDecision, onUpload }) {
                 <Icon name="upload" size={16} />
                 Upload manual PDF
               </button>
-              <input ref={fileRef} type="file" accept="application/pdf,.pdf" hidden onChange={pickFile} />
               <button type="button" className="btn" disabled={disabled} onClick={() => onDecision(false)}>
                 Continue without manual
               </button>
             </div>
           </>
         )}
+
+        <input ref={fileRef} type="file" accept="application/pdf,.pdf" hidden onChange={pickFile} />
 
         {busy && (
           <div className="modal-busy" role="status">

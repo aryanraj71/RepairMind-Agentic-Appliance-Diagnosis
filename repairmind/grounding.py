@@ -168,6 +168,63 @@ def write_report(ctx: dict, kb_passages: List[dict], manual_passages: List[dict]
 
 
 # --------------------------------------------------------------------------- #
+# Problems outside the fault model: guided troubleshooting from the manual
+# --------------------------------------------------------------------------- #
+
+def extract_manual_issues(description: str, area_label: str, passages: List[dict]) -> List[dict]:
+    """Troubleshooting entries in the manual that match a complaint the fault model can't diagnose.
+
+    Returns up to 3 issues: [{issue, page, checks: [{question, if_yes, if_no}]}]. Everything must
+    come from the manual excerpts (the LLM only restructures the manual's own troubleshooting
+    table into yes/no checks); unsafe checks are dropped, and issues without checks are skipped.
+    """
+    if not passages or not llm.available():
+        return []
+    pages = {p.get("page") for p in passages if p.get("page")}
+    system = (
+        "You read excerpts from a washing machine's user manual. Find the manual's troubleshooting "
+        "entries that genuinely match the user's problem (at most 3; none if nothing matches).\n"
+        "For each entry return:\n"
+        "- issue: the problem as the manual describes it, rewritten as one short sentence a user "
+        "can recognise (e.g. 'The door won't close, or the display says the door is open').\n"
+        "- page: the page number it is on.\n"
+        "- checks: 1-4 yes/no questions a user can safely answer, built ONLY from the causes and "
+        "actions the manual lists for that entry. For each, 'if_yes' and 'if_no' give the manual's "
+        "instruction for that answer (empty string when nothing needs doing).\n"
+        "Never invent causes or actions that are not in the excerpts. Never ask the user to open "
+        "panels or touch the motor, wiring, door-lock internals, heater or control board.\n"
+        'Return JSON: {"issues": [{"issue": "...", "page": int, "checks": '
+        '[{"question": "...", "if_yes": "...", "if_no": "..."}]}]}')
+    user = (f"User's problem: {description}\nProblem area: {area_label}\n\n"
+            f"MANUAL excerpts:\n{format_passages(passages)}")
+    try:
+        data = llm.chat_json(system, user, max_tokens=1200, temperature=0.1)
+    except Exception:
+        return []
+
+    issues = []
+    for item in (data.get("issues") or [])[:3]:
+        if not isinstance(item, dict) or not str(item.get("issue", "")).strip():
+            continue
+        checks = []
+        for chk in item.get("checks") or []:
+            if not isinstance(chk, dict):
+                continue
+            question = str(chk.get("question", "")).strip()
+            if_yes = str(chk.get("if_yes", "") or "").strip()
+            if_no = str(chk.get("if_no", "") or "").strip()
+            if not question or any(is_unsafe(t) for t in (question, if_yes, if_no)):
+                continue
+            checks.append({"question": question, "if_yes": if_yes, "if_no": if_no})
+        if not checks:
+            continue
+        page = item.get("page")
+        issues.append({"issue": str(item["issue"]).strip(), "page": page if page in pages else None,
+                       "checks": checks[:4]})
+    return issues
+
+
+# --------------------------------------------------------------------------- #
 # Ask the manual
 # --------------------------------------------------------------------------- #
 

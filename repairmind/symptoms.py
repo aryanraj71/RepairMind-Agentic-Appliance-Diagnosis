@@ -122,11 +122,46 @@ Rules:
 - "confidence" is 0.0-1.0: how clearly the words state that symptom.
 - Also list any appliance display error codes the user mentions (e.g. "4C", "OE", "E21"), exactly as written.
 
+- "problem_area" is the MAIN problem the user describes, one of:
+  noise_vibration, drainage, burning_smell, door, power, water_supply, leak, heating, display_error, other.
+  (door = door won't close/open/lock; power = won't switch on or start; water_supply = won't fill;
+  leak = water on the floor; heating = water not heating. Use "other" for vague complaints.)
+
 Return JSON only:
 {"symptoms": [{"tag": "...", "evidence": "...", "confidence": 0.0}],
  "error_codes": ["..."],
+ "problem_area": "...",
  "language": "english | hindi | hinglish | other",
  "normalized_complaint": "the complaint restated in plain English"}"""
+
+# Problem areas the fault model covers, and ones it does not (yet). Vague complaints
+# ("other") stay in scope so the questions can narrow them down.
+IN_SCOPE_AREAS = {"noise_vibration", "drainage", "burning_smell", "other", "display_error", ""}
+OUT_OF_SCOPE_AREAS = {
+    "door": "the door not closing, opening or locking",
+    "power": "the machine not switching on or starting",
+    "water_supply": "the machine not filling with water",
+    "leak": "water leaking from the machine",
+    "heating": "the water not heating",
+}
+# Keyword fallback when the LLM is unavailable (English + common Hinglish).
+AREA_RULES = {
+    "door": ["door", "latch", "hinge", "darwaza", "darwaja", "दरवाज"],
+    "power": ["won't turn on", "wont turn on", "not turning on", "doesn't turn on", "no power",
+              "won't start", "wont start", "not starting", "doesn't start", "chalu nahi"],
+    "water_supply": ["not filling", "won't fill", "wont fill", "doesn't fill", "no water coming",
+                     "water not coming", "not taking water", "paani nahi aa"],
+    "leak": ["leak", "leaking", "water on the floor", "puddle"],
+    "heating": ["not heating", "doesn't heat", "won't heat", "wont heat", "water is cold"],
+}
+
+
+def detect_problem_area(description: str) -> str:
+    text = " " + (description or "").lower() + " "
+    for area, phrases in AREA_RULES.items():
+        if any(phrase in text for phrase in phrases):
+            return area
+    return ""
 
 
 def detect_error_codes(description: str) -> List[str]:
@@ -164,7 +199,9 @@ def extract_symptoms_llm(description: str, symptom_names: Dict[str, str]) -> dic
         symptoms.append({"tag": tag, "phrase": str(item.get("evidence", "")).strip(),
                          "confidence": round(max(0.0, min(1.0, confidence)), 2)})
     codes = [str(c).strip().upper() for c in (data.get("error_codes") or []) if str(c).strip()]
+    area = str(data.get("problem_area", "") or "").strip().lower()
     return {"symptoms": symptoms, "error_codes": codes,
+            "problem_area": area if area in IN_SCOPE_AREAS or area in OUT_OF_SCOPE_AREAS else "other",
             "language": str(data.get("language", "")),
             "normalized_complaint": str(data.get("normalized_complaint", ""))}
 
@@ -173,7 +210,8 @@ def extract_hybrid(description: str, symptom_names: Dict[str, str], use_llm: boo
     """Rules first (fully auditable), then the LLM adds what the rules missed.
 
     Returns {"symptoms": [{tag, name, phrase, source, confidence, note}],
-             "error_codes": [...], "language": str, "llm_used": bool, "llm_error": str}.
+             "error_codes": [...], "problem_area": str, "language": str,
+             "llm_used": bool, "llm_error": str}.
     """
     from . import llm
 
@@ -184,6 +222,7 @@ def extract_hybrid(description: str, symptom_names: Dict[str, str], use_llm: boo
 
     codes = detect_error_codes(description)
     result = {"symptoms": entries, "error_codes": codes, "language": "",
+              "problem_area": detect_problem_area(description),
               "llm_used": False, "llm_error": ""}
 
     if not (use_llm and llm.available()):
@@ -196,6 +235,7 @@ def extract_hybrid(description: str, symptom_names: Dict[str, str], use_llm: boo
 
     result["llm_used"] = True
     result["language"] = extracted["language"]
+    result["problem_area"] = extracted["problem_area"] or result["problem_area"]
     known = {e["tag"] for e in entries}
     for item in extracted["symptoms"]:
         if item["tag"] in known:

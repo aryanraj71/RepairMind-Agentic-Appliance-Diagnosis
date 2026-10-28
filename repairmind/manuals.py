@@ -142,15 +142,22 @@ def match_level(requested: str, manual_models: Sequence[str]) -> Tuple[Optional[
     req = canonical_model(requested)
     if not req or req in ("UNKNOWN", "NA", "NONE"):
         return None, ""
-    for candidate in manual_models:
-        if canonical_model(candidate) == req or _wildcard_matches(candidate, req):
+    # Exact only when the manual prints this model number itself. A series pattern such
+    # as "WW8*T******" covering it is a weaker claim, so the user gets to decide.
+    literal = [c for c in manual_models if "*" not in c]
+    for candidate in literal:
+        if canonical_model(candidate) == req:
             return "exact", candidate
     req_series = model_series(req)
-    similar = [c for c in manual_models
-               if "*" not in c and req_series and model_series(c) == req_series]
+    similar = [c for c in literal if req_series and model_series(c) == req_series]
     if similar:
         best = max(similar, key=lambda c: (_common_prefix(canonical_model(c), req), len(c)))
         return "similar", best
+    if any("*" in c and _wildcard_matches(c, req) for c in manual_models):
+        # Name a real model from the manual in the pop-up rather than the raw pattern.
+        if literal:
+            return "similar", max(literal, key=lambda c: _common_prefix(canonical_model(c), req))
+        return "similar", next(c for c in manual_models if "*" in c and _wildcard_matches(c, req))
     return None, ""
 
 
@@ -724,11 +731,12 @@ def _find_manual(brand: str, model: str, log: LogFn) -> ManualLookup:
         log(f"Exact manual already in library: {record.title}.", "ok")
         return ManualLookup("exact", record, matched, _lookup_message("exact", brand, model, record, matched))
     if level == "similar":
-        log(f"Library has a similar-model manual ({matched}); looking for an exact one.", "info")
-    else:
-        log("No matching manual in the library.", "info")
+        # Ask the user right away instead of making them wait for a slow web search.
+        log(f"Similar-model manual in the library: {record.title} ({matched}).", "warn")
+        return ManualLookup("similar", record, matched, _lookup_message("similar", brand, model, record, matched))
+    log("No matching manual in the library.", "info")
 
-    best_similar = (record, matched) if level == "similar" else None
+    best_similar = None
 
     def finish() -> ManualLookup:
         if best_similar:

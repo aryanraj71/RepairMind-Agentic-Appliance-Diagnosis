@@ -217,6 +217,24 @@ def manual_decision(session_id: str, body: DecisionBody, user: dict = Depends(cu
     return session.to_dict()
 
 
+class GuideConfirmBody(BaseModel):
+    issue: Optional[int] = None      # index of the manual problem, or null for "none of these"
+
+
+@app.post("/api/sessions/{session_id}/guide/confirm")
+def guide_confirm(session_id: str, body: GuideConfirmBody, user: dict = Depends(current_user)):
+    session = _session(session_id, user)
+    session.guide_confirm(body.issue)
+    return session.to_dict()
+
+
+@app.post("/api/sessions/{session_id}/guide/answer")
+def guide_answer(session_id: str, body: AnswerBody, user: dict = Depends(current_user)):
+    session = _session(session_id, user)
+    session.guide_answer(body.answer)
+    return session.to_dict()
+
+
 @app.post("/api/sessions/{session_id}/cancel")
 def cancel_session(session_id: str, user: dict = Depends(current_user)):
     session = _session(session_id, user)
@@ -278,13 +296,16 @@ def _summary_row(data: dict) -> dict:
     manual_status = manual.get("status", "none")
     if manual_status in ("similar", "exact", "uploaded") and not manual.get("in_use"):
         manual_status = "declined"
+    report = data.get("report") or {}
+    out_of_scope = bool(report.get("out_of_scope"))
     return {
         "session_id": data.get("session_id"),
         "timestamp": data.get("timestamp"),
         "device_label": label,
         "description": data.get("description", ""),
-        "top_fault": names.get(top_id, top_id),
-        "top_probability": round(top_p, 4),
+        "top_fault": "Outside the diagnostic model" if out_of_scope else names.get(top_id, top_id),
+        "top_probability": None if out_of_scope else round(top_p, 4),
+        "out_of_scope": out_of_scope,
         "confident": bool((data.get("verification") or {}).get("confident")),
         "questions": len(data.get("qa_history") or []),
         "entropy_reduced": round((data.get("entropy_initial") or 0) - (data.get("entropy_final") or 0), 4),

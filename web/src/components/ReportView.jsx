@@ -112,6 +112,93 @@ export default function ReportView({ session, onNew, side }) {
   // there to keep both columns about the same height.
   const uncertaintyLeft = steps.length === 0 && removed.length === 0;
 
+  const actionsCard = (
+    <Card title="Report">
+      <div className="report-actions">
+        <button
+          type="button"
+          className="btn btn-primary"
+          disabled={pdfBusy}
+          onClick={async () => {
+            setPdfBusy(true);
+            try {
+              await downloadReportPdf(session.id);
+            } catch (err) {
+              if (err.status !== 401) notify(err.message);
+            } finally {
+              setPdfBusy(false);
+            }
+          }}
+        >
+          <Icon name="download" size={16} />
+          {pdfBusy ? 'Preparing PDF…' : 'Download PDF report'}
+        </button>
+        <button type="button" className="btn" onClick={onNew}>
+          <Icon name="plus" size={16} />
+          New diagnosis
+        </button>
+      </div>
+    </Card>
+  );
+
+  if (r.out_of_scope) {
+    // A problem outside the fault model, handled with the manual's own troubleshooting:
+    // either the user's checks fixed it, or they are pointed to customer care.
+    const solved = r.guide_outcome === 'resolved';
+    const device = session.device || {};
+    return (
+      <div className="report">
+        <section className={`verdict ${solved ? 'verdict-ok' : 'verdict-caution'}`} aria-labelledby="verdict-title">
+          <span className="verdict-icon">
+            <Icon name={solved ? 'check' : 'alert'} size={20} />
+          </span>
+          <div className="verdict-body">
+            <p className="eyebrow">{solved ? 'Fixed with your manual' : 'Needs customer care'}</p>
+            <h2 id="verdict-title" className="verdict-title">
+              {r.headline}
+            </h2>
+            <p className="verdict-text">{r.explanation}</p>
+          </div>
+        </section>
+
+        <div className="report-grid">
+          <div className="col">
+            {!solved && (
+              <Card title="When you contact them, have ready">
+                <ul className="call-list">
+                  <li>
+                    Model number: <strong>{device.model_known ? device.model : 'from the label inside the door or on the back'}</strong>
+                  </li>
+                  <li>Your description: “{session.description}”</li>
+                  {steps.length > 0 && <li>The checks you already did (below)</li>}
+                  <li>The purchase date or invoice, if it may still be under warranty</li>
+                </ul>
+              </Card>
+            )}
+            {steps.length > 0 && (
+              <Card title="What you checked" subtitle={r.guide_issue || undefined}>
+                <ol className="steps">
+                  {steps.map((st, i) => (
+                    <li key={i}>
+                      <span>{st.text}</span>
+                      {st.page != null && <span className="cite">p. {st.page}</span>}
+                    </li>
+                  ))}
+                </ol>
+              </Card>
+            )}
+            <CompactSources sources={r.sources} />
+            {r.disclaimer && <p className="disclaimer">{r.disclaimer}</p>}
+          </div>
+          <div className="col">
+            {actionsCard}
+            {side}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="report">
       <section className={`verdict ${r.confident ? 'verdict-ok' : 'verdict-caution'}`} aria-labelledby="verdict-title">
@@ -260,32 +347,7 @@ export default function ReportView({ session, onNew, side }) {
         </div>
 
         <div className="col">
-          <Card title="Report">
-            <div className="report-actions">
-              <button
-                type="button"
-                className="btn btn-primary"
-                disabled={pdfBusy}
-                onClick={async () => {
-                  setPdfBusy(true);
-                  try {
-                    await downloadReportPdf(session.id);
-                  } catch (err) {
-                    if (err.status !== 401) notify(err.message);
-                  } finally {
-                    setPdfBusy(false);
-                  }
-                }}
-              >
-                <Icon name="download" size={16} />
-                {pdfBusy ? 'Preparing PDF…' : 'Download PDF report'}
-              </button>
-              <button type="button" className="btn" onClick={onNew}>
-                <Icon name="plus" size={16} />
-                New diagnosis
-              </button>
-            </div>
-          </Card>
+          {actionsCard}
           <Card title="Hypotheses considered">
             <BeliefBars beliefs={ranked} names={names} showThreshold={false} />
           </Card>

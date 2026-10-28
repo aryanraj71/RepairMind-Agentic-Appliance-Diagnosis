@@ -15,11 +15,12 @@ import BeliefPanel from './BeliefPanel.jsx';
 import VerifierCard from './VerifierCard.jsx';
 import EvidenceCard from './EvidenceCard.jsx';
 import ChatBox from './ChatBox.jsx';
+import GuideView from './GuideView.jsx';
 import ReportView from './ReportView.jsx';
 import { ErrorState } from './States.jsx';
 
 // Stages where the backend is waiting on the user; anything else means "still working".
-const SETTLED = new Set(['manual_decision', 'asking', 'done', 'error', 'cancelled']);
+const SETTLED = new Set(['manual_decision', 'asking', 'guide', 'done', 'error', 'cancelled']);
 const POLL_MS = 800;
 
 function SessionBar({ session, onNew }) {
@@ -156,6 +157,37 @@ export default function DiagnoseView({ status, active, onSessionDone }) {
             onUpload={(file) => act('Reading and indexing the manual…', (id) => api.manualUpload(id, file))}
           />
         )}
+      </div>
+    );
+  }
+
+  if (stage === 'guide') {
+    const area = session.guide?.area_label;
+    return (
+      <div className="page">
+        {bar}
+        <ManualBanner manual={session.manual} />
+        <div className="diag-grid">
+          <div className="col">
+            <div className="inline-alert inline-alert-info">
+              <Icon name="info" size={16} />
+              <span>
+                {area ? `${area[0].toUpperCase()}${area.slice(1)} is` : 'This problem is'} outside RepairMind's diagnostic
+                model, so these checks come straight from your manual.
+              </span>
+            </div>
+            <GuideView
+              guide={session.guide}
+              busy={busy}
+              onConfirm={(issue) => act('Opening the checks…', (id) => api.guideConfirm(id, issue))}
+              onAnswer={(answer) => act('Saving your answer…', (id) => api.guideAnswer(id, answer))}
+            />
+          </div>
+          <div className="col">
+            <ChatBox session={session} onSession={setSession} />
+            <AgentTrace events={session.events} />
+          </div>
+        </div>
       </div>
     );
   }

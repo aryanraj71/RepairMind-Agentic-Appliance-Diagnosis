@@ -69,7 +69,7 @@ function SessionsTable({ sessions }) {
                 {truncate(s.description, 56)}
               </td>
               <td>{s.top_fault || '—'}</td>
-              <td className="num">{num(s.top_probability)}</td>
+              <td className="num">{s.top_probability == null ? '—' : num(s.top_probability)}</td>
               <td>
                 {s.confident ? (
                   <span className="badge badge-ok">

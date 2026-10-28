@@ -117,7 +117,9 @@ def build_pdf(data: dict) -> bytes:
     manual = data.get("manual") or {}
     fault_names = data.get("fault_names") or {}
     final = data.get("final_beliefs") or {}
-    ranked = report.get("ranked") or [
+    out_of_scope = bool(report.get("out_of_scope"))
+    # The fault model's hypotheses say nothing about an out-of-scope problem, so none are listed.
+    ranked = [] if out_of_scope else report.get("ranked") or [
         {"id": f, "name": fault_names.get(f, f), "probability": p}
         for f, p in sorted(final.items(), key=lambda kv: kv[1], reverse=True)]
     top = report.get("top_fault") or (ranked[0] if ranked else {})
@@ -162,7 +164,16 @@ def build_pdf(data: dict) -> bytes:
     story += [info, Spacer(1, 12)]
 
     # ---- verdict ------------------------------------------------------------------
-    if confident:
+    if report.get("out_of_scope"):
+        # Guided troubleshooting from the manual: fixed, or hand over to customer care.
+        solved = report.get("guide_outcome") == "resolved"
+        tone = OK if solved else WARN
+        verdict = [Paragraph("FIXED WITH YOUR MANUAL" if solved else "NEEDS CUSTOMER CARE",
+                             style("vk", 8.5, 12, font=bold, color=tone)),
+                   Paragraph(escape(report.get("headline", "")), style("vt", 13, 18, font=bold)),
+                   Paragraph(escape(report.get("explanation", "")), style("vr", 9.5, 14, color=INK_2))]
+        fill, edge = (OK_BG, OK) if solved else (WARN_BG, WARN)
+    elif confident:
         verdict = [Paragraph("MOST LIKELY ISSUE", style("vk", 8.5, 12, font=bold, color=OK)),
                    Paragraph(f"{escape(top.get('name', ''))} "
                              f"<font color='#067647'>{_pct(top.get('probability', 0))} likely</font>",
@@ -198,8 +209,9 @@ def build_pdf(data: dict) -> bytes:
         story += [KeepTogether([Paragraph("What to do", h2), todo]), Spacer(1, 8)]
 
     # ---- explanation ----------------------------------------------------------------
-    if report.get("explanation"):
-        story += [KeepTogether([Paragraph("Why we think so", h2), Paragraph(_rich(report["explanation"]), body)]),
+    if report.get("explanation") and not report.get("out_of_scope"):   # out-of-scope text is in the box
+        heading = "Why we think so"
+        story += [KeepTogether([Paragraph(heading, h2), Paragraph(_rich(report["explanation"]), body)]),
                   Spacer(1, 10)]
 
     # ---- steps from the manual ---------------------------------------------------------
@@ -215,8 +227,9 @@ def build_pdf(data: dict) -> bytes:
                                  ("LINEBELOW", (0, 0), (-1, -2), 0.5, LINE),
                                  ("LEFTPADDING", (0, 0), (-1, -1), 0),
                                  ("TOPPADDING", (0, 0), (-1, -1), 5), ("BOTTOMPADDING", (0, 0), (-1, -1), 5)]))
-        block = [Paragraph("Steps from your manual", h2), tbl]
-        if report.get("manual_steps_note"):
+        block = [Paragraph("What you checked" if report.get("out_of_scope")
+                           else "Steps from your manual", h2), tbl]
+        if report.get("manual_steps_note") and not out_of_scope:
             block.append(Paragraph(escape(report["manual_steps_note"]), small))
         story += [KeepTogether(block), Spacer(1, 10)]
 
@@ -280,15 +293,26 @@ def build_pdf(data: dict) -> bytes:
     before = unc.get("before", data.get("entropy_initial", 0)) or 0
     after = unc.get("after", data.get("entropy_final", 0)) or 0
     stop = str(report.get("stop_reason") or (data.get("verification") or {}).get("reason") or "").replace("_", " ")
-    tech = Table([
-        [Paragraph("Uncertainty", label), Paragraph(f"{before:.2f} → {after:.2f} bits "
-                                                    f"({unc.get('percent', 0):.0f}% removed)", cell),
-         Paragraph("Questions asked", label), Paragraph(str(len(data.get("qa_history") or [])), cell)],
-        [Paragraph("Why it stopped", label), Paragraph(escape(stop.capitalize()), cell),
-         Paragraph("Explanation by", label),
-         Paragraph("Language model, from the evidence" if report.get("explanation_source") == "llm"
-                   else "Template", cell)],
-    ], colWidths=[28 * mm, CONTENT_W / 2 - 28 * mm, 30 * mm, CONTENT_W / 2 - 30 * mm])
+    if out_of_scope:
+        # Guided troubleshooting has no probabilities; describe what actually happened instead.
+        problem = str(report.get("problem_label") or "this problem")
+        rows = [
+            [Paragraph("Problem area", label), Paragraph(escape(problem[0].upper() + problem[1:]), cell),
+             Paragraph("Checks answered", label), Paragraph(str(len(report.get("manual_steps") or [])), cell)],
+            [Paragraph("Handled by", label), Paragraph("Your manual's troubleshooting table", cell),
+             Paragraph("Why", label), Paragraph("Outside the diagnostic model (noise, vibration, drainage)", cell)],
+        ]
+    else:
+        rows = [
+            [Paragraph("Uncertainty", label), Paragraph(f"{before:.2f} → {after:.2f} bits "
+                                                        f"({unc.get('percent', 0):.0f}% removed)", cell),
+             Paragraph("Questions asked", label), Paragraph(str(len(data.get("qa_history") or [])), cell)],
+            [Paragraph("Why it stopped", label), Paragraph(escape(stop.capitalize()), cell),
+             Paragraph("Explanation by", label),
+             Paragraph("Language model, from the evidence" if report.get("explanation_source") == "llm"
+                       else "Template", cell)],
+        ]
+    tech = Table(rows, colWidths=[28 * mm, CONTENT_W / 2 - 28 * mm, 30 * mm, CONTENT_W / 2 - 30 * mm])
     tech.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), SURFACE),
                               ("VALIGN", (0, 0), (-1, -1), "TOP"),
                               ("LEFTPADDING", (0, 0), (-1, -1), 8), ("TOPPADDING", (0, 0), (-1, -1), 6),

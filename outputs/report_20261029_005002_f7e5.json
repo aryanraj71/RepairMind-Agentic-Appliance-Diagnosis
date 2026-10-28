@@ -1,0 +1,681 @@
+{
+  "session_id": "20261029_005002_f7e5",
+  "timestamp": "2026-10-29T00:50:02",
+  "tool": "RepairMind AI v1.0.0 (web)",
+  "user_id": 1,
+  "device": {
+    "device_type": "washing machine",
+    "brand": "Samsung",
+    "model": "WW80T554XAN",
+    "model_known": true,
+    "label": "Samsung washing machine (WW80T554XAN)"
+  },
+  "description": "Washing machine door is not getting closed",
+  "language": "english",
+  "symptom_matches": [],
+  "symptoms": [],
+  "error_codes": [],
+  "symptom_names": {
+    "grinding_noise": "Grinding or rough metallic noise",
+    "noise_during_spin": "Noise mainly during the spin cycle",
+    "noise_during_drain": "Noise mainly while draining water",
+    "high_vibration": "Heavy vibration or shaking",
+    "machine_walks": "Machine moves across the floor",
+    "water_not_draining": "Water left standing in the drum",
+    "burning_smell": "Burning or hot electrical smell",
+    "rattling_noise": "Rattling or clattering noise",
+    "humming_noise": "Humming or buzzing noise",
+    "noise_when_empty": "Noise still present with an empty drum"
+  },
+  "fault_names": {
+    "drum_bearing": "Worn drum bearing",
+    "foreign_object": "Foreign object in drum or door seal",
+    "drain_pump_blockage": "Drain pump blockage or worn pump",
+    "motor_or_carbon_brushes": "Motor fault or worn carbon brushes",
+    "unbalanced_load": "Unbalanced or overloaded drum",
+    "suspension_shock_absorbers": "Worn suspension or shock absorbers"
+  },
+  "fault_catalogue": {
+    "drum_bearing": {
+      "name": "Worn drum bearing",
+      "prior": 0.2,
+      "severity": "high",
+      "repairability": "likely repairable - professional recommended",
+      "next_step": "Stop using the spin cycle and book a technician. A failing bearing can damage the outer drum and shaft if the machine keeps running."
+    },
+    "foreign_object": {
+      "name": "Foreign object in drum or door seal",
+      "prior": 0.18,
+      "severity": "low",
+      "repairability": "user-resolvable",
+      "next_step": "Switch off and unplug the machine, then check the door seal folds and the drum for coins, wire clips or buttons and remove anything you find."
+    },
+    "drain_pump_blockage": {
+      "name": "Drain pump blockage or worn pump",
+      "prior": 0.17,
+      "severity": "medium",
+      "repairability": "user-resolvable with care",
+      "next_step": "Switch off and unplug, place a towel and a shallow tray under the filter flap, then open and clean the drain pump filter following the owner's manual."
+    },
+    "motor_or_carbon_brushes": {
+      "name": "Motor fault or worn carbon brushes",
+      "prior": 0.1,
+      "severity": "high",
+      "repairability": "likely repairable - professional recommended",
+      "next_step": "Stop running the machine and arrange a technician inspection. Do not open the motor housing yourself."
+    },
+    "unbalanced_load": {
+      "name": "Unbalanced or overloaded drum",
+      "prior": 0.22,
+      "severity": "low",
+      "repairability": "user-resolvable",
+      "next_step": "Pause the cycle, redistribute the laundry evenly around the drum, remove a few items if it is packed, and check the machine sits level on its feet."
+    },
+    "suspension_shock_absorbers": {
+      "name": "Worn suspension or shock absorbers",
+      "prior": 0.13,
+      "severity": "medium",
+      "repairability": "likely repairable - professional recommended",
+      "next_step": "Reduce load sizes and avoid the highest spin speeds, and have the damper and spring assembly inspected by a technician."
+    }
+  },
+  "belief_history": [
+    {
+      "step": "prior",
+      "detail": "fault-model priors",
+      "beliefs": {
+        "drum_bearing": 0.2,
+        "foreign_object": 0.18,
+        "drain_pump_blockage": 0.17,
+        "motor_or_carbon_brushes": 0.1,
+        "unbalanced_load": 0.22,
+        "suspension_shock_absorbers": 0.13
+      },
+      "entropy": 2.5396904585777946
+    },
+    {
+      "step": "question_1",
+      "detail": "q_drum_rotate = no",
+      "beliefs": {
+        "drum_bearing": 0.0582835494681626,
+        "foreign_object": 0.10491038904269269,
+        "drain_pump_blockage": 0.23531983097770653,
+        "motor_or_carbon_brushes": 0.12385254261984556,
+        "unbalanced_load": 0.3109427364126475,
+        "suspension_shock_absorbers": 0.16669095147894505
+      },
+      "entropy": 2.39952658756067
+    },
+    {
+      "step": "question_2",
+      "detail": "q_drain_only = yes",
+      "beliefs": {
+        "drum_bearing": 0.012343774108933806,
+        "foreign_object": 0.06665638018824255,
+        "drain_pump_blockage": 0.8472457954019441,
+        "motor_or_carbon_brushes": 0.026230519981484346,
+        "unbalanced_load": 0.026341613948464744,
+        "suspension_shock_absorbers": 0.02118191637093041
+      },
+      "entropy": 0.9350845984110836
+    }
+  ],
+  "initial_beliefs": {
+    "drum_bearing": 0.2,
+    "foreign_object": 0.18,
+    "drain_pump_blockage": 0.17,
+    "motor_or_carbon_brushes": 0.1,
+    "unbalanced_load": 0.22,
+    "suspension_shock_absorbers": 0.13
+  },
+  "final_beliefs": {
+    "drum_bearing": 0.012343774108933806,
+    "foreign_object": 0.06665638018824255,
+    "drain_pump_blockage": 0.8472457954019441,
+    "motor_or_carbon_brushes": 0.026230519981484346,
+    "unbalanced_load": 0.026341613948464744,
+    "suspension_shock_absorbers": 0.02118191637093041
+  },
+  "entropy_initial": 2.5396904585777946,
+  "entropy_final": 0.9350845984110836,
+  "qa_history": [
+    {
+      "round": 1,
+      "id": "q_drum_rotate",
+      "text": "With the machine switched OFF and unplugged, does rotating the drum by hand produce a grinding or rough sound?",
+      "safety": "safe_user",
+      "answer": "no",
+      "expected_gain_bits": 0.357,
+      "p_yes_expected": 0.3137,
+      "entropy_before": 2.5397,
+      "entropy_after": 2.3995
+    },
+    {
+      "round": 2,
+      "id": "q_drain_only",
+      "text": "Does the noise happen only during draining?",
+      "safety": "safe_user",
+      "answer": "yes",
+      "expected_gain_bits": 0.4524,
+      "p_yes_expected": 0.2361,
+      "entropy_before": 2.3995,
+      "entropy_after": 0.9351
+    }
+  ],
+  "initial_retrieval": {
+    "query": "Unbalanced or overloaded drum Unbalanced or overloaded drum Worn drum bearing",
+    "kb": [
+      {
+        "ref": "unbalanced_load#0",
+        "title": "Unbalanced and Overloaded Loads",
+        "source": "RepairMind prototype knowledge base (curated for evaluation)",
+        "page": null,
+        "origin": "kb",
+        "snippet": "An unbalanced load is the single most common cause of noise and vibration complaints, and it is not a fault in the machine at all. When heavy items such as towels, jeans or a bathmat clump together on one side of the dr…",
+        "text": "An unbalanced load is the single most common cause of noise and vibration complaints, and it is not a fault in the machine at all. When heavy items such as towels, jeans or a bathmat clump together on one side of the drum, the drum becomes eccentric. At spin speed that imbalance produces a large rotating force which the suspension cannot fully absorb.",
+        "score": 0.0328,
+        "bm25": 11.481,
+        "dense": 0.68
+      },
+      {
+        "ref": "unbalanced_load#2",
+        "title": "Unbalanced and Overloaded Loads",
+        "source": "RepairMind prototype knowledge base (curated for evaluation)",
+        "page": null,
+        "origin": "kb",
+        "snippet": "The distinguishing test is simple. Run the machine empty. If the noise and vibration disappear with an empty drum, the load rather than the mechanism is responsible. Noise that persists on an empty run points instead at…",
+        "text": "The distinguishing test is simple. Run the machine empty. If the noise and vibration disappear with an empty drum, the load rather than the mechanism is responsible. Noise that persists on an empty run points instead at bearings, suspension or a trapped object.",
+        "score": 0.0323,
+        "bm25": 10.727,
+        "dense": 0.655
+      },
+      {
+        "ref": "suspension#2",
+        "title": "Suspension Springs and Shock Absorbers",
+        "source": "RepairMind prototype knowledge base (curated for evaluation)",
+        "page": null,
+        "origin": "kb",
+        "snippet": "Worn suspension and an unbalanced load produce very similar symptoms, which makes them hard to separate from a description alone. The useful discriminator is the empty run. An unbalanced load is quiet with an empty drum…",
+        "text": "Worn suspension and an unbalanced load produce very similar symptoms, which makes them hard to separate from a description alone. The useful discriminator is the empty run. An unbalanced load is quiet with an empty drum; worn dampers still let the drum move excessively, so some vibration usually remains. Pushing the drum down by hand with the machine off is another indicator: a healthy damper resists and returns slowly, while a worn one lets the drum bounce freely.",
+        "score": 0.0315,
+        "bm25": 10.165,
+        "dense": 0.583
+      }
+    ],
+    "manual": [
+      {
+        "ref": "samsung_ww80t554dan#p30-1",
+        "title": "Samsung WW80T554DAN user manual",
+        "source": "org.downloadcenter.samsung.com",
+        "page": 30,
+        "origin": "manual",
+        "snippet": "Before you start English30 STEP 5 Determine the load capacity Do not overload the washing machine. Overloading may cause the washing machine to not wash properly. For the load capacity for the type of clothing, see page…",
+        "text": "Before you start English30 STEP 5 Determine the load capacity Do not overload the washing machine. Overloading may cause the washing machine to not wash properly. For the load capacity for the type of clothing, see page 38. NOTE When washing bedding or bedding covers, the wash time may be lengthened or the spin efficiency may be reduced. For bedding or bedding covers, the recommended maximum spin cycle speed is 800 rpm, and the load capacity is 2.0 kg or less. CAUTION • Unbalanced laundry may reduce the spinning performance. • Make sure the laundry is fully inserted in the drum and not caught in the door. • Do not slam the door. Close the door gently. Otherwise, the door may not be closed properly. CAUTION Make sure the laundry is fully inserted in the drum and not caught in the door.",
+        "score": 0.0325,
+        "bm25": 9.926,
+        "dense": 0.304
+      },
+      {
+        "ref": "samsung_ww80t554dan#p39-2",
+        "title": "Samsung WW80T554DAN user manual",
+        "source": "org.downloadcenter.samsung.com",
+        "page": 39,
+        "origin": "manual",
+        "snippet": "remove the remaining detergent effectively. 4 4 Rinse+Spin • Featuring an additional rinse process after applying fabric softener to the laundry. Max Max Drain/Spin • For draining the water inside the drum and running a…",
+        "text": "remove the remaining detergent effectively. 4 4 Rinse+Spin • Featuring an additional rinse process after applying fabric softener to the laundry. Max Max Drain/Spin • For draining the water inside the drum and running an additional spin process to effectively remove moisture from laundry. Max Max Drum Clean+ (applicable models only) • Cleans the drum by removing dirt and bacteria from it. • Cleans the rubber door gasket by removing dirt from the gasket. • Perform once every 40 washes with no detergent or bleach applied. Notification message appears after every 40 washes. • Make sure the drum is empty. • Do not use any cleaning agents for cleaning the drum. - - Drum Clean (applicable models only) • Cleans the drum by removing dirt and bacteria from it. • Perform once every 40 washes with no detergent or bleach applied. Notification message appears after every 40 washes.",
+        "score": 0.0303,
+        "bm25": 5.536,
+        "dense": 0.29
+      },
+      {
+        "ref": "samsung_ww80t554dan#p51-2",
+        "title": "Samsung WW80T554DAN user manual",
+        "source": "org.downloadcenter.samsung.com",
+        "page": 51,
+        "origin": "manual",
+        "snippet": "CLEAN+ reminder Depending on the model, the Drum Clean+ reminder is either an icon or an LED. For icons, the icon lights up on the control panel. For LEDs, the LED lights up next to Drum Clean+, or on the option area of…",
+        "text": "CLEAN+ reminder Depending on the model, the Drum Clean+ reminder is either an icon or an LED. For icons, the icon lights up on the control panel. For LEDs, the LED lights up next to Drum Clean+, or on the option area of the control panel. • The Drum Clean+ reminder blinks on the control panel once every 40 washes. It is advisable to perform Drum Clean+ regularly. • When you first see this reminder blinking, you can ignore the reminder for 6 consecutive washes. From the 7 th wash, the reminder no longer appears. However, it appears again on the second 40 th wash. • Even after the last process is terminated, the \" 0\" message may remain. • You can record the running count of the Drum Clean+ cycle by pressing the Power button. This does not stop or turn off the machine but marks your cycle count. • Even if \" 0\" does not disappear, the machine operates normally.",
+        "score": 0.029,
+        "bm25": 5.145,
+        "dense": 0.274
+      },
+      {
+        "ref": "samsung_ww80t554dan#p59-2",
+        "title": "Samsung WW80T554DAN user manual",
+        "source": "org.downloadcenter.samsung.com",
+        "page": 59,
+        "origin": "manual",
+        "snippet": "is normal. • Metal objects such as coins can cause noise. After washing, remove these objects from the drum or filter case. • Redistribute the load. If only one item of clothing needs washing, such as a bathrobe or pair…",
+        "text": "is normal. • Metal objects such as coins can cause noise. After washing, remove these objects from the drum or filter case. • Redistribute the load. If only one item of clothing needs washing, such as a bathrobe or pair of jeans, the final spin result might be unsatisfactory, and an “ Unbalanced laundry detected” check message will be shown in the display. Does not drain and/or spin. • Make sure the drain hose is straightened all the way to the drain system. If you encounter a drain problem, call for service. • Make sure the debris filter is not clogged. • Close the door and tap and hold . For your safety, the washing machine will not tumble or spin unless the door is closed. • Make sure the drain hose is not frozen or clogged. • Make sure the drain hose is connected to a drain system that is not clogged.",
+        "score": 0.0289,
+        "bm25": 8.612,
+        "dense": 0.231
+      }
+    ]
+  },
+  "final_retrieval": {
+    "query": "Drain pump blockage or worn pump Drain pump blockage or worn pump Foreign object in drum or door seal",
+    "kb": [
+      {
+        "ref": "drain_pump#0",
+        "title": "Drain Pump Blockage",
+        "source": "RepairMind prototype knowledge base (curated for evaluation)",
+        "page": null,
+        "origin": "kb",
+        "snippet": "The drain pump empties the machine between the wash and the spin. It draws water through a filter that catches lint, coins and small items before they can reach the impeller. When that filter clogs, or when an object ja…",
+        "text": "The drain pump empties the machine between the wash and the spin. It draws water through a filter that catches lint, coins and small items before they can reach the impeller. When that filter clogs, or when an object jams the impeller itself, the pump strains and becomes noisy.",
+        "score": 0.0328,
+        "bm25": 21.425,
+        "dense": 0.547
+      },
+      {
+        "ref": "drain_pump#2",
+        "title": "Drain Pump Blockage",
+        "source": "RepairMind prototype knowledge base (curated for evaluation)",
+        "page": null,
+        "origin": "kb",
+        "snippet": "Water standing in the drum at the end of a cycle is a strong supporting sign. If the machine cannot drain it will usually also refuse to spin, since most control boards block the spin phase until the drum is empty. Many…",
+        "text": "Water standing in the drum at the end of a cycle is a strong supporting sign. If the machine cannot drain it will usually also refuse to spin, since most control boards block the spin phase until the drum is empty. Many machines display a dedicated drain error code in this situation.",
+        "score": 0.0318,
+        "bm25": 17.953,
+        "dense": 0.538
+      },
+      {
+        "ref": "drain_pump#1",
+        "title": "Drain Pump Blockage",
+        "source": "RepairMind prototype knowledge base (curated for evaluation)",
+        "page": null,
+        "origin": "kb",
+        "snippet": "The defining feature of a pump fault is timing. The noise appears specifically during the draining phase and stops when draining finishes. A loud hum or buzz with little or no water leaving the machine suggests the moto…",
+        "text": "The defining feature of a pump fault is timing. The noise appears specifically during the draining phase and stops when draining finishes. A loud hum or buzz with little or no water leaving the machine suggests the motor is running but the impeller is obstructed. A grinding or ticking sound during drain often means a hard object is being struck by the impeller blades.",
+        "score": 0.0317,
+        "bm25": 18.831,
+        "dense": 0.469
+      }
+    ],
+    "manual": [
+      {
+        "ref": "samsung_ww80t554dan#p55-1",
+        "title": "Samsung WW80T554DAN user manual",
+        "source": "org.downloadcenter.samsung.com",
+        "page": 55,
+        "origin": "manual",
+        "snippet": "English 55 Debris filter It is advisable to clean the debris filter every 2 months to prevent its clogging. A clogged debris filter may reduce the bubble effect. 1. Turn off the washing machine, and unplug the power cor…",
+        "text": "English 55 Debris filter It is advisable to clean the debris filter every 2 months to prevent its clogging. A clogged debris filter may reduce the bubble effect. 1. Turn off the washing machine, and unplug the power cord. 2. Drain the remaining water inside the drum. See the Emergency drain section. 3. Open the filter cover. - TYPE 1: Gently press the top area of the filter cover to open. - TYPE 2: Push down the latch of the filter cover to open. 4. Turn the debris filter knob to the left, and drain off the remaining water. 5. Clean the debris filter using soft brushes. Make sure the drain pump propeller inside the filter is unclogged. 6. Reinsert the debris filter, and turn the filter knob to the right. NOTE • Some debris filters feature a safety knob that is designed to prevent accidents by children. To open the safety knob of the debris filter, push in and turn it anticlockwise.",
+        "score": 0.0307,
+        "bm25": 27.793,
+        "dense": 0.313
+      },
+      {
+        "ref": "samsung_ww80t554dan#p62-1",
+        "title": "Samsung WW80T554DAN user manual",
+        "source": "org.downloadcenter.samsung.com",
+        "page": 62,
+        "origin": "manual",
+        "snippet": "Troubleshooting English62 Information codes If the washing machine fails to operate, you may see an information code on the screen. Check the table below and try the suggestions. Code Action Check drainage Water is not…",
+        "text": "Troubleshooting English62 Information codes If the washing machine fails to operate, you may see an information code on the screen. Check the table below and try the suggestions. Code Action Check drainage Water is not draining. • Make sure the drain hose is not frozen or clogged. • Make sure the drain hose is positioned correctly, depending on the connection type. • Clean the debris filter as it may be clogged. • Make sure the drain hose is straightened all the way to the drain system. • If the information code remains, contact a customer service centre. Check water supply Water is not supplied. • Make sure the water taps are open. • Make sure the water hoses are not clogged. • Make sure the water taps are not frozen. • Make sure the washing machine is running with sufficient water pressure. • Make sure that the cold water tap and the hot water tap are properly connected.",
+        "score": 0.0301,
+        "bm25": 13.771,
+        "dense": 0.335
+      },
+      {
+        "ref": "samsung_ww80t554dan#p3-1",
+        "title": "Samsung WW80T554DAN user manual",
+        "source": "org.downloadcenter.samsung.com",
+        "page": 3,
+        "origin": "manual",
+        "snippet": "English 3 Maintenance 51 Drum clean+ 51 Emergency drain 52 Cleaning 53 Defrosting your washing machine 57 Care against an extended time of disuse 57 Troubleshooting 58 Checkpoints 58 Information codes 62 Specifications…",
+        "text": "English 3 Maintenance 51 Drum clean+ 51 Emergency drain 52 Cleaning 53 Defrosting your washing machine 57 Care against an extended time of disuse 57 Troubleshooting 58 Checkpoints 58 Information codes 62 Specifications 65 Fabric care chart 65 Protecting the environment 66 Spare parts guarantee 67 Specification sheet 67 Contact information 73 QUESTIONS OR COMMENTS? 73 Untitled-19 3Untitled-19 3 2025-03-21 □□ 3:25:322025-03-21 □□ 3:25:32",
+        "score": 0.0297,
+        "bm25": 9.733,
+        "dense": 0.354
+      },
+      {
+        "ref": "samsung_ww80t554dan#p55-2",
+        "title": "Samsung WW80T554DAN user manual",
+        "source": "org.downloadcenter.samsung.com",
+        "page": 55,
+        "origin": "manual",
+        "snippet": "a safety knob that is designed to prevent accidents by children. To open the safety knob of the debris filter, push in and turn it anticlockwise. The spring mechanism of the safety knob helps open the filter. • To close…",
+        "text": "a safety knob that is designed to prevent accidents by children. To open the safety knob of the debris filter, push in and turn it anticlockwise. The spring mechanism of the safety knob helps open the filter. • To close the safety knob of the debris filter, turn it clockwise. The spring makes a rattling sound, which is normal. NOTE • The “ Clean drain filter” message appears on the control panel display after every 100 washes. • If the pump filter is clogged, an information code of “ Check drainage” appears on the screen. CAUTION • Make sure the filter knob is closed properly after cleaning the filter. Otherwise, this may cause a leak. • Make sure the filter is inserted properly after cleaning it. Otherwise, this may cause an operational failure or a leak. Untitled-19 55Untitled-19 55 2025-03-21 □□ 3:25:432025-03-21 □□ 3:25:43",
+        "score": 0.0296,
+        "bm25": 23.844,
+        "dense": 0.303
+      }
+    ]
+  },
+  "verification": {
+    "should_stop": true,
+    "reason": "sufficient_evidence",
+    "message": "Sufficient evidence: top probability 0.847 >= 0.75 and margin 0.781 >= 0.30.",
+    "confident": true,
+    "top_fault": "drain_pump_blockage",
+    "top_probability": 0.8472,
+    "runner_up_fault": "foreign_object",
+    "runner_up_probability": 0.0667,
+    "margin": 0.7806,
+    "best_remaining_gain": 0.1211,
+    "questions_asked": 2,
+    "thresholds": {
+      "confidence": 0.75,
+      "margin": 0.3,
+      "min_useful_gain": 0.05,
+      "question_budget": 4
+    }
+  },
+  "manual": {
+    "status": "exact",
+    "in_use": true,
+    "requested_model": "WW80T554XAN",
+    "message": "Found the exact manual for WW80T554XAN: Samsung WW80T554DAN user manual (76 pages, org.downloadcenter.samsung.com).",
+    "candidate": {
+      "id": "samsung_ww80t554dan",
+      "title": "Samsung WW80T554DAN user manual",
+      "brand": "Samsung",
+      "models": [
+        "WW80T554DAN",
+        "WW8*T******",
+        "WW8*T**4***"
+      ],
+      "source_url": "https://org.downloadcenter.samsung.com/downloadfile/ContentsFile.aspx?CDSite=UNI_UK&OriginYN=N&ModelType=N&ModelName=WW80T554DAN&CttFileID=10358930&CDCttType=UM&VPath=UM%2F202505%2F20250507165609769%2FOID41480_IB_U-PJT_WASHER-MD_SimpleUX_EN_250326.pdf",
+      "source_domain": "org.downloadcenter.samsung.com",
+      "pages": 76,
+      "chunks": 152,
+      "origin": "seed",
+      "added": "2026-10-28T22:10:41",
+      "matched_model": "WW8*T******",
+      "match": "exact"
+    }
+  },
+  "report": {
+    "confident": true,
+    "headline": "Most likely issue: Drain pump blockage or worn pump",
+    "top_fault": {
+      "id": "drain_pump_blockage",
+      "name": "Drain pump blockage or worn pump",
+      "probability": 0.8472,
+      "severity": "medium",
+      "repairability": "user-resolvable with care",
+      "next_step": "Switch off and unplug, place a towel and a shallow tray under the filter flap, then open and clean the drain pump filter following the owner's manual."
+    },
+    "runner_up": {
+      "id": "foreign_object",
+      "name": "Foreign object in drum or door seal",
+      "probability": 0.0667
+    },
+    "ranked": [
+      {
+        "id": "drain_pump_blockage",
+        "name": "Drain pump blockage or worn pump",
+        "probability": 0.8472
+      },
+      {
+        "id": "foreign_object",
+        "name": "Foreign object in drum or door seal",
+        "probability": 0.0667
+      },
+      {
+        "id": "unbalanced_load",
+        "name": "Unbalanced or overloaded drum",
+        "probability": 0.0263
+      },
+      {
+        "id": "motor_or_carbon_brushes",
+        "name": "Motor fault or worn carbon brushes",
+        "probability": 0.0262
+      },
+      {
+        "id": "suspension_shock_absorbers",
+        "name": "Worn suspension or shock absorbers",
+        "probability": 0.0212
+      },
+      {
+        "id": "drum_bearing",
+        "name": "Worn drum bearing",
+        "probability": 0.0123
+      }
+    ],
+    "explanation": "The evidence strongly supports a drain pump issue because the noise occurs specifically during the draining phase and stops when that phase ends [KB: Drain Pump Blockage]. Since rotating the drum by hand does not produce a grinding sound, the problem is likely a blockage in the pump filter rather than a mechanical failure of the drum bearings [KB: Drain Pump Blockage]. The manual notes that a clogged filter can cause drainage problems and may trigger a 'Check drainage' code [p. 55]. Cleaning the debris filter is the recommended first step to resolve this issue [p. 55].",
+    "explanation_source": "llm",
+    "manual_steps": [
+      {
+        "text": "Turn off the washing machine and unplug the power cord to ensure safety before starting maintenance [p. 55].",
+        "page": 55
+      },
+      {
+        "text": "Open the filter cover by gently pressing the top area (Type 1) or pushing down the latch (Type 2) [p. 55].",
+        "page": 55
+      },
+      {
+        "text": "Turn the debris filter knob to the left to drain any remaining water from the pump area [p. 55].",
+        "page": 55
+      },
+      {
+        "text": "Reinsert the debris filter and turn the knob to the right, ensuring it is closed properly to prevent leaks [p. 55].",
+        "page": 55
+      }
+    ],
+    "manual_steps_note": "Steps taken from the official manual for WW8*T******.",
+    "removed_unsafe": [
+      "Clean the debris filter using soft brushes and ensure the drain pump propeller inside is unclogged [p. 55]."
+    ],
+    "sources": {
+      "kb": [
+        {
+          "ref": "drain_pump#0",
+          "title": "Drain Pump Blockage",
+          "source": "RepairMind prototype knowledge base (curated for evaluation)",
+          "page": null,
+          "origin": "kb",
+          "snippet": "The drain pump empties the machine between the wash and the spin. It draws water through a filter that catches lint, coins and small items before they can reach the impeller. When that filter clogs, or when an object ja…",
+          "text": "The drain pump empties the machine between the wash and the spin. It draws water through a filter that catches lint, coins and small items before they can reach the impeller. When that filter clogs, or when an object jams the impeller itself, the pump strains and becomes noisy.",
+          "score": 0.0328,
+          "bm25": 21.425,
+          "dense": 0.547
+        },
+        {
+          "ref": "drain_pump#2",
+          "title": "Drain Pump Blockage",
+          "source": "RepairMind prototype knowledge base (curated for evaluation)",
+          "page": null,
+          "origin": "kb",
+          "snippet": "Water standing in the drum at the end of a cycle is a strong supporting sign. If the machine cannot drain it will usually also refuse to spin, since most control boards block the spin phase until the drum is empty. Many…",
+          "text": "Water standing in the drum at the end of a cycle is a strong supporting sign. If the machine cannot drain it will usually also refuse to spin, since most control boards block the spin phase until the drum is empty. Many machines display a dedicated drain error code in this situation.",
+          "score": 0.0318,
+          "bm25": 17.953,
+          "dense": 0.538
+        },
+        {
+          "ref": "drain_pump#1",
+          "title": "Drain Pump Blockage",
+          "source": "RepairMind prototype knowledge base (curated for evaluation)",
+          "page": null,
+          "origin": "kb",
+          "snippet": "The defining feature of a pump fault is timing. The noise appears specifically during the draining phase and stops when draining finishes. A loud hum or buzz with little or no water leaving the machine suggests the moto…",
+          "text": "The defining feature of a pump fault is timing. The noise appears specifically during the draining phase and stops when draining finishes. A loud hum or buzz with little or no water leaving the machine suggests the motor is running but the impeller is obstructed. A grinding or ticking sound during drain often means a hard object is being struck by the impeller blades.",
+          "score": 0.0317,
+          "bm25": 18.831,
+          "dense": 0.469
+        }
+      ],
+      "manual": [
+        {
+          "ref": "samsung_ww80t554dan#p55-1",
+          "title": "Samsung WW80T554DAN user manual",
+          "source": "org.downloadcenter.samsung.com",
+          "page": 55,
+          "origin": "manual",
+          "snippet": "English 55 Debris filter It is advisable to clean the debris filter every 2 months to prevent its clogging. A clogged debris filter may reduce the bubble effect. 1. Turn off the washing machine, and unplug the power cor…",
+          "text": "English 55 Debris filter It is advisable to clean the debris filter every 2 months to prevent its clogging. A clogged debris filter may reduce the bubble effect. 1. Turn off the washing machine, and unplug the power cord. 2. Drain the remaining water inside the drum. See the Emergency drain section. 3. Open the filter cover. - TYPE 1: Gently press the top area of the filter cover to open. - TYPE 2: Push down the latch of the filter cover to open. 4. Turn the debris filter knob to the left, and drain off the remaining water. 5. Clean the debris filter using soft brushes. Make sure the drain pump propeller inside the filter is unclogged. 6. Reinsert the debris filter, and turn the filter knob to the right. NOTE • Some debris filters feature a safety knob that is designed to prevent accidents by children. To open the safety knob of the debris filter, push in and turn it anticlockwise.",
+          "score": 0.0307,
+          "bm25": 27.793,
+          "dense": 0.313
+        },
+        {
+          "ref": "samsung_ww80t554dan#p62-1",
+          "title": "Samsung WW80T554DAN user manual",
+          "source": "org.downloadcenter.samsung.com",
+          "page": 62,
+          "origin": "manual",
+          "snippet": "Troubleshooting English62 Information codes If the washing machine fails to operate, you may see an information code on the screen. Check the table below and try the suggestions. Code Action Check drainage Water is not…",
+          "text": "Troubleshooting English62 Information codes If the washing machine fails to operate, you may see an information code on the screen. Check the table below and try the suggestions. Code Action Check drainage Water is not draining. • Make sure the drain hose is not frozen or clogged. • Make sure the drain hose is positioned correctly, depending on the connection type. • Clean the debris filter as it may be clogged. • Make sure the drain hose is straightened all the way to the drain system. • If the information code remains, contact a customer service centre. Check water supply Water is not supplied. • Make sure the water taps are open. • Make sure the water hoses are not clogged. • Make sure the water taps are not frozen. • Make sure the washing machine is running with sufficient water pressure. • Make sure that the cold water tap and the hot water tap are properly connected.",
+          "score": 0.0301,
+          "bm25": 13.771,
+          "dense": 0.335
+        },
+        {
+          "ref": "samsung_ww80t554dan#p3-1",
+          "title": "Samsung WW80T554DAN user manual",
+          "source": "org.downloadcenter.samsung.com",
+          "page": 3,
+          "origin": "manual",
+          "snippet": "English 3 Maintenance 51 Drum clean+ 51 Emergency drain 52 Cleaning 53 Defrosting your washing machine 57 Care against an extended time of disuse 57 Troubleshooting 58 Checkpoints 58 Information codes 62 Specifications…",
+          "text": "English 3 Maintenance 51 Drum clean+ 51 Emergency drain 52 Cleaning 53 Defrosting your washing machine 57 Care against an extended time of disuse 57 Troubleshooting 58 Checkpoints 58 Information codes 62 Specifications 65 Fabric care chart 65 Protecting the environment 66 Spare parts guarantee 67 Specification sheet 67 Contact information 73 QUESTIONS OR COMMENTS? 73 Untitled-19 3Untitled-19 3 2025-03-21 □□ 3:25:322025-03-21 □□ 3:25:32",
+          "score": 0.0297,
+          "bm25": 9.733,
+          "dense": 0.354
+        },
+        {
+          "ref": "samsung_ww80t554dan#p55-2",
+          "title": "Samsung WW80T554DAN user manual",
+          "source": "org.downloadcenter.samsung.com",
+          "page": 55,
+          "origin": "manual",
+          "snippet": "a safety knob that is designed to prevent accidents by children. To open the safety knob of the debris filter, push in and turn it anticlockwise. The spring mechanism of the safety knob helps open the filter. • To close…",
+          "text": "a safety knob that is designed to prevent accidents by children. To open the safety knob of the debris filter, push in and turn it anticlockwise. The spring mechanism of the safety knob helps open the filter. • To close the safety knob of the debris filter, turn it clockwise. The spring makes a rattling sound, which is normal. NOTE • The “ Clean drain filter” message appears on the control panel display after every 100 washes. • If the pump filter is clogged, an information code of “ Check drainage” appears on the screen. CAUTION • Make sure the filter knob is closed properly after cleaning the filter. Otherwise, this may cause a leak. • Make sure the filter is inserted properly after cleaning it. Otherwise, this may cause an operational failure or a leak. Untitled-19 55Untitled-19 55 2025-03-21 □□ 3:25:432025-03-21 □□ 3:25:43",
+          "score": 0.0296,
+          "bm25": 23.844,
+          "dense": 0.303
+        }
+      ]
+    },
+    "uncertainty": {
+      "before": 2.5397,
+      "after": 0.9351,
+      "reduced": 1.6046,
+      "percent": 63.2
+    },
+    "stop_reason": "sufficient_evidence",
+    "questions_asked": 2,
+    "saved_to": "",
+    "disclaimer": "Probabilities come from a hand-specified likelihood model and are not yet calibrated on real data. RepairMind is a diagnostic aid, not a replacement for a certified technician."
+  },
+  "events": [
+    {
+      "time": "00:50:02",
+      "stage": "OBSERVE",
+      "level": "info",
+      "message": "Device: Samsung washing machine (WW80T554XAN)"
+    },
+    {
+      "time": "00:50:02",
+      "stage": "OBSERVE",
+      "level": "info",
+      "message": "Manual agent started."
+    },
+    {
+      "time": "00:50:02",
+      "stage": "OBSERVE",
+      "level": "info",
+      "message": "Checking the local manual library…"
+    },
+    {
+      "time": "00:50:02",
+      "stage": "OBSERVE",
+      "level": "ok",
+      "message": "Exact manual already in library: Samsung WW80T554DAN user manual."
+    },
+    {
+      "time": "00:50:02",
+      "stage": "OBSERVE",
+      "level": "ok",
+      "message": "Using exact manual: Samsung WW80T554DAN user manual"
+    },
+    {
+      "time": "00:50:02",
+      "stage": "OBSERVE",
+      "level": "info",
+      "message": "LLM symptom extraction (qwen/qwen3.8-27b) - language: english."
+    },
+    {
+      "time": "00:50:02",
+      "stage": "OBSERVE",
+      "level": "warn",
+      "message": "No symptoms recognised - starting from the prior."
+    },
+    {
+      "time": "00:50:02",
+      "stage": "HYPOTHESIZE",
+      "level": "info",
+      "message": "Naive-Bayes update: leading hypothesis Unbalanced or overloaded drum (0.220); entropy 2.540 bits."
+    },
+    {
+      "time": "00:50:02",
+      "stage": "RETRIEVE",
+      "level": "info",
+      "message": "BM25 + embeddings (RRF): 3 knowledge-base passages, 4 manual passages"
+    },
+    {
+      "time": "00:50:02",
+      "stage": "VERIFY",
+      "level": "info",
+      "message": "Continue: top probability 0.220 (margin 0.020); best remaining safe question offers 0.357 bits."
+    },
+    {
+      "time": "00:50:02",
+      "stage": "ASK",
+      "level": "info",
+      "message": "Q1: With the machine switched OFF and unplugged, does rotating the drum by hand produce a grinding or rough sound? (expected gain 0.357 bits)"
+    },
+    {
+      "time": "00:51:57",
+      "stage": "UPDATE",
+      "level": "info",
+      "message": "Answer: NO - entropy 2.540 -> 2.400 bits."
+    },
+    {
+      "time": "00:51:57",
+      "stage": "VERIFY",
+      "level": "info",
+      "message": "Continue: top probability 0.311 (margin 0.076); best remaining safe question offers 0.452 bits."
+    },
+    {
+      "time": "00:51:57",
+      "stage": "ASK",
+      "level": "info",
+      "message": "Q2: Does the noise happen only during draining? (expected gain 0.452 bits)"
+    },
+    {
+      "time": "00:56:01",
+      "stage": "UPDATE",
+      "level": "info",
+      "message": "Answer: YES - entropy 2.400 -> 0.935 bits."
+    },
+    {
+      "time": "00:56:01",
+      "stage": "VERIFY",
+      "level": "ok",
+      "message": "Sufficient evidence: top probability 0.847 >= 0.75 and margin 0.781 >= 0.30."
+    },
+    {
+      "time": "00:56:01",
+      "stage": "RETRIEVE",
+      "level": "info",
+      "message": "BM25 + embeddings (RRF): 3 knowledge-base passages, 4 manual passages"
+    },
+    {
+      "time": "00:56:02",
+      "stage": "DIAGNOSE",
+      "level": "warn",
+      "message": "Safety filter removed 1 technician-only step(s) from the LLM output."
+    },
+    {
+      "time": "00:56:02",
+      "stage": "DIAGNOSE",
+      "level": "ok",
+      "message": "Most likely issue: Drain pump blockage or worn pump (p = 0.847)"
+    }
+  ],
+  "model_note": "PROTOTYPE LIKELIHOOD MODEL. All prior probabilities and conditional likelihoods below are hand-specified, expert-style estimates authored for this final-year prototype. They are NOT calibrated from real service data and must not be read as empirical failure rates. Calibration against curated real fault cases is planned future work.",
+  "disclaimer": "Probabilities come from a hand-specified likelihood model and are not yet calibrated on real data. RepairMind is a diagnostic aid, not a replacement for a certified technician."
+}

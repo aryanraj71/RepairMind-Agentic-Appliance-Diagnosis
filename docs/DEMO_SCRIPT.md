@@ -89,13 +89,30 @@ Result: **Insufficient evidence** between *Unbalanced load* and *Worn suspension
 a recommendation to call a technician. "This is the most important behaviour: it says
 'not sure' instead of guessing."
 
-### 5. Multimodal inputs (1 min)
+### 5. Case D — a problem the model doesn't cover (1.5 min)
+Brand **Samsung**, Model **WW80T554DAN**, Problem `Washing machine door is not getting closed`.
+
+- RepairMind notices this is outside its diagnostic model (noise, vibration, drainage), so
+  it does **not** ask noise questions. It searches the manual's troubleshooting table
+  instead and asks **"Which of these is your problem?"** with the manual's matching
+  entries and page numbers.
+- Pick the door entry → answer the manual's checks (e.g. *Is laundry caught in the door?*)
+  → **Did that fix the problem?**
+  - **Yes** → "Solved with your manual".
+  - **No** (or **None of these**) → "Contact Samsung customer care or an authorised
+    Samsung service centre", with a list of what to have ready and what was checked.
+- Say: "the Bayesian engine only reasons about faults it has a model for; for anything
+  else it hands over to the manual and then to a human, instead of guessing."
+- A mistyped model like **WW80T554XAN** shows the similar-manual pop-up with three choices:
+  use it, upload the right manual, or continue without.
+
+### 6. Multimodal inputs (1 min)
 - **Speak:** click *Speak*, say the complaint in Hindi or English, *Stop* — Whisper
   transcribes it into the box.
 - **Scan rating plate:** upload the label photo → brand and model are filled in, marked
   *please confirm* (human in the loop, a model number is never guessed).
 
-### 6. History (30 s)
+### 7. History (30 s)
 The **History** tab shows the diagnoses you just ran: how many were confident, average
 questions, uncertainty removed, and each session (downloadable as a PDF report).
 

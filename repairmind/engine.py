@@ -68,6 +68,7 @@ class DiagnosticSession:
         self.symptoms: List[dict] = []
         self.error_codes: List[dict] = []
         self.language = ""
+        self.problem_area = ""
 
         prior = bel.priors(self.model)
         self.beliefs: Dict[str, float] = prior
@@ -82,6 +83,8 @@ class DiagnosticSession:
         self.retrieval_initial: Optional[dict] = None
         self.report: Optional[dict] = None
         self.chat: List[dict] = []
+        # Guided troubleshooting from the manual, for problems outside the fault model.
+        self.guide: Optional[dict] = None
 
     # ------------------------------------------------------------------ utils
 
@@ -218,6 +221,7 @@ class DiagnosticSession:
             extracted = symptoms.extract_hybrid(self.description, self.symptom_names)
             self.symptoms = extracted["symptoms"]
             self.language = extracted["language"]
+            self.problem_area = extracted.get("problem_area", "")
             if extracted["llm_used"]:
                 self.log("OBSERVE", f"LLM symptom extraction ({llm.models()['chat']}) "
                                     f"- language: {self.language or 'unknown'}.", "info")
@@ -250,8 +254,19 @@ class DiagnosticSession:
                             "source": "error_code", "confidence": 1.0,
                             "note": f"from manual p. {entry['page']}" if entry.get("page") else "from manual"})
 
-            # ---- HYPOTHESIZE ----
+            # ---- SCOPE: the fault model only covers noise, vibration and drainage ----
             tags = [s["tag"] for s in self.symptoms]
+            area_label = symptoms.OUT_OF_SCOPE_AREAS.get(self.problem_area)
+            if area_label and not tags:
+                self.log("OBSERVE", f"The complaint is about {area_label}, which is outside the "
+                                    f"diagnostic model - checking what your manual says instead.", "warn")
+                self._start_manual_guide(area_label)
+                return
+            if area_label:
+                self.log("OBSERVE", f"Part of the complaint ({area_label}) is outside the diagnostic "
+                                    f"model; diagnosing the symptoms it does cover.", "warn")
+
+            # ---- HYPOTHESIZE ----
             if tags:
                 self.beliefs = bel.update_with_symptoms(self.beliefs, self.model, tags)
                 self.belief_history.append({"step": "symptoms", "detail": "applied symptoms: " + ", ".join(tags),
@@ -338,6 +353,140 @@ class DiagnosticSession:
                          "info")
             self.question = None
             self._run_guarded(self._advance)
+
+    # ---------------------------------------------- guided troubleshooting
+
+    def _customer_care(self) -> str:
+        if self.device.brand_known:
+            return f"{self.device.brand} customer care or an authorised {self.device.brand} service centre"
+        return "the manufacturer's customer care or an authorised service centre"
+
+    def _start_manual_guide(self, area_label: str) -> None:
+        """Find matching troubleshooting entries in the manual and ask the user to confirm one."""
+        self.question = None
+        self.candidates = []
+        index = self._manual_index() if self.manual["in_use"] else None
+        query = f"{self.description} {area_label} troubleshooting"
+        passages = index.search(query, k=6) if index is not None else []
+        self.retrieval = {"query": query, "kb": [], "manual": passages}
+        if index is None:
+            self.log("RETRIEVE", "No manual in use, so there is nothing to look this problem up in.", "warn")
+        issues = grounding.extract_manual_issues(self.description, area_label, passages)
+        self.guide = {"area_label": area_label, "issues": issues, "phase": "confirm",
+                      "issue": None, "check": 0, "answers": [], "outcome": None}
+        if not issues:
+            if index is not None:
+                self.log("RETRIEVE", "Your manual doesn't describe a matching problem.", "warn")
+            self._finish_guide("not_in_manual")
+            return
+        pages = ", ".join(f"p. {i['page']}" for i in issues if i.get("page"))
+        self.log("RETRIEVE", f"Found {len(issues)} matching problem(s) in your manual"
+                             + (f" ({pages})" if pages else "") + ".", "ok")
+        self.stage = "guide"
+        self.log("ASK", "Asking you to confirm which problem you are facing.", "info")
+
+    def guide_confirm(self, issue: Optional[int]) -> None:
+        with self.lock:
+            g = self.guide
+            if self.stage != "guide" or not g or g["phase"] != "confirm":
+                raise SessionError(409, "No problem is waiting to be confirmed.")
+            if issue is None:
+                self.log("UPDATE", "None of the manual's problems match yours.", "warn")
+                self._finish_guide("not_confirmed")
+                return
+            if not 0 <= issue < len(g["issues"]):
+                raise SessionError(422, "Unknown problem.")
+            g.update(issue=issue, phase="checks", check=0)
+            self.log("UPDATE", f"You confirmed: {g['issues'][issue]['issue']}", "ok")
+
+    def guide_answer(self, answer: str) -> None:
+        with self.lock:
+            g = self.guide
+            answer = (answer or "").strip().lower()
+            if self.stage != "guide" or not g or g["phase"] not in ("checks", "solved"):
+                raise SessionError(409, "No check is waiting for an answer.")
+            if answer not in ("yes", "no"):
+                raise SessionError(422, "Answer must be yes or no.")
+            if g["phase"] == "solved":
+                self._finish_guide("resolved" if answer == "yes" else "contact_service")
+                return
+            item = g["issues"][g["issue"]]
+            check = item["checks"][g["check"]]
+            action = check["if_yes"] if answer == "yes" else check["if_no"]
+            g["answers"].append({"question": check["question"], "answer": answer, "action": action,
+                                 "page": item.get("page")})
+            self.log("UPDATE", f"{check['question']} - {answer.upper()}"
+                               + (f" -> {action}" if action else ""), "info")
+            g["check"] += 1
+            if g["check"] >= len(item["checks"]):
+                g["phase"] = "solved"
+
+    def _finish_guide(self, outcome: str) -> None:
+        g = self.guide or {"area_label": "this problem", "issues": [], "answers": [], "issue": None}
+        g["outcome"] = outcome
+        g["phase"] = "done"
+        care = self._customer_care()
+        item = g["issues"][g["issue"]] if g.get("issue") is not None else None
+        where = f" (manual p. {item['page']})" if item and item.get("page") else ""
+        if outcome == "resolved":
+            headline = "Solved with your manual"
+            text = (f"You confirmed '{item['issue']}'{where}, and the manual's checks fixed it. "
+                    f"If it comes back, contact {care}.")
+        elif outcome == "contact_service":
+            headline = f"Contact {care}"
+            text = (f"The manual's checks for '{item['issue']}'{where} didn't fix it, so it needs a "
+                    f"technician. Contact {care} and tell them what you already checked (listed below).")
+        elif outcome == "not_confirmed":
+            headline = f"Contact {care}"
+            text = (f"None of the problems your manual describes matches yours, and "
+                    f"{g['area_label']} is outside what RepairMind can diagnose. Contact {care}.")
+        else:  # not_in_manual
+            headline = f"Contact {care}"
+            reason = "your manual doesn't describe it" if self.manual["in_use"] else "no manual is in use"
+            text = (f"{g['area_label'][0].upper() + g['area_label'][1:]} is outside what RepairMind can "
+                    f"diagnose, and {reason}. Contact {care}.")
+        steps = []
+        for a in g.get("answers", []):
+            line = f"{a['question']} - {'Yes' if a['answer'] == 'yes' else 'No'}"
+            if a["action"]:
+                line += f". {a['action']}"
+            steps.append({"text": line, "page": a.get("page")})
+        h0 = self.belief_history[0]["entropy"]
+        self.verification = {"should_stop": True, "reason": "out_of_scope", "confident": False,
+                             "message": headline}
+        self.report = {
+            "confident": False,
+            "out_of_scope": True,
+            "guide_outcome": outcome,
+            "guide_issue": item["issue"] if item else None,
+            "guide_issue_page": item.get("page") if item else None,
+            "problem_area": self.problem_area,
+            "problem_label": g["area_label"],
+            "headline": headline,
+            "top_fault": {"id": "", "name": "Outside the diagnostic model", "probability": 0,
+                          "severity": "", "repairability": "", "next_step": ""},
+            "runner_up": {"id": "", "name": "", "probability": 0},
+            "ranked": [],
+            "explanation": text,
+            "explanation_source": "template",
+            "manual_steps": steps,
+            "manual_steps_note": ("What you checked, with the manual's instruction for each answer."
+                                  if steps else ""),
+            "removed_unsafe": [],
+            "sources": {"kb": [], "manual": self.retrieval.get("manual", [])},
+            "uncertainty": {"before": round(h0, 4), "after": round(h0, 4), "reduced": 0.0, "percent": 0.0},
+            "stop_reason": "out_of_scope",
+            "questions_asked": len(g.get("answers", [])),
+            "saved_to": "",
+            "disclaimer": ("These checks come from your manual's troubleshooting table. RepairMind is a "
+                           "diagnostic aid, not a replacement for a certified technician."),
+        }
+        self.stage = "done"
+        self.log("DIAGNOSE", headline, "ok" if outcome == "resolved" else "warn")
+        try:
+            self.report["saved_to"] = self.save()
+        except OSError as exc:
+            self.log("DIAGNOSE", f"Could not save the session: {exc}", "warn")
 
     def _finish(self, result) -> None:
         self.question = None
@@ -447,6 +596,7 @@ class DiagnosticSession:
             "symptoms": self.symptoms,
             "error_codes": self.error_codes,
             "language": self.language,
+            "problem_area": self.problem_area,
             "fault_names": self.fault_names,
             "beliefs": self.beliefs,
             "belief_history": self.belief_history,
@@ -460,6 +610,7 @@ class DiagnosticSession:
             "retrieval": self.retrieval,
             "report": self.report,
             "chat": self.chat,
+            "guide": self.guide,
         }
 
     def save(self) -> str:

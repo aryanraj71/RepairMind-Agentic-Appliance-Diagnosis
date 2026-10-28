@@ -99,6 +99,15 @@ download servers):
 Add more with `python scripts/add_manual.py`. Scanned PDFs without a text layer can be
 added with `--ocr` (uses the vision model).
 
+## Problems outside the diagnostic model
+
+The fault model covers noise, vibration and drainage faults. When a complaint is only
+about something else (door, power, water filling, leaks, heating), RepairMind does not
+ask unrelated questions or guess. It searches the manual's troubleshooting table, asks
+the user to confirm which matching problem they have, walks through the manual's own
+checks as yes/no questions (with page numbers), and ends with "Solved with your manual"
+or "Contact customer care or an authorised service centre".
+
 ## Stopping rules (unchanged from v0.1)
 
 | Rule | Condition | Verdict |
