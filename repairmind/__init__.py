@@ -1,6 +1,6 @@
 """RepairMind AI - Multimodal Agentic Diagnostic System for Household Appliances.
 
-v1.0: web app (app.py) + terminal mode (main.py). Implements the evidence-driven loop:
+v1.0: web app (app.py). Implements the evidence-driven loop:
 OBSERVE -> HYPOTHESIZE -> RETRIEVE -> ASK -> VERIFY -> UPDATE -> DIAGNOSE
 """
 

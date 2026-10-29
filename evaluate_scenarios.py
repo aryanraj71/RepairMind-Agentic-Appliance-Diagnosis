@@ -5,7 +5,7 @@ written by the project author to probe realistic phrasing - paraphrases with no
 trigger keywords, typos, Hinglish / Hindi, vague complaints and negations. They are
 NOT field data, and the expected tags are the author's reading of each complaint.
 Follow-up questions are answered by a scripted rule (yes iff P(yes | true fault)
->= 0.5, the same rule as main.py's demo), so the questioning half still reasons over
+>= 0.5), so the questioning half still reasons over
 the hand-specified likelihood model. The experiment compares extractors on this test
 set; it says nothing about real-world diagnostic accuracy.
 
@@ -28,7 +28,7 @@ from rich.table import Table
 from rich.text import Text
 
 from repairmind import beliefs as bel, llm, questioner, symptoms, ui, verifier
-from repairmind.report import OUTPUT_DIR
+from repairmind.config import OUTPUT_DIR
 
 SCENARIOS_PATH = Path(__file__).resolve().parent / "evaluation" / "scenarios.json"
 CACHE_PATH = OUTPUT_DIR / "scenario_llm_cache.json"
@@ -263,7 +263,7 @@ def evaluate(rules_only: bool = False, refresh_cache: bool = False) -> dict:
         "skipped": skipped,
         "llm": llm_stats,
         "cases": per_case,
-        "answer_rule": "yes iff P(yes | true fault) >= 0.5 (scripted, as in main.py --demo)",
+        "answer_rule": "yes iff P(yes | true fault) >= 0.5 (scripted)",
         "note": ("Author-written test complaints, not field data. Expected tags are the author's "
                  "reading of each complaint and follow-up answers are scripted from the "
                  "hand-specified likelihood model, so results compare extractors on this test set "

@@ -1,8 +1,7 @@
 """Step-based diagnostic engine used by the web app.
 
-The same OBSERVE -> HYPOTHESIZE -> RETRIEVE -> ASK -> VERIFY -> UPDATE -> DIAGNOSE loop
-as the terminal prototype (main.py), built on the same belief, information-gain and
-verifier modules - but driven one step at a time so a web client can show every stage,
+The OBSERVE -> HYPOTHESIZE -> RETRIEVE -> ASK -> VERIFY -> UPDATE -> DIAGNOSE loop,
+built on the belief, information-gain and verifier modules - driven one step at a time so a web client can show every stage,
 and so the manual agent can pause for the user's decision about a similar-model manual.
 
 Division of labour: the LLM reads (complaints, manuals, error codes) and explains;

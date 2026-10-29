@@ -4,7 +4,7 @@
     python app.py --no-browser    start without opening a browser
     python app.py --port 9000
 
-Serves the JSON API (see docs/API.md) and the built React app from web/dist.
+Serves the JSON API and the built React app from web/dist.
 """
 
 from __future__ import annotations

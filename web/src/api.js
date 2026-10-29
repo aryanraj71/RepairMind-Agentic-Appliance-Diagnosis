@@ -1,4 +1,4 @@
-// Thin client for the RepairMind FastAPI backend (contract: docs/API.md).
+// Thin client for the RepairMind FastAPI backend.
 // Every call except status / register / login carries the bearer token; any 401 on an
 // authenticated call clears the token and notifies the app so it can show sign-in.
 

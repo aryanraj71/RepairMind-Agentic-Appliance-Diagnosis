@@ -24,7 +24,7 @@ from rich.table import Table
 from rich.text import Text
 
 from repairmind import beliefs as bel, questioner, ui, verifier
-from repairmind.report import OUTPUT_DIR
+from repairmind.config import OUTPUT_DIR
 
 SEED = 20240501
 N_CASES = 1000

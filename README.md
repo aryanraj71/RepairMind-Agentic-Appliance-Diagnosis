@@ -58,12 +58,9 @@ are still searchable.
 Other entry points:
 
 ```bash
-python main.py --demo            # v0.1 terminal mode, scripted drum-bearing case
-python main.py --demo-unknown    # terminal mode, vague complaint, insufficient evidence
 python evaluate.py               # SIMULATED evaluation of the questioning logic
 python evaluate_scenarios.py     # 40 author-written complaints: rules vs rules+LLM
 python scripts/add_manual.py --brand Samsung --model WW80T554DAN --url <pdf-url>
-python scripts/smoke_test.py     # end-to-end API check (uses a throwaway account)
 ```
 
 ## The manual agent
@@ -124,7 +121,6 @@ but still counts towards the budget.
 
 ```
 app.py                     FastAPI server: JSON API + built React app
-main.py                    v0.1 terminal mode (--demo / --demo-unknown / interactive)
 evaluate.py                SIMULATED evaluation of the questioning logic
 evaluate_scenarios.py      author-written scenario evaluation (rules vs rules+LLM)
 repairmind/
@@ -140,14 +136,13 @@ repairmind/
   device.py                device validation + rating-plate photo reading
   auth.py                  accounts: PBKDF2 password hashes, bearer tokens (SQLite)
   embeddings.py            sentence-transformers (all-MiniLM-L6-v2), optional
-  report.py, ui.py         terminal rendering + JSON export (v0.1)
+  ui.py                    terminal rendering used by the evaluation scripts
 web/                       React (Vite) frontend
 knowledge/
   fault_model.json         6 faults, 10 symptoms, 8 safe + 1 technician question
   docs/*.md                9 generic knowledge-base documents
   manuals/                 manual library (PDFs and indexes are git-ignored)
 evaluation/scenarios.json  40 author-written complaints with ground truth
-docs/API.md                HTTP API contract
 outputs/                   saved session JSON, eval_results.json, scenario_results.json
 ```
 
