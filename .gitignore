@@ -1,15 +1,21 @@
-# secrets
+# secrets - never commit real keys
 .env
+.env.*
+!.env.example
 
 # python
 __pycache__/
 *.pyc
+.venv/
+venv/
+env/
+.pytest_cache/
 
 # frontend
 web/node_modules/
 web/dist/
 
-# large / generated assets
+# large / generated assets (restore with: python scripts/add_manual.py --restore)
 knowledge/manuals/files/
 
 # manual library indexes (chunk text + embeddings of downloaded manuals)
@@ -18,5 +24,15 @@ knowledge/manuals/index/
 # user accounts database
 data/
 
+# new diagnosis sessions (the committed report_*.json files are the demo account's sample history)
+outputs/report_*.json
+
 # scenario LLM cache
 outputs/scenario_llm_cache.json
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
