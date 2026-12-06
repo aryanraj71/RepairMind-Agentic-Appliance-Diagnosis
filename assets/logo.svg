@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 32 32" role="img" aria-label="RepairMind logo">
+  <rect x="0.5" y="0.5" width="31" height="31" rx="7" fill="#256abf"/>
+  <circle cx="14.5" cy="14.5" r="8" fill="none" stroke="#fff" stroke-width="1.7"/>
+  <path d="M20.3 20.3 25 25" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  <path d="M8.6 15h2.6l1.5-3.6 2.4 7 1.7-4.6h2.4" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
