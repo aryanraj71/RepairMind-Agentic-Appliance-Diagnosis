@@ -203,13 +203,31 @@ def _write_library(entries: List[dict]) -> None:
 
 
 def library() -> List[ManualRecord]:
+    """Manuals that are ready to use. Entries whose index is missing (e.g. a fresh clone,
+    where PDFs and indexes are git-ignored) are skipped until restored or re-added."""
     with _lock:
         records = []
         for entry in _read_library():
             try:
-                records.append(ManualRecord(**entry))
+                record = ManualRecord(**entry)
             except TypeError:
                 continue
+            if _chunks_path(record.id).exists():
+                records.append(record)
+        return records
+
+
+def missing_manuals() -> List[ManualRecord]:
+    """Library entries whose index is missing (restore with scripts/add_manual.py --restore)."""
+    with _lock:
+        records = []
+        for entry in _read_library():
+            try:
+                record = ManualRecord(**entry)
+            except TypeError:
+                continue
+            if not _chunks_path(record.id).exists():
+                records.append(record)
         return records
 
 
@@ -496,7 +514,9 @@ def _ingest(pdf_bytes: bytes, pages: List[Tuple[int, str]], meta_title: str, bra
             file=f"files/{pdf_name}", pages=len(pages), chunks=len(passages),
             origin=origin, added=datetime.now().isoformat(timespec="seconds"),
         )
-        entries = _read_library()
+        # manual_id never collides with a usable record, so an entry with the same id is
+        # a stale one (index missing): replace it instead of keeping a duplicate.
+        entries = [e for e in _read_library() if e.get("id") != manual_id]
         entries.append(asdict(record))
         _write_library(entries)
         _index_cache[manual_id] = HybridIndex(passages, vectors=vectors, use_dense=vectors is None)
