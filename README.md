@@ -477,7 +477,7 @@ official sources and remain the property of their owners.
 
 <div align="center">
 
-Built by **[Aryan Raj](https://github.com/aryanraj71)** as a final-year project.<br/>
+Built by **[Aryan Raj](https://github.com/aryanraj71)** <br/>
 If you find it useful, consider giving it a ⭐
 
 </div>
