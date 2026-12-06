@@ -64,7 +64,7 @@ of the official manual.
 
 ## ✨ Features
 
-| | |
+| Feature | What it does |
 |---|---|
 | 🧠 **Probabilistic reasoning** | Six competing fault hypotheses with live probabilities, updated by Bayes' rule after every symptom and answer. |
 | 🎯 **Next-best question** | Every candidate question is scored by expected information gain; the most informative *safe* one is asked. In simulation it needs only **1.83 questions on average**. |
