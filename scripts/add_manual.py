@@ -48,7 +48,11 @@ def restore() -> int:
                 fetched[0], old.brand, model, title=old.title, source_url=old.source_url,
                 origin=old.origin, ocr=True, log=_log)
         except ValueError as exc:
-            print(f"  Rejected: {exc}")
+            if str(exc) == manuals.SCANNED_PDF_MESSAGE and not manuals.llm.available():
+                print("  This manual is scanned: set GROQ_API_KEY in .env and run --restore again "
+                      "to read it with the vision model.")
+            else:
+                print(f"  Rejected: {exc}")
             failed += 1
             continue
         if record.id != old.id:
